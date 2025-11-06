@@ -41,14 +41,16 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength = 1.0 / 30.0;
+    private double stepLength;
 
     /**
      * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.
      * The constructor itself doesn't establish a connection to SUMO. The simulation can be started by calling
      * {@link #loadSimulation(File, String)} or {@link #loadSimulation(File)}.
      */
-    public TraasWrapper() {}
+    public TraasWrapper() {
+        setStepLength(1.0 / 30.0);
+    }
 
     public TraasWrapper(SumoTraciConnection connection) {
         this.connection = connection;
@@ -61,6 +63,23 @@ public class TraasWrapper {
     public void setConnection(SumoTraciConnection connection) {
         this.connection = connection;
     }
+
+    public double getStepLength() {
+        try {
+            return (double) connection.do_job_get(Simulation.getDeltaT());
+        }
+        catch (Exception ex) {
+            logger.log(Level.SEVERE, "Could not get step length from SUMO. Returning local value: " + stepLength, ex);
+            return  stepLength;
+        }
+    }
+
+    public void setStepLength(double stepLength) {
+        connection.addOption("step-length", stepLength + "");
+        this.stepLength = getStepLength();
+    }
+
+
 
     public void setSumoTraciConnection(SumoTraciConnection connection) {
         this.connection = connection;

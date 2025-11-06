@@ -2,7 +2,6 @@ package de.fhfrankfurt.viatrix.core.simulation;
 
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.utils.FileController;
-import it.polito.appeal.traci.SumoTraciConnection;
 
 import java.io.File;
 import java.util.logging.Level;
@@ -46,14 +45,17 @@ public class SimulationManager {
     private final SimulationState simulationState;
 
     /** Wrapper for interacting with the SUMO simulation. */
-    private final TraasWrapper traasController;
+    private final TraasWrapper wrapper;
+
+    /** Playback speed of the simulation. */
+    private double playbackSpeed = 1.0;
 
     /**
      * Private constructor to enforce the singleton pattern.
      */
     private SimulationManager() {
         simulationState = new SimulationState();
-        traasController = new TraasWrapper();
+        wrapper = new TraasWrapper();
     }
 
     /**
@@ -68,7 +70,7 @@ public class SimulationManager {
     public void loadSimulation() {
         File configFile = FileController.openSumoConfigFile();
         try {
-            traasController.loadSimulation(configFile);
+            wrapper.loadSimulation(configFile);
         }
         catch (Exception ex) {
             Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
@@ -99,7 +101,25 @@ public class SimulationManager {
      * @return The `TraasWrapper` instance.
      */
     public TraasWrapper getTraasController() {
-        return traasController;
+        return wrapper;
+    }
+
+    /**
+     * Gets the current playback speed of the simulation.
+     *
+     * @return The playback speed.
+     */
+    public double getPlaybackSpeed() {
+        return playbackSpeed;
+    }
+
+    /**
+     * Sets the playback speed of the simulation.
+     *
+     * @param playbackSpeed The desired playback speed.
+     */
+    public void setPlaybackSpeed(double playbackSpeed) {
+        this.playbackSpeed = playbackSpeed;
     }
 
     /**
@@ -111,14 +131,36 @@ public class SimulationManager {
      * <p>The thread is set as a daemon thread and started immediately.</p>
      */
     public void runSimulationThread() {
+        // Initialize lanes in simulation state first
         simulationState.setLanes(simulationState.getLanes());
         simulationThread = new Thread(() -> {
-            try {
-                traasController.doTimeStep();
-                simulationState.setVehicles(traasController.getVehicleList());
-            }
-            catch (Exception e) {
-                e.printStackTrace();
+            logger.log(Level.INFO, "Simulation thread started.");
+
+            while(!Thread.currentThread().isInterrupted()) {
+                long startTime = System.currentTimeMillis();
+                double stepLengthMs = wrapper.getStepLength() * 1000 / playbackSpeed ;
+
+                try {
+                    wrapper.doTimeStep();
+                    simulationState.setVehicles(wrapper.getVehicleList());
+                }
+                catch (Exception e) {
+                    logger.log(Level.SEVERE, e.getMessage());
+                }
+
+                long deltaTime = System.currentTimeMillis() - startTime; // duration fetching the data
+                long sleepTime = (long) (stepLengthMs) - deltaTime; // time to sleep to match playback speed
+                // Optional: Log the duration of each time step for performance monitoring
+                // logger.info("Time step duration: " + duration + " ms");
+                if (sleepTime > 0) {
+                    try {
+                        Thread.sleep(sleepTime);
+                    } catch (InterruptedException e) {
+                        // Restore the interrupted status
+                        Thread.currentThread().interrupt();
+                        break; // Exit the loop if interrupted
+                    }
+                }
             }
         });
         simulationThread.setDaemon(true);
