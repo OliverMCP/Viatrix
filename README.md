@@ -19,4 +19,38 @@ It provides an interactive GUI to visualize vehicles, traffic lights, and road n
 - Adaptive traffic control experimentation
 - Optional 3D rendering using JavaFX
 
-### Project Structure
+... [from Adama Ndiaye] ...
+---
+
+## 🎯 Analytics Module Development Plan
+
+### 📊 Overview
+Develop the `core.analytics` module to collect, visualize, and export SUMO simulation statistics.
+
+### 🛠️ Technology Stack
+- **CSV Export**: Apache Commons CSV
+- **PDF Export**: iTextPDF  
+- **Visualization**: JavaFX Charts
+- **Data Source**: SUMO TraaS API
+
+### 📋 Implementation Phases
+
+#### Phase 1: Export Foundation
+- [ ] Create `analytics/export/` package
+- [ ] Implement `CSVExporter.java`
+- [ ] Add required dependencies
+
+#### Phase 2: PDF Reports
+- [ ] Implement `PDFExporter.java`
+- [ ] Generate professional reports
+
+#### Phase 3: Integration
+- [ ] Connect with SUMO TraaS API
+- [ ] Integrate with existing AnalyticsService
+
+### 🚀 Immediate Next Steps
+1. Add dependencies to `pom.xml`
+2. Create CSV exporter with sample data
+3. Test export functionality
+
+---
