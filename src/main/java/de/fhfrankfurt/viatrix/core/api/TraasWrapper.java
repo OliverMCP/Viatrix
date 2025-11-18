@@ -28,13 +28,67 @@ import java.util.logging.Logger;
  * @author Oliver
  */
 public class TraasWrapper {
+    private java.lang.Object Trafficlight;
 
     /*
     TODO:
     addRouteFile()
     setTLSPhase
     setTLSProgram
+    thank you so much !
+    what should i do next ?
      */
+
+
+    // Method for loading the routefile (.rou.xml) into Sumo
+    public void addRouteFile(String routeFile) throws Exception {
+        // calling this method that checks if connection to Sumo is valid , sonst error message
+        handleInvalidConnection();
+        // logging the message
+        logger.info("Adding route file: " + routeFile);
+
+        //checking if the file exists if it doesnt an error is displayed
+        if (!new File(routeFile).exists()) {
+            System.out.println("Error: Route file not found -> " + routeFile);
+            return;
+        }
+        //sending a commnad to Sumo to load the file into the simulation
+        connection.do_job_set(Simulation.load(new String[] {"--route-files", routeFile}));
+        //logging another message
+        logger.info("Successfully added route file: " + routeFile);
+
+    }
+
+
+    //Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id
+    // Sumo translates the phase number - into the correct light
+    // traffic light id + phase
+    public void setTLSPhase(String tlsid, int phase) throws Exception {
+       // checking connection to sumo
+        handleInvalidConnection();
+        // logging a message
+        logger.info("Setting TLS " + tlsid + " to phase " + phase);
+
+        //telling sumo which traffic light will get which phase
+        connection.do_job_set(Trafficlight.setPhase(tlsid,(byte) phase)); //byte cause i got an error displayed ? has something to do with API
+        //logging a message
+        logger.info("Traffic light phase set successfully.");
+    }
+
+
+    //Setting which program the tls should follow.
+    //the program is the pattern of phases the tls follows , for example : Main Program
+    // phase 0 : west&north set to red , east&south green , phase 1 : west&north set to yellow , east&south red
+    public void setTLSProgram(String tlsid, String programid) throws Exception {
+        handleInvalidConnection();
+        logger.info("Setting TLS " + tlsid + " to program " + programid);
+
+        connection.do_job_set(Trafficlight.setProgram(tlsid, programid));
+        logger.info("Traffic light program set successfully.");
+    }
+
+
+
 
     private final Logger logger = Logger.getLogger(TraasWrapper.class.getName());
 
