@@ -40,6 +40,11 @@ public class TraasWrapper {
      */
 
 
+    /**
+     *
+     * @param routeFile : checks if the file .rou.xml exists and logs a message
+     * @throws Exception
+     */
     public void addRouteFile(String routeFile) throws Exception {
         if (!new File(routeFile).exists()) {
             throw new Exception("Route file not found: " + routeFile);
@@ -50,9 +55,19 @@ public class TraasWrapper {
 
 
 
-    //Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id
+    //
     // Sumo translates the phase number - into the correct light
     // traffic light id + phase
+
+    /**
+     *
+     * @param tlsid : traffic light id , every traffic light - traffic light conjunction has an ID  , one ID is not necessarily one traffic light
+     * @param phase : Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id
+     *      *              Sumo translates the phase number - into the correct light
+     *      *              phase number 1 for tlsid 2: East & north set to red , west to yellow and south to green
+     *
+     * @throws Exception
+     */
     public void setTLSPhase(String tlsid, int phase) throws Exception {
        // checking connection to sumo
         handleInvalidConnection();
@@ -66,9 +81,15 @@ public class TraasWrapper {
     }
 
 
-    //Setting which program the tls should follow.
-    //the program is the pattern of phases the tls follows , for example : Main Program
-    // phase 0 : west&north set to red , east&south green , phase 1 : west&north set to yellow , east&south red
+
+    /**
+     *
+     * @param tlsid
+     * @param programid : Setting which program the tls should follow.
+     *                  the program is the pattern of phases the tls follows , for example : Main Program
+     *                  phase 0 : west&north set to red , east&south green , phase 1 : west&north set to yellow , east&south red
+     * @throws Exception
+     */
     public void setTLSProgram(String tlsid, String programid) throws Exception {
         handleInvalidConnection();
         logger.info("Setting TLS " + tlsid + " to program " + programid);
