@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.*?>
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
    <children>
-      <BorderPane layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <BorderPane layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
-            <MenuBar BorderPane.alignment="CENTER">
+            <MenuBar prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
               <menus>
                 <Menu mnemonicParsing="false" text="File">
                   <items>
@@ -20,6 +22,16 @@
                     <MenuItem mnemonicParsing="false" text="Delete" />
                   </items>
                 </Menu>
+                  <Menu mnemonicParsing="false" text="View">
+                    <items>
+                      <MenuItem mnemonicParsing="false" text="Action 1" />
+                    </items>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Simulation">
+                    <items>
+                      <MenuItem mnemonicParsing="false" text="Action 1" />
+                    </items>
+                  </Menu>
                 <Menu mnemonicParsing="false" text="Help">
                   <items>
                     <MenuItem mnemonicParsing="false" text="About" />
@@ -28,26 +40,76 @@
               </menus>
             </MenuBar>
          </top>
-         <left>
-            <VBox prefHeight="695.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+         <bottom>
+            <AnchorPane prefHeight="752.0" prefWidth="1268.0" BorderPane.alignment="CENTER">
                <children>
-                  <Pane prefHeight="200.0" prefWidth="200.0" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" />
-               </children></VBox>
-         </left>
-         <right>
-            <VBox prefHeight="695.0" prefWidth="250.0" BorderPane.alignment="CENTER" />
-         </right>
-         <center>
-            <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-               <children>
-                  <SubScene fill="BLACK" height="696.0" width="782.0">
-                    <root>
-                      <Region />
-                    </root>
-                  </SubScene>
+                  <Line endX="-302.1000061035156" endY="504.4000244140625" layoutX="556.0" layoutY="246.0" startX="-302.1000061035156" startY="-204.39999389648438" />
+                  <Line endX="106.9000244140625" endY="514.800048828125" layoutX="892.0" layoutY="234.0" startX="100.9000244140625" startY="-193.10000610351562" />
+                  <Label graphicTextGap="20.0" layoutX="14.0" layoutY="52.0" prefHeight="32.0" prefWidth="229.0" styleClass="Headline" text="Vehicle Controls">
+                     <font>
+                        <Font size="25.0" />
+                     </font></Label>
+                  <Line endX="254.3999786376953" endY="419.79998779296875" startX="-6.300000190734863" startY="419.79998779296875" />
+                  <Line endX="181.5999755859375" endY="6.103515625E-5" layoutX="1100.0" layoutY="596.0" startX="-100.0" />
+                  <Label layoutX="14.0" layoutY="427.0" prefHeight="35.0" prefWidth="227.0" text="Filter / Group:">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="1008.0" layoutY="52.0" prefHeight="33.0" prefWidth="268.0" text="Analytics">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="1008.0" layoutY="605.0" prefHeight="29.0" prefWidth="262.0" text="Export">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Button layoutX="1008.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="63.0" text="CSV" />
+                  <Button layoutX="1080.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="65.0" text="PDF" />
+                  <Button layoutX="1153.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="100.0" text="Export Services" />
+                  <ScatterChart layoutX="1016.0" layoutY="376.0" prefHeight="198.0" prefWidth="246.0">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis prefHeight="145.0" prefWidth="0.0" side="LEFT" />
+                    </yAxis>
+                  </ScatterChart>
+                  <BarChart layoutX="1000.0" layoutY="116.0" prefHeight="212.0" prefWidth="254.0">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                  </BarChart>
+                  <ChoiceBox layoutX="30.0" layoutY="475.0" prefWidth="150.0" />
+                  <ChoiceBox layoutX="30.0" layoutY="512.0" prefWidth="150.0" />
+                  <ChoiceBox layoutX="30.0" layoutY="548.0" prefWidth="150.0" />
+                  <ChoiceBox layoutX="30.0" layoutY="582.0" prefWidth="150.0" />
+                  <Label layoutX="189.0" layoutY="479.0" text="Traffic light" />
+                  <Label layoutX="189.0" layoutY="516.0" text="Street" />
+                  <Label layoutX="192.0" layoutY="552.0" text="Traffic" />
+                  <Label layoutX="192.0" layoutY="586.0" text="Car's" />
                </children>
-            </Pane>
-         </center></BorderPane>
+            </AnchorPane>
+         </bottom></BorderPane>
+      <BorderPane layoutY="24.0" prefHeight="36.0" prefWidth="1280.0">
+         <top>
+            <AnchorPane prefHeight="44.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Button layoutX="6.0" layoutY="10.0" mnemonicParsing="false" text="Play" />
+                  <Button layoutX="44.0" layoutY="10.0" mnemonicParsing="false" text="Stop" />
+                  <Label layoutX="237.0" layoutY="1.0" text="Deadlive" />
+                  <ToggleButton layoutX="1078.0" layoutY="9.0" mnemonicParsing="false" text="2D / 3D" />
+                  <Slider layoutX="106.0" layoutY="16.0" prefHeight="14.0" prefWidth="105.0" />
+                  <ProgressBar layoutX="237.0" layoutY="21.0" prefHeight="18.0" prefWidth="125.0" progress="0.0" />
+                  <Line endX="1196.0" layoutX="84.0" layoutY="43.0" startX="-100.0" />
+                  <ToggleButton layoutX="1164.0" layoutY="9.0" mnemonicParsing="false" text="Darkmode" />
+               </children>
+            </AnchorPane>
+         </top></BorderPane>
    </children>
 </AnchorPane>
