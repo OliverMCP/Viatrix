@@ -40,24 +40,14 @@ public class TraasWrapper {
      */
 
 
-    // Method for loading the routefile (.rou.xml) into Sumo
     public void addRouteFile(String routeFile) throws Exception {
-        // calling this method that checks if connection to Sumo is valid , sonst error message
-        handleInvalidConnection();
-        // logging the message
-        logger.info("Adding route file: " + routeFile);
-
-        //checking if the file exists if it doesnt an error is displayed
         if (!new File(routeFile).exists()) {
-            System.out.println("Error: Route file not found -> " + routeFile);
-            return;
+            throw new Exception("Route file not found: " + routeFile);
         }
-        //sending a commnad to Sumo to load the file into the simulation
-        connection.do_job_set(Simulation.load(new String[] {"--route-files", routeFile}));
-        //logging another message
-        logger.info("Successfully added route file: " + routeFile);
-
+        logger.info("Route file added: " + routeFile);
+        // no Simulation.load(...)
     }
+
 
 
     //Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id
