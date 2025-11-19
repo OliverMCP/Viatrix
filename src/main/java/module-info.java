@@ -2,6 +2,9 @@
 module de.fhfrankfurt.viatrix {
     requires javafx.controls;
     requires javafx.fxml;
+    requires TraaS;
+    requires java.desktop;
+    requires java.logging;
 
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
