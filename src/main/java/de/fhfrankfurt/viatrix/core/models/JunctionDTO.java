@@ -22,7 +22,7 @@ package de.fhfrankfurt.viatrix.core.models;
          *
          * @author Oliver Priewe
          */
-        public class JunctionRecord {
+        public class JunctionDTO {
             /** The unique identifier for the junction. */
             private String id;
 
@@ -35,7 +35,7 @@ package de.fhfrankfurt.viatrix.core.models;
              * @param id The unique identifier for the junction.
              * @param position The position of the junction.
              */
-            public JunctionRecord(String id, SumoPosition2D position) {
+            public JunctionDTO(String id, SumoPosition2D position) {
                 this.id = id;
                 this.position = position;
             }

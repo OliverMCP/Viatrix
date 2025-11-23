@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.core.models;
+package de.fhfrankfurt.viatrix.core.models.vehicle;
 
  import de.tudresden.sumo.objects.SumoColor;
 
@@ -11,8 +11,8 @@ package de.fhfrankfurt.viatrix.core.models;
   * <p>Default parameters include:</p>
   * <ul>
   *   <li>Color: White (255, 255, 255, 0)</li>
-  *   <li>Acceleration: 2.6 m/s²</li>
-  *   <li>Deceleration: 4.5 m/s²</li>
+  *   <li>Acceleration: 2.6 m/s^2</li>
+  *   <li>Deceleration: 4.5 m/s^2</li>
   *   <li>Driver imperfection factor (sigma): 0.5</li>
   *   <li>Reaction time (tau): 1.0 seconds</li>
   * </ul>
@@ -28,6 +28,15 @@ package de.fhfrankfurt.viatrix.core.models;
   * @author Oliver
   */
  public class VehicleTypeFactory {
+
+     /*
+     TODO: (Optional)
+     - Make Vehicle Presets with ENUMS.
+     - Maybe rewrite this Static Factory to create
+       complete VehicleDTO's by specifying a Preset.
+       This way we can easily create Vehicles which
+       have many parameters.
+      */
 
      /**
       * Creates a `VehicleType` instance based on the specified `VehicleClass`.

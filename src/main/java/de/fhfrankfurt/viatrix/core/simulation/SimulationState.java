@@ -1,8 +1,8 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
-    import de.fhfrankfurt.viatrix.core.models.LaneRecord;
-    import de.fhfrankfurt.viatrix.core.models.TrafficLight;
-    import de.fhfrankfurt.viatrix.core.models.VehicleRecord;
+    import de.fhfrankfurt.viatrix.core.models.LaneDTO;
+    import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
+    import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
     import java.util.ArrayList;
     import java.util.List;
@@ -23,13 +23,13 @@ package de.fhfrankfurt.viatrix.core.simulation;
      */
     public class SimulationState {
         /** List of vehicles currently in the simulation. */
-        private List<VehicleRecord> vehicles;
+        private List<VehicleDTO> vehicles;
 
         /** List of lanes currently in the simulation. */
-        private List<LaneRecord> lanes;
+        private List<LaneDTO> lanes;
 
         /** List of traffic lights currently in the simulation. */
-        private List<TrafficLight> trafficLights;
+        private List<TrafficLightDTO> trafficLights;
 
         /**
          * Constructs a new `SimulationState` with empty lists for vehicles, lanes, and traffic lights.
@@ -45,7 +45,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @return A list of `VehicleRecord` objects.
          */
-        public List<VehicleRecord> getVehicles() {
+        public List<VehicleDTO> getVehicles() {
             return vehicles;
         }
 
@@ -54,7 +54,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @param vehicles A list of `VehicleRecord` objects to set.
          */
-        public void setVehicles(List<VehicleRecord> vehicles) {
+        public void setVehicles(List<VehicleDTO> vehicles) {
             this.vehicles = vehicles;
         }
 
@@ -63,7 +63,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @return A list of `LaneRecord` objects.
          */
-        public List<LaneRecord> getLanes() {
+        public List<LaneDTO> getLanes() {
             return lanes;
         }
 
@@ -72,7 +72,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @param lanes A list of `LaneRecord` objects to set.
          */
-        public void setLanes(List<LaneRecord> lanes) {
+        public void setLanes(List<LaneDTO> lanes) {
             this.lanes = lanes;
         }
 
@@ -83,7 +83,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @param edge The `LaneRecord` object representing the lane.
          * @return `true` if the lane was added, `false` if it already exists.
          */
-        public boolean addEdge(String id, LaneRecord edge) {
+        public boolean addEdge(String id, LaneDTO edge) {
             if (lanes.contains(id)) {
                 return false;
             }
@@ -98,8 +98,8 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @return The `VehicleRecord` object representing the vehicle.
          * @throws Exception If the vehicle does not exist.
          */
-        public VehicleRecord getVehicle(String id) throws Exception {
-            for (VehicleRecord vehicle : vehicles) {
+        public VehicleDTO getVehicle(String id) throws Exception {
+            for (VehicleDTO vehicle : vehicles) {
                 if (vehicle.getId().equals(id)) {
                     return vehicle;
                 }
@@ -112,7 +112,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @return A list of `TrafficLight` objects.
          */
-        public List<TrafficLight> getTrafficLights() {
+        public List<TrafficLightDTO> getTrafficLights() {
             return trafficLights;
         }
 
@@ -121,7 +121,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          *
          * @param trafficLights A list of `TrafficLight` objects to set.
          */
-        public void setTrafficLights(List<TrafficLight> trafficLights) {
+        public void setTrafficLights(List<TrafficLightDTO> trafficLights) {
             this.trafficLights = trafficLights;
         }
     }

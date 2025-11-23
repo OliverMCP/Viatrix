@@ -21,7 +21,7 @@ import de.tudresden.sumo.objects.SumoGeometry;
  *
  * @author Oliver Priewe
  */
-public class LaneRecord {
+public class LaneDTO {
     /** The unique identifier for the lane. */
     private String id;
 
@@ -34,7 +34,7 @@ public class LaneRecord {
      * @param id The unique identifier for the lane.
      * @param positions The geometric positions of the lane.
      */
-    public LaneRecord(String id, SumoGeometry positions) {
+    public LaneDTO(String id, SumoGeometry positions) {
         this.id = id;
         this.positions = positions;
     }

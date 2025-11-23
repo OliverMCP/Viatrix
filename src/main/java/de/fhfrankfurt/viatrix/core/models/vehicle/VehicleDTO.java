@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.core.models;
+package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 import de.tudresden.sumo.objects.SumoColor;
 import de.tudresden.sumo.objects.SumoPosition2D;
@@ -29,7 +29,7 @@ import de.tudresden.sumo.objects.SumoPosition2D;
  *
  * @author Oliver
  */
-public class VehicleRecord {
+public class VehicleDTO {
     /** Unique vehicle identifier. */
     private String id;
 
@@ -65,7 +65,7 @@ public class VehicleRecord {
      *
      * @param id unique id of the vehicle
      */
-    public VehicleRecord(String id) {
+    public VehicleDTO(String id) {
         this.id = id;
     }
 
@@ -77,7 +77,7 @@ public class VehicleRecord {
      * @param id new id
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setId(String id) {
+    public VehicleDTO setId(String id) {
         this.id = id;
         return this;
     }
@@ -97,7 +97,7 @@ public class VehicleRecord {
      * @param vehicleType vehicle type
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setVehicleType(VehicleType vehicleType) {
+    public VehicleDTO setVehicleType(VehicleType vehicleType) {
         this.vehicleType = vehicleType;
         return this;
     }
@@ -117,7 +117,7 @@ public class VehicleRecord {
      * @param routeId route identifier
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setRouteId(String routeId) {
+    public VehicleDTO setRouteId(String routeId) {
         this.routeId = routeId;
         return this;
     }
@@ -137,7 +137,7 @@ public class VehicleRecord {
      * @param entryTime departure time
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setDepart(int entryTime) {
+    public VehicleDTO setDepart(int entryTime) {
         this.depart = entryTime;
         return this;
     }
@@ -157,7 +157,7 @@ public class VehicleRecord {
      * @param speed speed in m/s
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setSpeed(double speed) {
+    public VehicleDTO setSpeed(double speed) {
         this.speed = speed;
         return this;
     }
@@ -177,7 +177,7 @@ public class VehicleRecord {
      * @param position SumoPosition2D instance describing x/y coordinates
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setPosition(SumoPosition2D position) {
+    public VehicleDTO setPosition(SumoPosition2D position) {
         this.position = position;
         return this;
     }
@@ -198,7 +198,7 @@ public class VehicleRecord {
      * @return this VehicleRecord (fluent)
      * @throws NullPointerException if {@code position} is {@code null}
      */
-    public VehicleRecord setX(double x) {
+    public VehicleDTO setX(double x) {
         this.position.x = x;
         return this;
     }
@@ -220,7 +220,7 @@ public class VehicleRecord {
      * @return this VehicleRecord (fluent)
      * @throws NullPointerException if {@code position} is {@code null}
      */
-    public VehicleRecord setY(double y) {
+    public VehicleDTO setY(double y) {
         this.position.y = y;
         return this;
     }
@@ -241,7 +241,7 @@ public class VehicleRecord {
      * @param lanePos longitudinal lane position
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setLanePos(double lanePos) {
+    public VehicleDTO setLanePos(double lanePos) {
         this.lanePos = lanePos;
         return this;
     }
@@ -261,7 +261,7 @@ public class VehicleRecord {
      * @param laneId lane identifier
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setLaneId(String laneId) {
+    public VehicleDTO setLaneId(String laneId) {
         this.laneId = laneId;
         return this;
     }
@@ -281,7 +281,7 @@ public class VehicleRecord {
      * @param angle orientation angle
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setAngle(double angle) {
+    public VehicleDTO setAngle(double angle) {
         this.angle = angle;
         return this;
     }
@@ -301,7 +301,7 @@ public class VehicleRecord {
      * @param color SumoColor used for rendering
      * @return this VehicleRecord (fluent)
      */
-    public VehicleRecord setColor(SumoColor color) {
+    public VehicleDTO setColor(SumoColor color) {
         this.color = color;
         return this;
     }

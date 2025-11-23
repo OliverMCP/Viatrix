@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.core.models;
+package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 /**
  * Enum representing different classes of vehicles.

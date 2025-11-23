@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.core.models;
+package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 import de.tudresden.sumo.objects.SumoColor;
 

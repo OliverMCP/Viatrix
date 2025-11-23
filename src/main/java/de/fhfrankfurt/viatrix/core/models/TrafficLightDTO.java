@@ -17,15 +17,15 @@ import de.tudresden.sumo.objects.SumoTLSProgram;
  *   <li>{@link #getProgram()}: Retrieves the traffic light program.</li>
  *   <li>{@link #setProgram(SumoTLSProgram)}: Updates the traffic light program.</li>
  *   <li>{@link #getJunction()}: Retrieves the junction associated with the traffic light.</li>
- *   <li>{@link #setJunction(JunctionRecord)}: Updates the junction associated with the traffic light.</li>
+ *   <li>{@link #setJunction(JunctionDTO)}: Updates the junction associated with the traffic light.</li>
  * </ul>
  *
  * @author Oliver Priewe
  */
-public class TrafficLight {
+public class TrafficLightDTO {
 
     /** The junction where the traffic light is located. */
-    private JunctionRecord junction;
+    private JunctionDTO junction;
 
     /** The traffic light program controlling the light's behavior. */
     private SumoTLSProgram program;
@@ -36,7 +36,7 @@ public class TrafficLight {
      * @param junction The junction where the traffic light is located.
      * @param program The traffic light program controlling the light's behavior.
      */
-    public TrafficLight(JunctionRecord junction, SumoTLSProgram program) {
+    public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program) {
         this.junction = junction;
         this.program = program;
     }
@@ -64,7 +64,7 @@ public class TrafficLight {
      *
      * @return The junction as a JunctionRecord object.
      */
-    public JunctionRecord getJunction() {
+    public JunctionDTO getJunction() {
         return junction;
     }
 
@@ -73,7 +73,7 @@ public class TrafficLight {
      *
      * @param junction The new junction for the traffic light.
      */
-    public void setJunction(JunctionRecord junction) {
+    public void setJunction(JunctionDTO junction) {
         this.junction = junction;
     }
 }
