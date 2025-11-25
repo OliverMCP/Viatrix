@@ -1,6 +1,6 @@
 package de.fhfrankfurt.viatrix.core.api;
 
-import de.fhfrankfurt.viatrix.core.models.LaneRecord;
+import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.utils.FileController;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +28,7 @@ class TraasWrapperIntegrationTest {
 
         // Get vehicle ids
         List<String> vehicleIds = wrapper.getVehicleIds();
-        List<LaneRecord> lanes = wrapper.getLaneList();
+        List<LaneDTO> lanes = wrapper.getLaneList();
         assertNotNull(vehicleIds);
         assertNotNull(lanes);
         /*

@@ -1,56 +1,37 @@
-# JavaProjektaTeam-WS25
-A Java application that interfaces with the SUMO simulator to model road networks, test traffic control algorithms, and visualize results
-# 🚦 Real-Time Traffic Simulation with SUMO
+# Viatrix
+A Java application to display and control the SUMO simulator, test traffic and visualize results in real time.
 
-## Project Description
-This Java-based platform simulates real-time urban traffic using the SUMO mobility engine via the TraaS API.  
-It provides an interactive GUI to visualize vehicles, traffic lights, and road networks, allowing user interaction and adaptive traffic control.
+## Build Process
 
-### Core Features
-- Live SUMO integration (step simulation in real time)
+There are two ways to build and run this application. You can either
+
+### 1. Build manually
+
+#### Windows:
+```sh
+
+./mvnw.cmd clean package
+./mvnw.cmd exec:java -Dexec.mainClass="de.fhfrankfurt.viatrix.ViatrixApplication"
+```
+
+#### Linux/Mac:
+```sh
+
+chmod -x run.sh
+./run.sh
+```
+
+### 2. Execute a script to build
+Double-click on run.cmd (Or run.sh if you're running on Linux/Mac) \
+**Note:** You will have to type ``chmod  +x run.sh`` in the terminal first to make the run.sh executable
+## Milestones
+### Milestone I:
+- Basic JavaFX-UI skeleton
+- Domain Layer Classes (DTOs)
+- OO-Wrapper and SUMO integration (step simulation in real time)
+### Next Milestone:
 - Interactive map visualization (vehicles, traffic lights, zoom/pan)
 - Vehicle injection & control
 - Traffic light management
 - Real-time statistics & analytics
 - Exportable CSV/PDF reports
-
-### Additional Features (Recommended)
-- Stress testing tools for heavy traffic
-- Adaptive traffic control experimentation
-- Optional 3D rendering using JavaFX
-
-... [from Adama Ndiaye] ...
----
-
-## 🎯 Analytics Module Development Plan
-
-### 📊 Overview
-Develop the `core.analytics` module to collect, visualize, and export SUMO simulation statistics.
-
-### 🛠️ Technology Stack
-- **CSV Export**: Apache Commons CSV
-- **PDF Export**: iTextPDF  
-- **Visualization**: JavaFX Charts
-- **Data Source**: SUMO TraaS API
-
-### 📋 Implementation Phases
-
-#### Phase 1: Export Foundation
-- [ ] Create `analytics/export/` package
-- [ ] Implement `CSVExporter.java`
-- [ ] Add required dependencies
-
-#### Phase 2: PDF Reports
-- [ ] Implement `PDFExporter.java`
-- [ ] Generate professional reports
-
-#### Phase 3: Integration
-- [ ] Connect with SUMO TraaS API
-- [ ] Integrate with existing AnalyticsService
-
-### 🚀 Immediate Next Steps
-1. Add dependencies to `pom.xml`
-2. Create CSV exporter with sample data
-3. Test export functionality
-
----
