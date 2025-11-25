@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
 public class ViatrixApplication extends Application {
@@ -26,6 +27,9 @@ public class ViatrixApplication extends Application {
          Connect to SUMO and load a simulation
          Print simulation entities in console, do a time-step and iterate 5x
          */
+
+        // Disable logging for demo purposes
+        LogManager.getLogManager().reset();
 
         // Load the Window
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("viatrix-main-view.fxml"));
@@ -48,15 +52,28 @@ public class ViatrixApplication extends Application {
         // Instantiate the Wrapper
         TraasWrapper wrapper = new TraasWrapper();
 
+
+        List<LaneDTO> lanes;
+        List<TrafficLightDTO> trafficLights;
+        List<VehicleDTO> vehicles;
+
         try {
             // Load the simulation
             wrapper.loadSimulation(sumoConfig, "8813");
             // Do a time-step to ensure simulation objects are loaded
             wrapper.doTimeStep();
 
-            List<LaneDTO> lanes = wrapper.getLaneList();
-            List<TrafficLightDTO> trafficLights = wrapper.getTrafficLightList();
-            List<VehicleDTO> vehicles;
+
+
+        } catch (Exception e) {
+            logger.severe("Error starting SUMO. Check for invalid parameters!");
+            return;
+        }
+
+        try {
+            // Get lanes and traffic lights
+            lanes = wrapper.getLaneList();
+            trafficLights = wrapper.getTrafficLightList();
 
             // Print simulation objects
             System.out.println("There are " + lanes.size() + " lanes.");
@@ -64,20 +81,24 @@ public class ViatrixApplication extends Application {
 
             // Print all vehicles and their position 5x
             for (int i = 0; i < 5; i++) {
-                System.out.println("\n" + i + ". Iteration:\n");
-
+                // Get vehicles via polling
+                // Will be changed to variable subscriptions in future for better performance
                 vehicles = wrapper.getVehicleList();
 
+                System.out.println("\n" + i + ". Iteration:\n");
                 System.out.println("Vehicles: ");
-                vehicles.forEach(vehicle -> {
-                    System.out.println("VehicleID: " + vehicle.getId() + ", X: " + vehicle.getX() + ", Y: " + vehicle.getY());
-                });
 
+                vehicles.forEach(vehicle -> {
+                    System.out.println("VehicleID: " + vehicle.getId() + ", X: " + vehicle.getX()+ ", Y: " + vehicle.getY());
+                });
+                // Do a time-step
+                wrapper.doTimeStep();
             }
 
         }
         catch (Exception e) {
-            logger.severe("Error starting SUMO. Check for invalid parameters!");
+            logger.severe("Error during simulation step. " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
