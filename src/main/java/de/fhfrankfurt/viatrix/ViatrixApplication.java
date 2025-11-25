@@ -21,13 +21,10 @@ public class ViatrixApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         /*
-         Start the GUI
-         Load a sumocfg as test file d
-         Connect to SUMO and start simulation
-         Start SUMO
-         Print simulation entities in console
-         Do a couple simulation steps
-         Print again to see if cars are moving
+         Start the Window
+         Load a sumocfg as test file
+         Connect to SUMO and load a simulation
+         Print simulation entities in console, do a time-step and iterate 5x
          */
 
         // Load the Window
