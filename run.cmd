@@ -1,4 +1,4 @@
-@echo on
+@echo off
 
 rem 1. Build
 call .\mvnw.cmd clean package
