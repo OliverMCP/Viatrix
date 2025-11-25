@@ -22,8 +22,8 @@ chmod -x run.sh
 ```
 
 ### 2. Execute a script to build
-Double-click on run.cmd (Or run.sh if you're running on Linux/Mac) \
-**Note:** You will have to type ``chmod  +x run.sh`` in the terminal first to make the run.sh executable
+Double-click on *run.cmd* (Or *run.sh* if you're running on Linux/Mac) \
+**Note:** You will have to type ``chmod  +x run.sh`` in the terminal first to make *run.sh* executable
 ## Milestones
 ### Milestone I:
 - Basic JavaFX-UI skeleton
