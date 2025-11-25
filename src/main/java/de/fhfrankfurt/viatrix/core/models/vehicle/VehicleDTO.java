@@ -40,7 +40,7 @@ public class VehicleDTO {
     private String routeId;
 
     /** Departure time (simulation time unit) for the vehicle. */
-    private int depart;
+    private String depart;
 
     /** Current or planned speed for the vehicle (m/s). */
     private double speed;
@@ -137,7 +137,7 @@ public class VehicleDTO {
      * @param entryTime departure time
      * @return this VehicleRecord (fluent)
      */
-    public VehicleDTO setDepart(int entryTime) {
+    public VehicleDTO setDepart(String entryTime) {
         this.depart = entryTime;
         return this;
     }
@@ -147,7 +147,7 @@ public class VehicleDTO {
      *
      * @return departure time
      */
-    public double getDepart() {
+    public String getDepart() {
         return depart;
     }
 

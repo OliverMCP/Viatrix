@@ -42,7 +42,7 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength;
+    private double stepLength = 1.0 / 30.0; // Default step-length of 1/30 seconds
 
     /**
      * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.
@@ -50,7 +50,7 @@ public class TraasWrapper {
      * {@link #loadSimulation(File, String)} or {@link #loadSimulation(File)}.
      */
     public TraasWrapper() {
-        setStepLength(1.0 / 30.0);
+
     }
 
     /**
@@ -288,17 +288,19 @@ public class TraasWrapper {
      */
     public List<TrafficLightDTO> getTrafficLightList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Loading Traffic Lights");
+        //logger.log(Level.INFO, "Loading Traffic Lights");
+        logger.info("Getting Traffic Light List");
         List<TrafficLightDTO> trafficLights = new ArrayList<>();
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
 
         for (String id : tlIds) {
             SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
             JunctionDTO junction = new JunctionDTO(id, position);
-            SumoTLSProgram tlsProgram = (SumoTLSProgram) connection.do_job_get(Trafficlight.getProgram(id));
-            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, tlsProgram);
+            SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, tlsController);
             trafficLights.add(trafficLight);
         }
+
         return trafficLights;
     }
 
@@ -354,7 +356,7 @@ public class TraasWrapper {
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
-        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), (int) vehicle.getDepart(), 0, type.getMaxSpeed(), (byte) 0));
+        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, type.getMaxSpeed(), (byte) 0));
         connection.do_job_set(Vehicle.setLength(id, type.getLength()));
         connection.do_job_set(Vehicle.setSpeed(id, vehicle.getSpeed()));
         connection.do_job_set(Vehicle.setColor(id, vehicle.getColor()));
@@ -397,7 +399,7 @@ public class TraasWrapper {
         VehicleDTO vehicle = new VehicleDTO(id)
                 .setVehicleType(type)
                 .setRouteId((String) connection.do_job_get(Vehicle.getRouteID(id)))
-                .setDepart((int) (double) connection.do_job_get(Vehicle.getParameter(id, "depart")))
+                .setDepart((String) connection.do_job_get(Vehicle.getParameter(id, "depart")))
                 .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
                 .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
                 .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
