@@ -1,6 +1,6 @@
 package de.fhfrankfurt.viatrix.core.api;
 
-import de.fhfrankfurt.viatrix.core.models.VehicleRecord;
+import de.fhfrankfurt.viatrix.core.models.vehicle.*;
 import de.tudresden.sumo.cmd.Vehicle;
 import de.tudresden.sumo.objects.SumoStringList;
 import it.polito.appeal.traci.SumoTraciConnection;
@@ -41,7 +41,7 @@ public class TraasWrapperTest {
 
     @Test
     void injectVehicleReturnsFalseForInvalidVehicle() throws Exception {
-        VehicleRecord invalidVehicle = new VehicleRecord(null);
+        VehicleDTO invalidVehicle = new VehicleDTO(null);
         //boolean result = traasWrapper.injectVehicle(invalidVehicle);
         //assertFalse(result, "Invalid vehicle should not be injected");
         assertThrows(NullPointerException.class, () -> traasWrapper.injectVehicle(invalidVehicle));
@@ -72,7 +72,7 @@ public class TraasWrapperTest {
     @Test
     void getVehicleListReturnsEmptyListWhenNoVehiclesExist() throws Exception {
         when(mockConnection.do_job_get(Vehicle.getIDList())).thenReturn(new SumoStringList());
-        List<VehicleRecord> result = traasWrapper.getVehicleList();
+        List<VehicleDTO> result = traasWrapper.getVehicleList();
         assertNotNull(result);
         assertTrue(result.isEmpty());
     }
