@@ -21,3 +21,9 @@ Double-click on *run.cmd* (or *run.sh* if you're running on Linux/Mac) \
 - Real-time statistics & analytics
 - Exportable CSV/PDF reports
 - GUI
+
+## Team
+- **Oliver Martin Cavalcanti Priewe**
+- **Farah Bougnine**
+- **Sarah Kuhweide**
+- **Adama Ndiaye & Awa Ndiaye**
