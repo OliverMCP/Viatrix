@@ -26,4 +26,5 @@ Double-click on *run.cmd* (or *run.sh* if you're running on Linux/Mac) \
 - **Oliver Martin Cavalcanti Priewe**
 - **Farah Bougnine**
 - **Sarah Kuhweide**
-- **Adama Ndiaye & Awa Ndiaye**
+- **Adama Ndiaye**
+- **Awa Ndiaye**
