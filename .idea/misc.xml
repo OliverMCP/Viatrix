@@ -12,7 +12,10 @@
     </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_24" default="true" project-jdk-name="24" project-jdk-type="JavaSDK">
+<<<<<<< HEAD
 
+=======
+>>>>>>> 7755480dbdd3bf7a2eba56fa083d9b5a1e76de29
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>

@@ -55,6 +55,33 @@ public class StatisticsCalculator {
             totalPMx += s.getPmx();
 
             totalNoise += s.getNoise();
+            totalDistance += v.getLanePos();
+            totalSpeed += v.getSpeed();
+
+            // Accel / Decel
+            if (v.getSpeed() > 0) {
+                totalAccel += v.getSpeed();
+            } else {
+                totalDecel += Math.abs(v.getSpeed());
+            }
+
+            // Speed deviation example
+            totalSpeedDeviation += Math.abs(v.getSpeed() - (totalSpeed / n));
+
+            // Stopped?
+            if (v.getSpeed() == 0) stoppedCount++;
+
+            // Fake values (SUMO provides these normally)
+            totalFuel += 0.5;
+            totalElectricity += 0.1;
+
+            totalCO2 += 1.0;
+            totalCO += 0.4;
+            totalHC += 0.1;
+            totalNOx += 0.2;
+            totalPMx += 0.05;
+
+            totalNoise += 40 + v.getSpeed();
         }
 
         // SET VALUES IN RESULT
