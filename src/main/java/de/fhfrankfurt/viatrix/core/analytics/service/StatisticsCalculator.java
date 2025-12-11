@@ -1,4 +1,6 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
+import de.fhfrankfurt.viatrix.core.models.VehicleStats;
+import de.fhfrankfurt.viatrix.core.models.VehicleDTO;
 
 import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
 
@@ -31,33 +33,28 @@ public class StatisticsCalculator {
 
         for (VehicleDTO v : vehicles) {
 
-            totalDistance += v.getLanePos();
+            VehicleStats s = v.getStats();
+            if (s == null) continue;  // safety
+
+            totalDistance += s.getDistance();
             totalSpeed += v.getSpeed();
 
-            // Accel / Decel
-            if (v.getSpeed() > 0) {
-                totalAccel += v.getSpeed();
-            } else {
-                totalDecel += Math.abs(v.getSpeed());
-            }
+            totalAccel += s.getAcceleration();
+            totalDecel += s.getDeceleration();
+            totalSpeedDeviation += s.getSpeedDeviation();
 
-            // Speed deviation example
-            totalSpeedDeviation += Math.abs(v.getSpeed() - (totalSpeed / n));
-
-            // Stopped?
             if (v.getSpeed() == 0) stoppedCount++;
 
-            // Fake values (SUMO provides these normally)
-            totalFuel += 0.5;
-            totalElectricity += 0.1;
+            totalFuel += s.getFuelConsumption();
+            totalElectricity += s.getElectricityConsumption();
 
-            totalCO2 += 1.0;
-            totalCO += 0.4;
-            totalHC += 0.1;
-            totalNOx += 0.2;
-            totalPMx += 0.05;
+            totalCO2 += s.getCo2();
+            totalCO += s.getCo();
+            totalHC += s.getHc();
+            totalNOx += s.getNox();
+            totalPMx += s.getPmx();
 
-            totalNoise += 40 + v.getSpeed();
+            totalNoise += s.getNoise();
         }
 
         // SET VALUES IN RESULT
@@ -68,6 +65,7 @@ public class StatisticsCalculator {
         result.setAvgAcceleration(totalAccel / n);
         result.setAvgDeceleration(totalDecel / n);
         result.setAvgSpeedDeviation(totalSpeedDeviation / n);
+
         result.setStoppedCount(stoppedCount);
 
         result.setTotalFuelConsumption(totalFuel);

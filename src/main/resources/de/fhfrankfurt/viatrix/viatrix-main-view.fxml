@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
+<?import javafx.scene.*?>
 <?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -94,6 +96,7 @@
                   <Label layoutX="192.0" layoutY="552.0" text="Traffic" />
                   <Label layoutX="192.0" layoutY="586.0" text="Car's" />
                </children>
+
             </AnchorPane>
          </bottom></BorderPane>
       <BorderPane layoutY="24.0" prefHeight="36.0" prefWidth="1280.0">
@@ -111,5 +114,9 @@
                </children>
             </AnchorPane>
          </top></BorderPane>
+
+            </Pane>
+         </center></BorderPane>
+      <PieChart />
    </children>
 </AnchorPane>

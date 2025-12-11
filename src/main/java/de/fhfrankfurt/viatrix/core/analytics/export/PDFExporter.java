@@ -6,7 +6,7 @@ import com.itextpdf.text.pdf.*;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
 
 import java.io.FileOutputStream;
 import java.util.List;
@@ -188,5 +188,52 @@ public class PDFExporter {
     private static String safe(Object o) {
         return o == null ? "N/A" : o.toString();
     }
+
+    // ------------------------ IMAGE SUPPORT -----------------------------
+
+    /**
+     * Adds a list of images to the document (fully optional).
+     */
+    public static void addImages(Document document, List<Image> images) throws Exception {
+        if (images == null || images.isEmpty()) return;
+
+        document.add(Chunk.NEWLINE);
+        document.add(new Paragraph("Attached Images:", titleFont));
+        document.add(Chunk.NEWLINE);
+
+        for (Image img : images) {
+            img.scaleToFit(500, 350);
+            img.setAlignment(Element.ALIGN_CENTER);
+            document.add(img);
+            document.add(Chunk.NEWLINE);
+        }
+    }
+
+    /**
+     * Loads PNG/JPG from a file on disk.
+     */
+    public static Image loadImage(String path) {
+        try {
+            return Image.getInstance(path);
+        } catch (Exception e) {
+            System.err.println("Could not load image: " + path);
+            return null;
+        }
+    }
+
+    /**
+     * Converts BufferedImage → iText Image (useful for JavaFX snapshots & charts)
+     */
+    public static Image fromBufferedImage(java.awt.image.BufferedImage bImg) {
+        try {
+            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+            javax.imageio.ImageIO.write(bImg, "png", baos);
+            return Image.getInstance(baos.toByteArray());
+        } catch (Exception e) {
+            System.err.println("Failed to convert BufferedImage");
+            return null;
+        }
+    }
+
 }
 
