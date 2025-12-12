@@ -459,6 +459,24 @@ public class TraasWrapper {
         logger.info("New random routes set for all vehicles successfully.");
     }
 
+    public Map<String, SumoPosition2D> getVehiclePositions(List<String> vehicleIds) {
+        handleInvalidConnection();
+        logger.fine("Getting positions for " + vehicleIds.size() + " vehicles.");
+
+        Map<String, SumoPosition2D> positions = new HashMap<>();
+        try {
+            for (String vehicleId : vehicleIds) {
+                SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Vehicle.getPosition(vehicleId));
+                positions.put(vehicleId, position);
+            }
+        }
+        catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not retrieve vehicle positions.", ex);
+        }
+
+        logger.fine("Successfully retrieved vehicle positions.");
+        return positions;
+    }
 
     public void removeVehicle(String vehicleId) throws Exception {
         handleInvalidConnection();
