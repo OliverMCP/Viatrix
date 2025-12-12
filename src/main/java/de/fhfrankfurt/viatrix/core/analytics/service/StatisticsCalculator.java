@@ -1,5 +1,5 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
-import de.fhfrankfurt.viatrix.core.models.VehicleStats;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
 import java.util.List;

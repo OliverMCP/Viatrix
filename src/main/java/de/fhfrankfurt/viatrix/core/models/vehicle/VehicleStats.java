@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.core.models;
+package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 /**
  * Holds all statistical values for a single vehicle.

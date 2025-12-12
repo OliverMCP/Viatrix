@@ -1,6 +1,5 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
-import de.fhfrankfurt.viatrix.core.models.VehicleStats;
 import de.tudresden.sumo.objects.SumoColor;
 import de.tudresden.sumo.objects.SumoPosition2D;
 
