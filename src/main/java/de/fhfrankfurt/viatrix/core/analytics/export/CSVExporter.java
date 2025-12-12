@@ -3,7 +3,7 @@ package de.fhfrankfurt.viatrix.core.analytics.export;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -15,20 +15,14 @@ public class CSVExporter {
     public static void exportVehicles(List<VehicleDTO> vehicles, String filePath) throws IOException {
         FileWriter writer = new FileWriter(filePath);
 
-        writer.write("VehicleID,Type,RouteID,Depart,Speed,X,Y,LaneID,LanePos,Angle\n");
+        writer.write("VehicleID,Type,RouteID,Depart\n");
 
         for (VehicleDTO v : vehicles) {
             writer.write(String.join(",",
                     v.getId(),
                     safe(v.getVehicleType() != null ? v.getVehicleType().getId() : null),
                     safe(v.getRouteId()),
-                    safe(v.getDepart()),
-                    String.valueOf(v.getSpeed()),
-                    String.valueOf(v.getX()),
-                    String.valueOf(v.getY()),
-                    safe(v.getLaneId()),
-                    String.valueOf(v.getLanePos()),
-                    String.valueOf(v.getAngle())
+                    safe(v.getDepart())
             ));
             writer.write("\n");
         }
@@ -43,10 +37,14 @@ public class CSVExporter {
 
         writer.write("LaneID,ShapePoints\n");
 
-        for (LaneDTO lane : lanes) {
+        for (int i = 0; i < lanes.size(); i++) {
+            LaneDTO lane = lanes.get(i);
+            String coords = String.format("%.2f",  lane.getPositions().coords.get(i).x)
+                    + "," + String.format("%.2f", lane.getPositions().coords.get(i).y);
+
             writer.write(String.join(",",
                     lane.getId(),
-                    safe(lane.getShape() != null ? lane.getShape().toString() : null)
+                    safe(coords)
             ));
             writer.write("\n");
         }
@@ -61,6 +59,8 @@ public class CSVExporter {
 
         writer.write("TrafficLightID,Position,CurrentPhase\n");
 
+
+        // TODO: Fix this
         for (TrafficLightDTO t : tls) {
             writer.write(String.join(",",
                     t.getJunction().getId(),

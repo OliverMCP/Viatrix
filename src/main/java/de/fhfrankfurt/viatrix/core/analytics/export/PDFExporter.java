@@ -6,7 +6,6 @@ import com.itextpdf.text.pdf.*;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
 import java.io.FileOutputStream;
@@ -17,83 +16,74 @@ public class PDFExporter {
     private static Font titleFont = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);
     private static Font headerFont = new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD);
     private static Font cellFont = new Font(Font.FontFamily.HELVETICA, 11);
+    private static Document document;
+
+
+    // ------------------------ DOCUMENT SETUP -----------------------------------
+    public static void newDocument(String filePath) throws Exception {
+        document = new Document(PageSize.A4);
+        PdfWriter.getInstance(document, new FileOutputStream(filePath));
+        document.open();
+    }
+
+    public static void exportDocument() throws Exception {
+        if (document != null) {
+            document.close();
+        }
+        // Clear reference
+        document = null;
+    }
+
 
     // ------------------------ VEHICLES ----------------------------------------
 
-    public static void exportVehicles(List<VehicleDTO> vehicles, String filePath) throws Exception {
-        Document document = new Document(PageSize.A4.rotate());
-        PdfWriter.getInstance(document, new FileOutputStream(filePath));
-        document.open();
-
-        document.add(new Paragraph("Vehicles in Simulation", titleFont));
-        document.add(Chunk.NEWLINE);
-
-        PdfPTable table = new PdfPTable(10);
+    public static void addVehicles(List<VehicleDTO> vehicles) throws Exception {
+        PdfPTable table = new PdfPTable(4);
         table.setWidthPercentage(100);
 
         addHeader(table, "VehicleID");
         addHeader(table, "Type");
         addHeader(table, "RouteID");
         addHeader(table, "Depart");
-        addHeader(table, "Speed");
-        addHeader(table, "X");
-        addHeader(table, "Y");
-        addHeader(table, "LaneID");
-        addHeader(table, "LanePos");
-        addHeader(table, "Angle");
 
         for (VehicleDTO v : vehicles) {
             addCell(table, v.getId());
             addCell(table, safe(v.getVehicleType() != null ? v.getVehicleType().getId() : null));
             addCell(table, safe(v.getRouteId()));
             addCell(table, safe(v.getDepart()));
-            addCell(table, String.format("%.2f", v.getSpeed()));
-            addCell(table, String.valueOf(v.getX()));
-            addCell(table, String.valueOf(v.getY()));
-            addCell(table, safe(v.getLaneId()));
-            addCell(table, String.format("%.2f", v.getLanePos()));
-            addCell(table, String.format("%.2f", v.getAngle()));
         }
 
+        document.add(new Paragraph("Vehicles in Simulation", titleFont));
+        document.add(Chunk.NEWLINE);
         document.add(table);
-        document.close();
     }
 
     // ------------------------ LANES -------------------------------------------
 
-    public static void exportLanes(List<LaneDTO> lanes, String filePath) throws Exception {
-        Document document = new Document(PageSize.A4);
-        PdfWriter.getInstance(document, new FileOutputStream(filePath));
-        document.open();
-
-        document.add(new Paragraph("Lanes in Simulation", titleFont));
-        document.add(Chunk.NEWLINE);
-
+    public static void addLanes(List<LaneDTO> lanes) throws Exception {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
 
         addHeader(table, "LaneID");
         addHeader(table, "ShapePoints");
 
-        for (LaneDTO lane : lanes) {
+        for (int i = 0; i < lanes.size(); i++) {
+            LaneDTO lane = lanes.get(i);
+            String coords = String.format("%.2f",  lane.getPositions().coords.get(i).x)
+                    + "," + String.format("%.2f", lane.getPositions().coords.get(i).y);
+
             addCell(table, lane.getId());
-            addCell(table, safe(lane.getShape() != null ? lane.getShape().toString() : null));
+            addCell(table, safe(coords));
         }
 
+        document.add(new Paragraph("Lanes in Simulation", titleFont));
+        document.add(Chunk.NEWLINE);
         document.add(table);
-        document.close();
     }
 
     // ------------------------ TRAFFIC LIGHTS ----------------------------------
 
-    public static void exportTrafficLights(List<TrafficLightDTO> tls, String filePath) throws Exception {
-        Document document = new Document(PageSize.A4);
-        PdfWriter.getInstance(document, new FileOutputStream(filePath));
-        document.open();
-
-        document.add(new Paragraph("Traffic Lights in Simulation", titleFont));
-        document.add(Chunk.NEWLINE);
-
+    public static void addTrafficLights(List<TrafficLightDTO> tls) throws Exception {
         PdfPTable table = new PdfPTable(3);
         table.setWidthPercentage(100);
 
@@ -101,26 +91,24 @@ public class PDFExporter {
         addHeader(table, "Position");
         addHeader(table, "CurrentPhase");
 
+
+        // TODO:
+        //  - Fix position formatting
+        //  - Fix TrafficlightDTO
         for (TrafficLightDTO t : tls) {
             addCell(table, t.getJunction().getId());
             addCell(table, safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null));
             addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
         }
 
+        document.add(new Paragraph("Traffic Lights in Simulation", titleFont));
+        document.add(Chunk.NEWLINE);
         document.add(table);
-        document.close();
     }
 
     // ------------------------ ANALYTICS ---------------------------------------
 
-    public static void exportAnalytics(AnalyticsResult r, String filePath) throws Exception {
-        Document document = new Document(PageSize.A4);
-        PdfWriter.getInstance(document, new FileOutputStream(filePath));
-        document.open();
-
-        document.add(new Paragraph("Analytics Summary", titleFont));
-        document.add(Chunk.NEWLINE);
-
+    public static void addAnalytics(AnalyticsResult r) throws Exception {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
 
@@ -162,8 +150,9 @@ public class PDFExporter {
 
         addMetric(table, "Average Noise", r.getAvgNoise());
 
+        document.add(new Paragraph("Analytics Summary", titleFont));
+        document.add(Chunk.NEWLINE);
         document.add(table);
-        document.close();
     }
 
     // ------------------------ UTILS -------------------------------------------
@@ -195,7 +184,7 @@ public class PDFExporter {
     /**
      * Adds a list of images to the document (fully optional).
      */
-    public static void addImages(Document document, List<Image> images) throws Exception {
+    public static void addImages(List<Image> images) throws Exception {
         if (images == null || images.isEmpty()) return;
 
         document.add(Chunk.NEWLINE);
@@ -235,6 +224,5 @@ public class PDFExporter {
             return null;
         }
     }
-
 }
 
