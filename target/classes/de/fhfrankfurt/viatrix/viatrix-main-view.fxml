@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
+    <HBox prefHeight="720.0" prefWidth="1280.0" />
+    <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <left>
+            <VBox maxWidth="350.0" prefHeight="2000.0" prefWidth="320.0" BorderPane.alignment="CENTER">
+                <Pane prefHeight="200.0" prefWidth="200.0" />
+                <Pane prefHeight="200.0" prefWidth="200.0" />
+            </VBox>
+        </left>
+        <right>
+            <VBox maxWidth="350.0" prefHeight="695.0" prefWidth="320.0" BorderPane.alignment="CENTER" />
+        </right>
+        <top>
+            <MenuBar BorderPane.alignment="CENTER">
+                <menus>
+                    <Menu mnemonicParsing="false" text="File">
+                        <items>
+                            <MenuItem mnemonicParsing="false" text="Close" />
+                        </items>
+                    </Menu>
+                    <Menu mnemonicParsing="false" text="Edit">
+                        <items>
+                            <MenuItem mnemonicParsing="false" text="Delete" />
+                        </items>
+                    </Menu>
+                    <Menu mnemonicParsing="false" text="Help">
+                        <items>
+                            <MenuItem mnemonicParsing="false" text="About" />
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+        </top>
+        <bottom>
+
+        </bottom>
+        <center>
+            <Pane BorderPane.alignment="CENTER">
+                <opaqueInsets>
+                    <Insets />
+                </opaqueInsets>
+            </Pane>
+        </center>
+
+    </BorderPane>
+
+</AnchorPane>
