@@ -1,5 +1,6 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
+import de.fhfrankfurt.viatrix.core.models.VehicleStats;
 import de.tudresden.sumo.objects.SumoColor;
 import de.tudresden.sumo.objects.SumoPosition2D;
 
@@ -59,6 +60,9 @@ public class VehicleDTO {
 
     /** Visual color used for rendering the vehicle. */
     private SumoColor color;
+
+    private VehicleStats stats;
+
 
     /**
      * Create a new VehicleRecord with the given identifier.
@@ -313,6 +317,15 @@ public class VehicleDTO {
      */
     public SumoColor getColor() {
         return color;
+    }
+
+    public VehicleDTO setStats(VehicleStats stats) {
+        this.stats = stats;
+        return this;
+    }
+
+    public VehicleStats getStats() {
+        return stats;
     }
     //endregion
 

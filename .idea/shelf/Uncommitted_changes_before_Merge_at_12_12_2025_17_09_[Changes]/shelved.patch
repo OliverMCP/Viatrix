@@ -1,0 +1,474 @@
+Index: src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java b/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java
+deleted file mode 100644
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ /dev/null	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
+@@ -1,6 +0,0 @@
+-package de.fhfrankfurt.viatrix.core.models;
+-
+-public class Vehicle {
+-
+-}
+-7
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+deleted file mode 100644
+--- a/.idea/misc.xml	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ /dev/null	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
+@@ -1,21 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ExternalStorageConfigurationManager" enabled="true" />
+-
+-  <component name="ProjectRootManager">
+-
+-  <component name="MavenProjectsManager">
+-    <option name="originalFiles">
+-      <list>
+-        <option value="$PROJECT_DIR$/pom.xml" />
+-      </list>
+-    </option>
+-  </component>
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_24" default="true" project-jdk-name="24" project-jdk-type="JavaSDK">
+-<<<<<<< HEAD
+-
+-=======
+->>>>>>> 7755480dbdd3bf7a2eba56fa083d9b5a1e76de29
+-    <output url="file://$PROJECT_DIR$/out" />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.gui.controller;\r\n\r\nimport de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;\r\nimport de.fhfrankfurt.viatrix.core.simulation.SimulationManager;\r\nimport de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;\r\nimport de.fhfrankfurt.viatrix.core.analytics.export.CSVExporter;\r\nimport de.fhfrankfurt.viatrix.core.analytics.export.PDFExporter;\r\nimport javafx.fxml.FXML;\r\nimport javafx.scene.control.Button;\r\nimport javafx.stage.FileChooser;\r\nimport javafx.stage.Stage;\r\n\r\nimport java.io.File;\r\nimport java.util.List;\r\nimport java.util.logging.Level;\r\nimport java.util.logging.Logger;\r\n\r\npublic class ViatrixMainController {\r\n\r\n    private static final Logger logger = Logger.getLogger(ViatrixMainController.class.getName());\r\n\r\n    @FXML\r\n    private Button exportCsvButton;\r\n\r\n    @FXML\r\n    private Button exportPdfButton;\r\n\r\n    @FXML\r\n    private Button exportAnalyticsPdfButton;\r\n\r\n    private Stage primaryStage;\r\n\r\n    public void setPrimaryStage(Stage stage) {\r\n        this.primaryStage = stage;\r\n    }\r\n\r\n    @FXML\r\n    public void initialize() {\r\n        // Button-Events\r\n        exportCsvButton.setOnAction(event -> exportVehiclesToCSV());\r\n        exportPdfButton.setOnAction(event -> exportVehiclesToPDF());\r\n        exportAnalyticsPdfButton.setOnAction(event -> exportAnalyticsToPDF());\r\n    }\r\n\r\n    private void exportVehiclesToCSV() {\r\n        List<VehicleDTO> vehicles = SimulationManager.getInstance().getSimulationState().getVehicles();\r\n        if (vehicles.isEmpty()) return;\r\n\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Save Vehicles CSV\");\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"CSV Files\", \"*.csv\"));\r\n        fileChooser.setInitialFileName(\"vehicles.csv\");\r\n        File file = fileChooser.showSaveDialog(primaryStage);\r\n\r\n        if (file != null) {\r\n            try {\r\n                CSVExporter.exportVehiclesToCSV(vehicles, file.getAbsolutePath());\r\n                logger.info(\"CSV exported successfully: \" + file.getAbsolutePath());\r\n            } catch (Exception e) {\r\n                logger.log(Level.SEVERE, \"Failed to export CSV\", e);\r\n            }\r\n        }\r\n    }\r\n\r\n    private void exportVehiclesToPDF() {\r\n        List<VehicleDTO> vehicles = SimulationManager.getInstance().getSimulationState().getVehicles();\r\n        if (vehicles.isEmpty()) return;\r\n\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Save Vehicles PDF\");\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"PDF Files\", \"*.pdf\"));\r\n        fileChooser.setInitialFileName(\"vehicles.pdf\");\r\n        File file = fileChooser.showSaveDialog(primaryStage);\r\n\r\n        if (file != null) {\r\n            try {\r\n                PDFExporter.exportVehiclesToPDF(vehicles, file.getAbsolutePath());\r\n                logger.info(\"PDF exported successfully: \" + file.getAbsolutePath());\r\n            } catch (Exception e) {\r\n                logger.log(Level.SEVERE, \"Failed to export PDF\", e);\r\n            }\r\n        }\r\n    }\r\n\r\n    private void exportAnalyticsToPDF() {\r\n        AnalyticsResult result = SimulationManager.getInstance()\r\n                .getAnalyticsService()\r\n                .calculateCurrentSimulationAnalytics();\r\n\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Save Analytics PDF\");\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"PDF Files\", \"*.pdf\"));\r\n        fileChooser.setInitialFileName(\"analytics.pdf\");\r\n        File file = fileChooser.showSaveDialog(primaryStage);\r\n\r\n        if (file != null) {\r\n            try {\r\n                PDFExporter.exportAnalyticsToPDF(result, file.getAbsolutePath());\r\n                logger.info(\"Analytics PDF exported successfully: \" + file.getAbsolutePath());\r\n            } catch (Exception e) {\r\n                logger.log(Level.SEVERE, \"Failed to export Analytics PDF\", e);\r\n            }\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java b/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java	(date 1765555765987)
+@@ -2,7 +2,7 @@
+ 
+ import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
+ import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
+-import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
++import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+ import de.fhfrankfurt.viatrix.core.analytics.export.CSVExporter;
+ import de.fhfrankfurt.viatrix.core.analytics.export.PDFExporter;
+ import javafx.fxml.FXML;
+@@ -19,87 +19,4 @@
+ 
+     private static final Logger logger = Logger.getLogger(ViatrixMainController.class.getName());
+ 
+-    @FXML
+-    private Button exportCsvButton;
+-
+-    @FXML
+-    private Button exportPdfButton;
+-
+-    @FXML
+-    private Button exportAnalyticsPdfButton;
+-
+-    private Stage primaryStage;
+-
+-    public void setPrimaryStage(Stage stage) {
+-        this.primaryStage = stage;
+-    }
+-
+-    @FXML
+-    public void initialize() {
+-        // Button-Events
+-        exportCsvButton.setOnAction(event -> exportVehiclesToCSV());
+-        exportPdfButton.setOnAction(event -> exportVehiclesToPDF());
+-        exportAnalyticsPdfButton.setOnAction(event -> exportAnalyticsToPDF());
+-    }
+-
+-    private void exportVehiclesToCSV() {
+-        List<VehicleDTO> vehicles = SimulationManager.getInstance().getSimulationState().getVehicles();
+-        if (vehicles.isEmpty()) return;
+-
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Save Vehicles CSV");
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+-        fileChooser.setInitialFileName("vehicles.csv");
+-        File file = fileChooser.showSaveDialog(primaryStage);
+-
+-        if (file != null) {
+-            try {
+-                CSVExporter.exportVehiclesToCSV(vehicles, file.getAbsolutePath());
+-                logger.info("CSV exported successfully: " + file.getAbsolutePath());
+-            } catch (Exception e) {
+-                logger.log(Level.SEVERE, "Failed to export CSV", e);
+-            }
+-        }
+-    }
+-
+-    private void exportVehiclesToPDF() {
+-        List<VehicleDTO> vehicles = SimulationManager.getInstance().getSimulationState().getVehicles();
+-        if (vehicles.isEmpty()) return;
+-
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Save Vehicles PDF");
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
+-        fileChooser.setInitialFileName("vehicles.pdf");
+-        File file = fileChooser.showSaveDialog(primaryStage);
+-
+-        if (file != null) {
+-            try {
+-                PDFExporter.exportVehiclesToPDF(vehicles, file.getAbsolutePath());
+-                logger.info("PDF exported successfully: " + file.getAbsolutePath());
+-            } catch (Exception e) {
+-                logger.log(Level.SEVERE, "Failed to export PDF", e);
+-            }
+-        }
+-    }
+-
+-    private void exportAnalyticsToPDF() {
+-        AnalyticsResult result = SimulationManager.getInstance()
+-                .getAnalyticsService()
+-                .calculateCurrentSimulationAnalytics();
+-
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Save Analytics PDF");
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
+-        fileChooser.setInitialFileName("analytics.pdf");
+-        File file = fileChooser.showSaveDialog(primaryStage);
+-
+-        if (file != null) {
+-            try {
+-                PDFExporter.exportAnalyticsToPDF(result, file.getAbsolutePath());
+-                logger.info("Analytics PDF exported successfully: " + file.getAbsolutePath());
+-            } catch (Exception e) {
+-                logger.log(Level.SEVERE, "Failed to export Analytics PDF", e);
+-            }
+-        }
+-    }
+ }
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a\" name=\"Changes\" comment=\"Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"main\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitHubPullRequestSearchHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPEN&quot;,\r\n    &quot;assignee&quot;: &quot;OliverMCP&quot;\r\n  }\r\n}</component>\r\n  <component name=\"GithubPullRequestsUISettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;url&quot;: &quot;https://github.com/adndiaye/JavaProjektaTeam-WS25.git&quot;,\r\n    &quot;accountId&quot;: &quot;13d6ee2e-1974-4df3-8277-4ee9e5c03206&quot;\r\n  }\r\n}</component>\r\n  <component name=\"MavenImportPreferences\">\r\n    <option name=\"generalSettings\">\r\n      <MavenGeneralSettings>\r\n        <option name=\"mavenHomeTypeForPersistence\" value=\"WRAPPER\" />\r\n      </MavenGeneralSettings>\r\n    </option>\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 6\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"35zc5iXOtGfXuyaQyBSZwauG7Z3\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"Application.ViatrixApplication.executor\": \"Run\",\r\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"RunOnceActivity.git.unshallow\": \"true\",\r\n    \"SHARE_PROJECT_CONFIGURATION_FILES\": \"true\",\r\n    \"com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1\": \"true\",\r\n    \"com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1\": \"true\",\r\n    \"git-widget-placeholder\": \"feature/analytics-export\",\r\n    \"ignore.virus.scanning.warn.message\": \"true\",\r\n    \"junie.onboarding.icon.badge.shown\": \"true\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"project.structure.last.edited\": \"Global Libraries\",\r\n    \"project.structure.proportion\": \"0.15\",\r\n    \"project.structure.side.proportion\": \"0.2\",\r\n    \"to.speed.mode.migration.done\": \"true\",\r\n    \"vue.rearranger.settings.migration\": \"true\"\r\n  }\r\n}]]></component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.27812.49\" />\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.27812.49\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a\" name=\"Changes\" comment=\"\" />\r\n      <created>1764116158686</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1764116158686</updated>\r\n      <workItem from=\"1764116159821\" duration=\"173000\" />\r\n      <workItem from=\"1765550231065\" duration=\"3402000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1765553392039</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1765553392039</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"2\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/.idea/workspace.xml	(date 1765555765985)
+@@ -4,11 +4,15 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes">
++    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small fixes:&#10;fix: Small bug fixes">
++      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -66,9 +70,10 @@
+     "node.js.selected.package.eslint": "(autodetect)",
+     "node.js.selected.package.tslint": "(autodetect)",
+     "nodejs_package_manager_path": "npm",
+-    "project.structure.last.edited": "Global Libraries",
++    "project.structure.last.edited": "Project",
+     "project.structure.proportion": "0.15",
+-    "project.structure.side.proportion": "0.2",
++    "project.structure.side.proportion": "0.15862069",
++    "settings.editor.selected.configurable": "project.propCompiler",
+     "to.speed.mode.migration.done": "true",
+     "vue.rearranger.settings.migration": "true"
+   }
+@@ -89,7 +94,7 @@
+       <option name="presentableId" value="Default" />
+       <updated>1764116158686</updated>
+       <workItem from="1764116159821" duration="173000" />
+-      <workItem from="1765550231065" duration="3402000" />
++      <workItem from="1765550231065" duration="5336000" />
+     </task>
+     <task id="LOCAL-00001" summary="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes">
+       <option name="closed" value="true" />
+@@ -99,7 +104,23 @@
+       <option name="project" value="LOCAL" />
+       <updated>1765553392039</updated>
+     </task>
+-    <option name="localTasksCounter" value="2" />
++    <task id="LOCAL-00002" summary="Small fixes:&#10;fix: Small bug fixes">
++      <option name="closed" value="true" />
++      <created>1765553695224</created>
++      <option name="number" value="00002" />
++      <option name="presentableId" value="LOCAL-00002" />
++      <option name="project" value="LOCAL" />
++      <updated>1765553695224</updated>
++    </task>
++    <task id="LOCAL-00003" summary="Small fixes:&#10;fix: Small bug fixes">
++      <option name="closed" value="true" />
++      <created>1765553895249</created>
++      <option name="number" value="00003" />
++      <option name="presentableId" value="LOCAL-00003" />
++      <option name="project" value="LOCAL" />
++      <updated>1765553895249</updated>
++    </task>
++    <option name="localTasksCounter" value="4" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -107,6 +128,7 @@
+   </component>
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes" />
+-    <option name="LAST_COMMIT_MESSAGE" value="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes" />
++    <MESSAGE value="Small fixes:&#10;fix: Small bug fixes" />
++    <option name="LAST_COMMIT_MESSAGE" value="Small fixes:&#10;fix: Small bug fixes" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.core.analytics.export;\r\n\r\nimport com.itextpdf.text.*;\r\nimport com.itextpdf.text.pdf.*;\r\n\r\nimport de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;\r\nimport de.fhfrankfurt.viatrix.core.models.LaneDTO;\r\nimport de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;\r\nimport de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;\r\n\r\nimport java.io.FileOutputStream;\r\nimport java.util.List;\r\n\r\npublic class PDFExporter {\r\n\r\n    private static Font titleFont = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);\r\n    private static Font headerFont = new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD);\r\n    private static Font cellFont = new Font(Font.FontFamily.HELVETICA, 11);\r\n    private static Document document;\r\n\r\n\r\n    // ------------------------ DOCUMENT SETUP -----------------------------------\r\n    public static void newDocument(String filePath) throws Exception {\r\n        document = new Document(PageSize.A4);\r\n        PdfWriter.getInstance(document, new FileOutputStream(filePath));\r\n        document.open();\r\n    }\r\n\r\n    public static void exportDocument() throws Exception {\r\n        if (document != null) {\r\n            document.close();\r\n        }\r\n        // Clear reference\r\n        document = null;\r\n    }\r\n\r\n\r\n    // ------------------------ VEHICLES ----------------------------------------\r\n\r\n    public static void addVehicles(List<VehicleDTO> vehicles) throws Exception {\r\n        PdfPTable table = new PdfPTable(4);\r\n        table.setWidthPercentage(100);\r\n\r\n        addHeader(table, \"VehicleID\");\r\n        addHeader(table, \"Type\");\r\n        addHeader(table, \"RouteID\");\r\n        addHeader(table, \"Depart\");\r\n\r\n        for (VehicleDTO v : vehicles) {\r\n            addCell(table, v.getId());\r\n            addCell(table, safe(v.getVehicleType() != null ? v.getVehicleType().getId() : null));\r\n            addCell(table, safe(v.getRouteId()));\r\n            addCell(table, safe(v.getDepart()));\r\n        }\r\n\r\n        document.add(new Paragraph(\"Vehicles in Simulation\", titleFont));\r\n        document.add(Chunk.NEWLINE);\r\n        document.add(table);\r\n    }\r\n\r\n    // ------------------------ LANES -------------------------------------------\r\n\r\n    public static void addLanes(List<LaneDTO> lanes) throws Exception {\r\n        PdfPTable table = new PdfPTable(2);\r\n        table.setWidthPercentage(100);\r\n\r\n        addHeader(table, \"LaneID\");\r\n        addHeader(table, \"ShapePoints\");\r\n\r\n        for (int i = 0; i < lanes.size(); i++) {\r\n            LaneDTO lane = lanes.get(i);\r\n            String coords = String.format(\"%.2f\",  lane.getPositions().coords.get(i).x)\r\n                    + \",\" + String.format(\"%.2f\", lane.getPositions().coords.get(i).y);\r\n\r\n            addCell(table, lane.getId());\r\n            addCell(table, safe(coords));\r\n        }\r\n\r\n        document.add(new Paragraph(\"Lanes in Simulation\", titleFont));\r\n        document.add(Chunk.NEWLINE);\r\n        document.add(table);\r\n    }\r\n\r\n    // ------------------------ TRAFFIC LIGHTS ----------------------------------\r\n\r\n    public static void addTrafficLights(List<TrafficLightDTO> tls) throws Exception {\r\n        PdfPTable table = new PdfPTable(3);\r\n        table.setWidthPercentage(100);\r\n\r\n        addHeader(table, \"TrafficLightID\");\r\n        addHeader(table, \"Position\");\r\n        addHeader(table, \"CurrentPhase\");\r\n\r\n\r\n        // TODO:\r\n        //  - Fix position formatting\r\n        //  - Fix TrafficlightDTO\r\n        for (TrafficLightDTO t : tls) {\r\n            addCell(table, t.getJunction().getId());\r\n            addCell(table, safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null));\r\n            addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));\r\n        }\r\n\r\n        document.add(new Paragraph(\"Traffic Lights in Simulation\", titleFont));\r\n        document.add(Chunk.NEWLINE);\r\n        document.add(table);\r\n    }\r\n\r\n    // ------------------------ ANALYTICS ---------------------------------------\r\n\r\n    public static void addAnalytics(AnalyticsResult r) throws Exception {\r\n        PdfPTable table = new PdfPTable(2);\r\n        table.setWidthPercentage(100);\r\n\r\n        addHeader(table, \"Metric\");\r\n        addHeader(table, \"Value\");\r\n\r\n        addMetric(table, \"Total Distance\", r.getTotalDistance());\r\n        addMetric(table, \"Average Distance\", r.getAvgDistance());\r\n\r\n        addMetric(table, \"Average Speed\", r.getAvgSpeed());\r\n\r\n        addMetric(table, \"Average Acceleration\", r.getAvgAcceleration());\r\n        addMetric(table, \"Average Deceleration\", r.getAvgDeceleration());\r\n\r\n        addMetric(table, \"Speed Deviation\", r.getAvgSpeedDeviation());\r\n\r\n        addMetric(table, \"Stopped Count\", r.getStoppedCount());\r\n\r\n        addMetric(table, \"Total Fuel Consumption\", r.getTotalFuelConsumption());\r\n        addMetric(table, \"Avg Fuel Consumption\", r.getAvgFuelConsumption());\r\n\r\n        addMetric(table, \"Total Electricity\", r.getTotalElectricityConsumption());\r\n        addMetric(table, \"Avg Electricity\", r.getAvgElectricityConsumption());\r\n\r\n        addMetric(table, \"Total CO2\", r.getTotalCO2());\r\n        addMetric(table, \"Avg CO2\", r.getAvgCO2());\r\n\r\n        addMetric(table, \"Total CO\", r.getTotalCO());\r\n        addMetric(table, \"Avg CO\", r.getAvgCO());\r\n\r\n        addMetric(table, \"Total HC\", r.getTotalHC());\r\n        addMetric(table, \"Avg HC\", r.getAvgHC());\r\n\r\n        addMetric(table, \"Total NOx\", r.getTotalNOx());\r\n        addMetric(table, \"Avg NOx\", r.getAvgNOx());\r\n\r\n        addMetric(table, \"Total PMx\", r.getTotalPMx());\r\n        addMetric(table, \"Avg PMx\", r.getAvgPMx());\r\n\r\n        addMetric(table, \"Average Noise\", r.getAvgNoise());\r\n\r\n        document.add(new Paragraph(\"Analytics Summary\", titleFont));\r\n        document.add(Chunk.NEWLINE);\r\n        document.add(table);\r\n    }\r\n\r\n    // ------------------------ UTILS -------------------------------------------\r\n\r\n    private static void addHeader(PdfPTable table, String text) {\r\n        PdfPCell cell = new PdfPCell(new Phrase(text, headerFont));\r\n        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);\r\n        cell.setHorizontalAlignment(Element.ALIGN_CENTER);\r\n        table.addCell(cell);\r\n    }\r\n\r\n    private static void addCell(PdfPTable table, String text) {\r\n        PdfPCell cell = new PdfPCell(new Phrase(text != null ? text : \"N/A\", cellFont));\r\n        cell.setHorizontalAlignment(Element.ALIGN_CENTER);\r\n        table.addCell(cell);\r\n    }\r\n\r\n    private static void addMetric(PdfPTable table, String metric, double value) {\r\n        addCell(table, metric);\r\n        addCell(table, String.valueOf(value));\r\n    }\r\n\r\n    private static String safe(Object o) {\r\n        return o == null ? \"N/A\" : o.toString();\r\n    }\r\n\r\n    // ------------------------ IMAGE SUPPORT -----------------------------\r\n\r\n    /**\r\n     * Adds a list of images to the document (fully optional).\r\n     */\r\n    public static void addImages(List<Image> images) throws Exception {\r\n        if (images == null || images.isEmpty()) return;\r\n\r\n        document.add(Chunk.NEWLINE);\r\n        document.add(new Paragraph(\"Attached Images:\", titleFont));\r\n        document.add(Chunk.NEWLINE);\r\n\r\n        for (Image img : images) {\r\n            img.scaleToFit(500, 350);\r\n            img.setAlignment(Element.ALIGN_CENTER);\r\n            document.add(img);\r\n            document.add(Chunk.NEWLINE);\r\n        }\r\n    }\r\n\r\n    /**\r\n     * Loads PNG/JPG from a file on disk.\r\n     */\r\n    public static Image loadImage(String path) {\r\n        try {\r\n            return Image.getInstance(path);\r\n        } catch (Exception e) {\r\n            System.err.println(\"Could not load image: \" + path);\r\n            return null;\r\n        }\r\n    }\r\n\r\n    /**\r\n     * Converts BufferedImage → iText Image (useful for JavaFX snapshots & charts)\r\n     */\r\n    public static Image fromBufferedImage(java.awt.image.BufferedImage bImg) {\r\n        try {\r\n            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();\r\n            javax.imageio.ImageIO.write(bImg, \"png\", baos);\r\n            return Image.getInstance(baos.toByteArray());\r\n        } catch (Exception e) {\r\n            System.err.println(\"Failed to convert BufferedImage\");\r\n            return null;\r\n        }\r\n    }\r\n}\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java b/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java	(date 1765555765987)
+@@ -98,7 +98,8 @@
+         for (TrafficLightDTO t : tls) {
+             addCell(table, t.getJunction().getId());
+             addCell(table, safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null));
+-            addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
++            //addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
++            addCell(table, "N/A");
+         }
+ 
+         document.add(new Paragraph("Traffic Lights in Simulation", titleFont));
+Index: src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.core.analytics.export;\r\n\r\nimport de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;\r\nimport de.fhfrankfurt.viatrix.core.models.LaneDTO;\r\nimport de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;\r\nimport de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;\r\n\r\nimport java.io.FileWriter;\r\nimport java.io.IOException;\r\nimport java.util.List;\r\n\r\npublic class CSVExporter {\r\n    // ------------------------- VEHICLES --------------------------------------\r\n\r\n    public static void exportVehicles(List<VehicleDTO> vehicles, String filePath) throws IOException {\r\n        FileWriter writer = new FileWriter(filePath);\r\n\r\n        writer.write(\"VehicleID,Type,RouteID,Depart\\n\");\r\n\r\n        for (VehicleDTO v : vehicles) {\r\n            writer.write(String.join(\",\",\r\n                    v.getId(),\r\n                    safe(v.getVehicleType() != null ? v.getVehicleType().getId() : null),\r\n                    safe(v.getRouteId()),\r\n                    safe(v.getDepart())\r\n            ));\r\n            writer.write(\"\\n\");\r\n        }\r\n\r\n        writer.close();\r\n    }\r\n\r\n    // --------------------------- LANES ---------------------------------------\r\n\r\n    public static void exportLanes(List<LaneDTO> lanes, String filePath) throws IOException {\r\n        FileWriter writer = new FileWriter(filePath);\r\n\r\n        writer.write(\"LaneID,ShapePoints\\n\");\r\n\r\n        for (int i = 0; i < lanes.size(); i++) {\r\n            LaneDTO lane = lanes.get(i);\r\n            String coords = String.format(\"%.2f\",  lane.getPositions().coords.get(i).x)\r\n                    + \",\" + String.format(\"%.2f\", lane.getPositions().coords.get(i).y);\r\n\r\n            writer.write(String.join(\",\",\r\n                    lane.getId(),\r\n                    safe(coords)\r\n            ));\r\n            writer.write(\"\\n\");\r\n        }\r\n\r\n        writer.close();\r\n    }\r\n\r\n    // ------------------------ TRAFFIC LIGHTS ---------------------------------\r\n\r\n    public static void exportTrafficLights(List<TrafficLightDTO> tls, String filePath) throws IOException {\r\n        FileWriter writer = new FileWriter(filePath);\r\n\r\n        writer.write(\"TrafficLightID,Position,CurrentPhase\\n\");\r\n\r\n\r\n        // TODO: Fix this\r\n        for (TrafficLightDTO t : tls) {\r\n            writer.write(String.join(\",\",\r\n                    t.getJunction().getId(),\r\n                    safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null),\r\n                    safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null)\r\n            ));\r\n            writer.write(\"\\n\");\r\n        }\r\n\r\n        writer.close();\r\n    }\r\n\r\n    // ------------------------ ANALYTICS RESULT -------------------------------\r\n\r\n    public static void exportAnalytics(AnalyticsResult r, String filePath) throws IOException {\r\n        FileWriter writer = new FileWriter(filePath);\r\n\r\n        writer.write(\"Metric,Value\\n\");\r\n\r\n        writer.write(\"TotalDistance,\" + r.getTotalDistance() + \"\\n\");\r\n        writer.write(\"AvgDistance,\" + r.getAvgDistance() + \"\\n\");\r\n\r\n        writer.write(\"AvgSpeed,\" + r.getAvgSpeed() + \"\\n\");\r\n\r\n        writer.write(\"AvgAcceleration,\" + r.getAvgAcceleration() + \"\\n\");\r\n        writer.write(\"AvgDeceleration,\" + r.getAvgDeceleration() + \"\\n\");\r\n\r\n        writer.write(\"AvgSpeedDeviation,\" + r.getAvgSpeedDeviation() + \"\\n\");\r\n\r\n        writer.write(\"StoppedCount,\" + r.getStoppedCount() + \"\\n\");\r\n\r\n        writer.write(\"TotalFuelConsumption,\" + r.getTotalFuelConsumption() + \"\\n\");\r\n        writer.write(\"AvgFuelConsumption,\" + r.getAvgFuelConsumption() + \"\\n\");\r\n\r\n        writer.write(\"TotalElectricityConsumption,\" + r.getTotalElectricityConsumption() + \"\\n\");\r\n        writer.write(\"AvgElectricityConsumption,\" + r.getAvgElectricityConsumption() + \"\\n\");\r\n\r\n        writer.write(\"TotalCO2,\" + r.getTotalCO2() + \"\\n\");\r\n        writer.write(\"AvgCO2,\" + r.getAvgCO2() + \"\\n\");\r\n\r\n        writer.write(\"TotalCO,\" + r.getTotalCO() + \"\\n\");\r\n        writer.write(\"AvgCO,\" + r.getAvgCO() + \"\\n\");\r\n\r\n        writer.write(\"TotalHC,\" + r.getTotalHC() + \"\\n\");\r\n        writer.write(\"AvgHC,\" + r.getAvgHC() + \"\\n\");\r\n\r\n        writer.write(\"TotalNOx,\" + r.getTotalNOx() + \"\\n\");\r\n        writer.write(\"AvgNOx,\" + r.getAvgNOx() + \"\\n\");\r\n\r\n        writer.write(\"TotalPMx,\" + r.getTotalPMx() + \"\\n\");\r\n        writer.write(\"AvgPMx,\" + r.getAvgPMx() + \"\\n\");\r\n\r\n        writer.write(\"AvgNoise,\" + r.getAvgNoise() + \"\\n\");\r\n\r\n        writer.close();\r\n    }\r\n\r\n    // ------------------------- UTIL ------------------------------------------\r\n\r\n    private static String safe(Object o) {\r\n        return o == null ? \"N/A\" : o.toString().replace(\",\", \";\");\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java b/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java	(date 1765555765986)
+@@ -65,7 +65,8 @@
+             writer.write(String.join(",",
+                     t.getJunction().getId(),
+                     safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null),
+-                    safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null)
++                    "N/A"
++                    //safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null)
+             ));
+             writer.write("\n");
+         }
+Index: src/main/java/module-info.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>\r\nmodule de.fhfrankfurt.viatrix {\r\n    requires javafx.controls;\r\n    requires javafx.fxml;\r\n    requires TraaS;\r\n    requires java.desktop;\r\n    requires java.logging;\r\n\r\n    requires itextpdf; // <-- add this\r\n    requires org.apache.commons.csv;\r\n    requires java.logging;\r\n\r\n    opens de.fhfrankfurt.viatrix to javafx.fxml;\r\n    exports de.fhfrankfurt.viatrix;\r\n    exports de.fhfrankfurt.viatrix.gui.controller;\r\n    exports de.fhfrankfurt.viatrix.core.analytics.export;\r\n    opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/module-info.java b/src/main/java/module-info.java
+--- a/src/main/java/module-info.java	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/src/main/java/module-info.java	(date 1765555765988)
+@@ -8,7 +8,6 @@
+ 
+     requires itextpdf; // <-- add this
+     requires org.apache.commons.csv;
+-    requires java.logging;
+ 
+     opens de.fhfrankfurt.viatrix to javafx.fxml;
+     exports de.fhfrankfurt.viatrix;
+Index: src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n\r\n\r\n<?import javafx.scene.*?>\r\n<?import javafx.scene.chart.*?>\r\n<?import javafx.scene.control.*?>\r\n<?import javafx.scene.layout.*?>\r\n<?import javafx.scene.shape.*?>\r\n<?import javafx.scene.text.*?>\r\n\r\n<AnchorPane prefHeight=\"720.0\" prefWidth=\"1280.0\" xmlns=\"http://javafx.com/javafx/17.0.12\" xmlns:fx=\"http://javafx.com/fxml/1\" fx:controller=\"de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController\">\r\n   <children>\r\n      <BorderPane layoutX=\"540.0\" layoutY=\"260.0\" prefHeight=\"720.0\" prefWidth=\"1282.0\" AnchorPane.bottomAnchor=\"0.0\" AnchorPane.leftAnchor=\"0.0\" AnchorPane.rightAnchor=\"0.0\" AnchorPane.topAnchor=\"0.0\">\r\n         <top>\r\n            <MenuBar prefHeight=\"17.0\" prefWidth=\"1280.0\" BorderPane.alignment=\"CENTER\">\r\n              <menus>\r\n                <Menu mnemonicParsing=\"false\" text=\"File\">\r\n                  <items>\r\n                    <MenuItem mnemonicParsing=\"false\" text=\"Close\" />\r\n                  </items>\r\n                </Menu>\r\n                <Menu mnemonicParsing=\"false\" text=\"Edit\">\r\n                  <items>\r\n                    <MenuItem mnemonicParsing=\"false\" text=\"Delete\" />\r\n                  </items>\r\n                </Menu>\r\n                  <Menu mnemonicParsing=\"false\" text=\"View\">\r\n                    <items>\r\n                      <MenuItem mnemonicParsing=\"false\" text=\"Action 1\" />\r\n                    </items>\r\n                  </Menu>\r\n                  <Menu mnemonicParsing=\"false\" text=\"Simulation\">\r\n                    <items>\r\n                      <MenuItem mnemonicParsing=\"false\" text=\"Action 1\" />\r\n                    </items>\r\n                  </Menu>\r\n                <Menu mnemonicParsing=\"false\" text=\"Help\">\r\n                  <items>\r\n                    <MenuItem mnemonicParsing=\"false\" text=\"About\" />\r\n                  </items>\r\n                </Menu>\r\n              </menus>\r\n            </MenuBar>\r\n         </top>\r\n         <bottom>\r\n            <AnchorPane prefHeight=\"752.0\" prefWidth=\"1268.0\" BorderPane.alignment=\"CENTER\">\r\n               <children>\r\n                  <Line endX=\"-302.1000061035156\" endY=\"504.4000244140625\" layoutX=\"556.0\" layoutY=\"246.0\" startX=\"-302.1000061035156\" startY=\"-204.39999389648438\" />\r\n                  <Line endX=\"106.9000244140625\" endY=\"514.800048828125\" layoutX=\"892.0\" layoutY=\"234.0\" startX=\"100.9000244140625\" startY=\"-193.10000610351562\" />\r\n                  <Label graphicTextGap=\"20.0\" layoutX=\"14.0\" layoutY=\"52.0\" prefHeight=\"32.0\" prefWidth=\"229.0\" styleClass=\"Headline\" text=\"Vehicle Controls\">\r\n                     <font>\r\n                        <Font size=\"25.0\" />\r\n                     </font></Label>\r\n                  <Line endX=\"254.3999786376953\" endY=\"419.79998779296875\" startX=\"-6.300000190734863\" startY=\"419.79998779296875\" />\r\n                  <Line endX=\"181.5999755859375\" endY=\"6.103515625E-5\" layoutX=\"1100.0\" layoutY=\"596.0\" startX=\"-100.0\" />\r\n                  <Label layoutX=\"15.0\" layoutY=\"427.0\" prefHeight=\"35.0\" prefWidth=\"227.0\" text=\"Filter / Group:\">\r\n                     <font>\r\n                        <Font size=\"25.0\" />\r\n                     </font>\r\n                  </Label>\r\n                  <Label layoutX=\"1008.0\" layoutY=\"52.0\" prefHeight=\"33.0\" prefWidth=\"268.0\" text=\"Analytics\">\r\n                     <font>\r\n                        <Font size=\"25.0\" />\r\n                     </font>\r\n                  </Label>\r\n                  <Label layoutX=\"1008.0\" layoutY=\"605.0\" prefHeight=\"29.0\" prefWidth=\"262.0\" text=\"Export\">\r\n                     <font>\r\n                        <Font size=\"25.0\" />\r\n                     </font>\r\n                  </Label>\r\n                  <Button layoutX=\"1008.0\" layoutY=\"643.0\" mnemonicParsing=\"false\" prefHeight=\"38.0\" prefWidth=\"63.0\" text=\"CSV\" />\r\n                  <Button layoutX=\"1080.0\" layoutY=\"643.0\" mnemonicParsing=\"false\" prefHeight=\"38.0\" prefWidth=\"65.0\" text=\"PDF\" />\r\n                  <Button layoutX=\"1153.0\" layoutY=\"643.0\" mnemonicParsing=\"false\" prefHeight=\"38.0\" prefWidth=\"100.0\" text=\"Export Services\" />\r\n                  <ScatterChart layoutX=\"1016.0\" layoutY=\"376.0\" prefHeight=\"198.0\" prefWidth=\"246.0\">\r\n                    <xAxis>\r\n                      <CategoryAxis side=\"BOTTOM\" />\r\n                    </xAxis>\r\n                    <yAxis>\r\n                      <NumberAxis prefHeight=\"145.0\" prefWidth=\"0.0\" side=\"LEFT\" />\r\n                    </yAxis>\r\n                  </ScatterChart>\r\n                  <BarChart layoutX=\"1000.0\" layoutY=\"116.0\" prefHeight=\"212.0\" prefWidth=\"254.0\">\r\n                    <xAxis>\r\n                      <CategoryAxis side=\"BOTTOM\" />\r\n                    </xAxis>\r\n                    <yAxis>\r\n                      <NumberAxis side=\"LEFT\" />\r\n                    </yAxis>\r\n                  </BarChart>\r\n                  <ChoiceBox layoutX=\"30.0\" layoutY=\"475.0\" prefWidth=\"150.0\" />\r\n                  <ChoiceBox layoutX=\"30.0\" layoutY=\"512.0\" prefWidth=\"150.0\" />\r\n                  <ChoiceBox layoutX=\"30.0\" layoutY=\"548.0\" prefWidth=\"150.0\" />\r\n                  <ChoiceBox layoutX=\"30.0\" layoutY=\"582.0\" prefWidth=\"150.0\" />\r\n                  <Label layoutX=\"189.0\" layoutY=\"479.0\" text=\"Traffic light\" />\r\n                  <Label layoutX=\"189.0\" layoutY=\"516.0\" text=\"Street\" />\r\n                  <Label layoutX=\"192.0\" layoutY=\"552.0\" text=\"Traffic\" />\r\n                  <Label layoutX=\"192.0\" layoutY=\"586.0\" text=\"Car's\" />\r\n               </children>\r\n\r\n            </AnchorPane>\r\n         </bottom></BorderPane>\r\n      <BorderPane layoutY=\"24.0\" prefHeight=\"36.0\" prefWidth=\"1280.0\">\r\n         <top>\r\n            <AnchorPane prefHeight=\"44.0\" prefWidth=\"1280.0\" BorderPane.alignment=\"CENTER\">\r\n               <children>\r\n                  <Button layoutX=\"6.0\" layoutY=\"10.0\" mnemonicParsing=\"false\" text=\"Play\" />\r\n                  <Button layoutX=\"44.0\" layoutY=\"10.0\" mnemonicParsing=\"false\" text=\"Stop\" />\r\n                  <Label layoutX=\"237.0\" layoutY=\"1.0\" text=\"Deadlive\" />\r\n                  <ToggleButton layoutX=\"1078.0\" layoutY=\"9.0\" mnemonicParsing=\"false\" text=\"2D / 3D\" />\r\n                  <Slider layoutX=\"106.0\" layoutY=\"16.0\" prefHeight=\"14.0\" prefWidth=\"105.0\" />\r\n                  <ProgressBar layoutX=\"237.0\" layoutY=\"21.0\" prefHeight=\"18.0\" prefWidth=\"125.0\" progress=\"0.0\" />\r\n                  <Line endX=\"1196.0\" layoutX=\"84.0\" layoutY=\"43.0\" startX=\"-100.0\" />\r\n                  <ToggleButton layoutX=\"1164.0\" layoutY=\"9.0\" mnemonicParsing=\"false\" text=\"Darkmode\" />\r\n               </children>\r\n            </AnchorPane>\r\n         </top></BorderPane>\r\n\r\n            </Pane>\r\n         </center></BorderPane>\r\n      <PieChart />\r\n   </children>\r\n</AnchorPane>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml b/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml
+--- a/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml	(revision ee732129de19477d1f6ecc001c5f32d8ece707ab)
++++ b/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml	(date 1765555765988)
+@@ -1,122 +1,53 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ 
+-
+-<?import javafx.scene.*?>
+-<?import javafx.scene.chart.*?>
++<?import javafx.geometry.*?>
+ <?import javafx.scene.control.*?>
+ <?import javafx.scene.layout.*?>
+-<?import javafx.scene.shape.*?>
+-<?import javafx.scene.text.*?>
+ 
+ <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
+-   <children>
+-      <BorderPane layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+-         <top>
+-            <MenuBar prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
+-              <menus>
+-                <Menu mnemonicParsing="false" text="File">
+-                  <items>
+-                    <MenuItem mnemonicParsing="false" text="Close" />
+-                  </items>
+-                </Menu>
+-                <Menu mnemonicParsing="false" text="Edit">
+-                  <items>
+-                    <MenuItem mnemonicParsing="false" text="Delete" />
+-                  </items>
+-                </Menu>
+-                  <Menu mnemonicParsing="false" text="View">
+-                    <items>
+-                      <MenuItem mnemonicParsing="false" text="Action 1" />
+-                    </items>
+-                  </Menu>
+-                  <Menu mnemonicParsing="false" text="Simulation">
+-                    <items>
+-                      <MenuItem mnemonicParsing="false" text="Action 1" />
+-                    </items>
+-                  </Menu>
+-                <Menu mnemonicParsing="false" text="Help">
+-                  <items>
+-                    <MenuItem mnemonicParsing="false" text="About" />
+-                  </items>
+-                </Menu>
+-              </menus>
++    <HBox prefHeight="720.0" prefWidth="1280.0" />
++    <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
++        <left>
++            <VBox maxWidth="350.0" prefHeight="2000.0" prefWidth="320.0" BorderPane.alignment="CENTER">
++                <Pane prefHeight="200.0" prefWidth="200.0" />
++                <Pane prefHeight="200.0" prefWidth="200.0" />
++            </VBox>
++        </left>
++        <right>
++            <VBox maxWidth="350.0" prefHeight="695.0" prefWidth="320.0" BorderPane.alignment="CENTER" />
++        </right>
++        <top>
++            <MenuBar BorderPane.alignment="CENTER">
++                <menus>
++                    <Menu mnemonicParsing="false" text="File">
++                        <items>
++                            <MenuItem mnemonicParsing="false" text="Close" />
++                        </items>
++                    </Menu>
++                    <Menu mnemonicParsing="false" text="Edit">
++                        <items>
++                            <MenuItem mnemonicParsing="false" text="Delete" />
++                        </items>
++                    </Menu>
++                    <Menu mnemonicParsing="false" text="Help">
++                        <items>
++                            <MenuItem mnemonicParsing="false" text="About" />
++                        </items>
++                    </Menu>
++                </menus>
+             </MenuBar>
+-         </top>
+-         <bottom>
+-            <AnchorPane prefHeight="752.0" prefWidth="1268.0" BorderPane.alignment="CENTER">
+-               <children>
+-                  <Line endX="-302.1000061035156" endY="504.4000244140625" layoutX="556.0" layoutY="246.0" startX="-302.1000061035156" startY="-204.39999389648438" />
+-                  <Line endX="106.9000244140625" endY="514.800048828125" layoutX="892.0" layoutY="234.0" startX="100.9000244140625" startY="-193.10000610351562" />
+-                  <Label graphicTextGap="20.0" layoutX="14.0" layoutY="52.0" prefHeight="32.0" prefWidth="229.0" styleClass="Headline" text="Vehicle Controls">
+-                     <font>
+-                        <Font size="25.0" />
+-                     </font></Label>
+-                  <Line endX="254.3999786376953" endY="419.79998779296875" startX="-6.300000190734863" startY="419.79998779296875" />
+-                  <Line endX="181.5999755859375" endY="6.103515625E-5" layoutX="1100.0" layoutY="596.0" startX="-100.0" />
+-                  <Label layoutX="15.0" layoutY="427.0" prefHeight="35.0" prefWidth="227.0" text="Filter / Group:">
+-                     <font>
+-                        <Font size="25.0" />
+-                     </font>
+-                  </Label>
+-                  <Label layoutX="1008.0" layoutY="52.0" prefHeight="33.0" prefWidth="268.0" text="Analytics">
+-                     <font>
+-                        <Font size="25.0" />
+-                     </font>
+-                  </Label>
+-                  <Label layoutX="1008.0" layoutY="605.0" prefHeight="29.0" prefWidth="262.0" text="Export">
+-                     <font>
+-                        <Font size="25.0" />
+-                     </font>
+-                  </Label>
+-                  <Button layoutX="1008.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="63.0" text="CSV" />
+-                  <Button layoutX="1080.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="65.0" text="PDF" />
+-                  <Button layoutX="1153.0" layoutY="643.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="100.0" text="Export Services" />
+-                  <ScatterChart layoutX="1016.0" layoutY="376.0" prefHeight="198.0" prefWidth="246.0">
+-                    <xAxis>
+-                      <CategoryAxis side="BOTTOM" />
+-                    </xAxis>
+-                    <yAxis>
+-                      <NumberAxis prefHeight="145.0" prefWidth="0.0" side="LEFT" />
+-                    </yAxis>
+-                  </ScatterChart>
+-                  <BarChart layoutX="1000.0" layoutY="116.0" prefHeight="212.0" prefWidth="254.0">
+-                    <xAxis>
+-                      <CategoryAxis side="BOTTOM" />
+-                    </xAxis>
+-                    <yAxis>
+-                      <NumberAxis side="LEFT" />
+-                    </yAxis>
+-                  </BarChart>
+-                  <ChoiceBox layoutX="30.0" layoutY="475.0" prefWidth="150.0" />
+-                  <ChoiceBox layoutX="30.0" layoutY="512.0" prefWidth="150.0" />
+-                  <ChoiceBox layoutX="30.0" layoutY="548.0" prefWidth="150.0" />
+-                  <ChoiceBox layoutX="30.0" layoutY="582.0" prefWidth="150.0" />
+-                  <Label layoutX="189.0" layoutY="479.0" text="Traffic light" />
+-                  <Label layoutX="189.0" layoutY="516.0" text="Street" />
+-                  <Label layoutX="192.0" layoutY="552.0" text="Traffic" />
+-                  <Label layoutX="192.0" layoutY="586.0" text="Car's" />
+-               </children>
++        </top>
++        <bottom>
+ 
+-            </AnchorPane>
+-         </bottom></BorderPane>
+-      <BorderPane layoutY="24.0" prefHeight="36.0" prefWidth="1280.0">
+-         <top>
+-            <AnchorPane prefHeight="44.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
+-               <children>
+-                  <Button layoutX="6.0" layoutY="10.0" mnemonicParsing="false" text="Play" />
+-                  <Button layoutX="44.0" layoutY="10.0" mnemonicParsing="false" text="Stop" />
+-                  <Label layoutX="237.0" layoutY="1.0" text="Deadlive" />
+-                  <ToggleButton layoutX="1078.0" layoutY="9.0" mnemonicParsing="false" text="2D / 3D" />
+-                  <Slider layoutX="106.0" layoutY="16.0" prefHeight="14.0" prefWidth="105.0" />
+-                  <ProgressBar layoutX="237.0" layoutY="21.0" prefHeight="18.0" prefWidth="125.0" progress="0.0" />
+-                  <Line endX="1196.0" layoutX="84.0" layoutY="43.0" startX="-100.0" />
+-                  <ToggleButton layoutX="1164.0" layoutY="9.0" mnemonicParsing="false" text="Darkmode" />
+-               </children>
+-            </AnchorPane>
+-         </top></BorderPane>
+-
++        </bottom>
++        <center>
++            <Pane BorderPane.alignment="CENTER">
++                <opaqueInsets>
++                    <Insets />
++                </opaqueInsets>
+             </Pane>
+-         </center></BorderPane>
+-      <PieChart />
+-   </children>
++        </center>
++
++    </BorderPane>
++
+ </AnchorPane>

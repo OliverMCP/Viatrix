@@ -7,7 +7,11 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="Viatrix" />
+        <module name="ViatrixBuildTest1" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Viatrix" target="24" />
+    </bytecodeTargetLevel>
   </component>
 </project>
