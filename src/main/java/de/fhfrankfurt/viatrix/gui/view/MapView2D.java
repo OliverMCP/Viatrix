@@ -78,7 +78,7 @@ public class MapView2D extends Pane {
      * It adds lanes and vehicles to the view and updates their positions.
      */
     public void buildView() {
-        logger.info("Building MapView2D...");
+        logger.fine("Building MapView2D...");
 
         // Ensure the view size and clipping are up to date
         updateClip();

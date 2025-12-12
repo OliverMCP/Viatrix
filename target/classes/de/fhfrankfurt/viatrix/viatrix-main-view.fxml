@@ -36,6 +36,13 @@
                 </Menu>
               </menus>
             </MenuBar>
-         </top></BorderPane>
-   </children>
+        </top>
+        <bottom>
+
+        </bottom>
+        <center>
+        </center>
+
+    </BorderPane>
+    </children>
 </AnchorPane>
