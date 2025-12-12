@@ -1,6 +1,6 @@
 package de.fhfrankfurt.viatrix.core.models;
 
-public class StressTest {
+public class StressTestClass {
     public enum RouteMode {
         RANDOM_NEW,
         RANDOM_EXISTING,
@@ -13,9 +13,9 @@ public class StressTest {
     private RouteMode routeMode;
     private String routeId; // nur gesetzt, wenn routeMode == FIXED
 
-    public StressTest() { }
+    public StressTestClass() { }
 
-    public StressTest(String laneId, int numberOfVehicles, String depart, RouteMode routeMode) {
+    public StressTestClass(String laneId, int numberOfVehicles, String depart, RouteMode routeMode) {
         this.laneId = laneId;
         this.numberOfVehicles = numberOfVehicles;
         this.depart = depart;
