@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small fixes:&#10;fix: Small bug fixes">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="-">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/assets/images/icon.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -22,7 +20,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="feature/simulation-views" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -56,28 +54,56 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Unnamed.executor": "Run",
+    "Application.Viatrix.executor": "Run",
     "Application.ViatrixApplication.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "feature/analytics-export",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.15862069",
-    "settings.editor.selected.configurable": "project.propCompiler",
+    "settings.editor.selected.configurable": "editing.templates",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
+      <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\java\de\fhfrankfurt\viatrix\gui\view" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Viatrix" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="de.fhfrankfurt.viatrix.ViatrixApplication" />
+      <module name="ViatrixBuildTest1" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ViatrixBuildTest1" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ViatrixBuildTest1" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -94,41 +120,26 @@
       <option name="presentableId" value="Default" />
       <updated>1764116158686</updated>
       <workItem from="1764116159821" duration="173000" />
-      <workItem from="1765550231065" duration="5336000" />
+      <workItem from="1764116427797" duration="2533000" />
+      <workItem from="1765392607733" duration="7863000" />
+      <workItem from="1765463986458" duration="8211000" />
     </task>
-    <task id="LOCAL-00001" summary="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes">
+    <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
-      <created>1765553392039</created>
+      <created>1764116458835</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1765553392039</updated>
+      <updated>1764116458835</updated>
     </task>
-    <task id="LOCAL-00002" summary="Small fixes:&#10;fix: Small bug fixes">
-      <option name="closed" value="true" />
-      <created>1765553695224</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1765553695224</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Small fixes:&#10;fix: Small bug fixes">
-      <option name="closed" value="true" />
-      <created>1765553895249</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1765553895249</updated>
-    </task>
-    <option name="localTasksCounter" value="4" />
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes" />
-    <MESSAGE value="Small fixes:&#10;fix: Small bug fixes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Small fixes:&#10;fix: Small bug fixes" />
+    <MESSAGE value="-" />
+    <option name="LAST_COMMIT_MESSAGE" value="-" />
   </component>
 </project>

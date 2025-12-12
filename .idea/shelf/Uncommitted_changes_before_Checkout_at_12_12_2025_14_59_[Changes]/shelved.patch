@@ -1,0 +1,356 @@
+Index: src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.utils;\r\n\r\nimport javafx.stage.FileChooser;\r\nimport java.io.File;\r\n\r\npublic class FileController {\r\n\r\n    public static File openSumoConfigFile() {\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Open SUMO Config File\");\r\n        fileChooser.setInitialDirectory(new File(System.getProperty(\"user.home\")));\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"SUMO Configuration File\", \"*.sumocfg\"));\r\n        return fileChooser.showOpenDialog(null);\r\n    }\r\n\r\n    public static File openNetworkFile() {\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Open SUMO Network File\");\r\n        fileChooser.setInitialDirectory(new File(System.getProperty(\"user.home\")));\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"SUMO Network File\", \"*.net.xml\"));\r\n        return fileChooser.showOpenDialog(null);\r\n    }\r\n\r\n    public static File openRouteFile() {\r\n        FileChooser fileChooser = new FileChooser();\r\n        fileChooser.setTitle(\"Open SUMO Route File\");\r\n        fileChooser.setInitialDirectory(new File(System.getProperty(\"user.home\")));\r\n        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(\"*.rou.xml\"));\r\n        return fileChooser.showOpenDialog(null);\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java b/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java	(date 1765547648330)
+@@ -1,31 +1,0 @@
+-package de.fhfrankfurt.viatrix.utils;
+-
+-import javafx.stage.FileChooser;
+-import java.io.File;
+-
+-public class FileController {
+-
+-    public static File openSumoConfigFile() {
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Open SUMO Config File");
+-        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SUMO Configuration File", "*.sumocfg"));
+-        return fileChooser.showOpenDialog(null);
+-    }
+-
+-    public static File openNetworkFile() {
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Open SUMO Network File");
+-        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SUMO Network File", "*.net.xml"));
+-        return fileChooser.showOpenDialog(null);
+-    }
+-
+-    public static File openRouteFile() {
+-        FileChooser fileChooser = new FileChooser();
+-        fileChooser.setTitle("Open SUMO Route File");
+-        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("*.rou.xml"));
+-        return fileChooser.showOpenDialog(null);
+-    }
+-}
+Index: src/main/java/de/fhfrankfurt/viatrix/core/models/JunctionDTO.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.core.models;\r\n\r\n        import de.tudresden.sumo.objects.SumoPosition2D;\r\n\r\n        /**\r\n         * This class represents a junction record, which contains information about a specific junction.\r\n         * It includes an identifier and the position of the junction.\r\n         *\r\n         * <p>Attributes:</p>\r\n         * <ul>\r\n         *   <li>id: A unique identifier for the junction.</li>\r\n         *   <li>position: The position of the junction, represented as a SumoPosition2D object.</li>\r\n         * </ul>\r\n         *\r\n         * <p>Methods:</p>\r\n         * <ul>\r\n         *   <li>{@link #getId()}: Retrieves the junction's identifier.</li>\r\n         *   <li>{@link #setId(String)}: Updates the junction's identifier.</li>\r\n         *   <li>{@link #getPosition()}: Retrieves the position of the junction.</li>\r\n         *   <li>{@link #setPosition(SumoPosition2D)}: Updates the position of the junction.</li>\r\n         * </ul>\r\n         *\r\n         * @author Oliver Priewe\r\n         */\r\n        public class JunctionDTO {\r\n            /** The unique identifier for the junction. */\r\n            private String id;\r\n\r\n            /** The position of the junction. */\r\n            private SumoPosition2D position;\r\n\r\n            /**\r\n             * Constructs a new JunctionRecord with the specified identifier and position.\r\n             *\r\n             * @param id The unique identifier for the junction.\r\n             * @param position The position of the junction.\r\n             */\r\n            public JunctionDTO(String id, SumoPosition2D position) {\r\n                this.id = id;\r\n                this.position = position;\r\n            }\r\n\r\n            /**\r\n             * Retrieves the unique identifier of the junction.\r\n             *\r\n             * @return The junction's identifier.\r\n             */\r\n            public String getId() {\r\n                return id;\r\n            }\r\n\r\n            /**\r\n             * Updates the unique identifier of the junction.\r\n             *\r\n             * @param id The new identifier for the junction.\r\n             */\r\n            public void setId(String id) {\r\n                this.id = id;\r\n            }\r\n\r\n            /**\r\n             * Retrieves the position of the junction.\r\n             *\r\n             * @return The position of the junction as a SumoPosition2D object.\r\n             */\r\n            public SumoPosition2D getPosition() {\r\n                return position;\r\n            }\r\n\r\n            /**\r\n             * Updates the position of the junction.\r\n             *\r\n             * @param position The new position for the junction.\r\n             */\r\n            public void setPosition(SumoPosition2D position) {\r\n                this.position = position;\r\n            }\r\n        }
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/models/JunctionDTO.java b/src/main/java/de/fhfrankfurt/viatrix/core/models/JunctionDTO.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/models/JunctionDTO.java	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/src/main/java/de/fhfrankfurt/viatrix/core/models/JunctionDTO.java	(date 1765547648405)
+@@ -1,78 +1,0 @@
+-package de.fhfrankfurt.viatrix.core.models;
+-
+-        import de.tudresden.sumo.objects.SumoPosition2D;
+-
+-        /**
+-         * This class represents a junction record, which contains information about a specific junction.
+-         * It includes an identifier and the position of the junction.
+-         *
+-         * <p>Attributes:</p>
+-         * <ul>
+-         *   <li>id: A unique identifier for the junction.</li>
+-         *   <li>position: The position of the junction, represented as a SumoPosition2D object.</li>
+-         * </ul>
+-         *
+-         * <p>Methods:</p>
+-         * <ul>
+-         *   <li>{@link #getId()}: Retrieves the junction's identifier.</li>
+-         *   <li>{@link #setId(String)}: Updates the junction's identifier.</li>
+-         *   <li>{@link #getPosition()}: Retrieves the position of the junction.</li>
+-         *   <li>{@link #setPosition(SumoPosition2D)}: Updates the position of the junction.</li>
+-         * </ul>
+-         *
+-         * @author Oliver Priewe
+-         */
+-        public class JunctionDTO {
+-            /** The unique identifier for the junction. */
+-            private String id;
+-
+-            /** The position of the junction. */
+-            private SumoPosition2D position;
+-
+-            /**
+-             * Constructs a new JunctionRecord with the specified identifier and position.
+-             *
+-             * @param id The unique identifier for the junction.
+-             * @param position The position of the junction.
+-             */
+-            public JunctionDTO(String id, SumoPosition2D position) {
+-                this.id = id;
+-                this.position = position;
+-            }
+-
+-            /**
+-             * Retrieves the unique identifier of the junction.
+-             *
+-             * @return The junction's identifier.
+-             */
+-            public String getId() {
+-                return id;
+-            }
+-
+-            /**
+-             * Updates the unique identifier of the junction.
+-             *
+-             * @param id The new identifier for the junction.
+-             */
+-            public void setId(String id) {
+-                this.id = id;
+-            }
+-
+-            /**
+-             * Retrieves the position of the junction.
+-             *
+-             * @return The position of the junction as a SumoPosition2D object.
+-             */
+-            public SumoPosition2D getPosition() {
+-                return position;
+-            }
+-
+-            /**
+-             * Updates the position of the junction.
+-             *
+-             * @param position The new position for the junction.
+-             */
+-            public void setPosition(SumoPosition2D position) {
+-                this.position = position;
+-            }
+-        }
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ExternalStorageConfigurationManager\" enabled=\"true\" />\r\n  <component name=\"ProjectRootManager\">\r\n    <output url=\"file://$PROJECT_DIR$/out\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/.idea/misc.xml	(date 1765547648320)
+@@ -1,7 +1,14 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="ExternalStorageConfigurationManager" enabled="true" />
+-  <component name="ProjectRootManager">
++  <component name="MavenProjectsManager">
++    <option name="originalFiles">
++      <list>
++        <option value="$PROJECT_DIR$/pom.xml" />
++      </list>
++    </option>
++  </component>
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_X" default="true" project-jdk-name="25" project-jdk-type="JavaSDK">
+     <output url="file://$PROJECT_DIR$/out" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: .idea/copilot.data.migration.ask2agent.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"Ask2AgentMigrationStateService\">\r\n    <option name=\"migrationStatus\" value=\"COMPLETED\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/copilot.data.migration.ask2agent.xml b/.idea/copilot.data.migration.ask2agent.xml
+--- a/.idea/copilot.data.migration.ask2agent.xml	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/.idea/copilot.data.migration.ask2agent.xml	(date 1765547648271)
+@@ -1,6 +1,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="Ask2AgentMigrationStateService">
+-    <option name="migrationStatus" value="COMPLETED" />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.core.models;\r\n\r\nimport de.tudresden.sumo.objects.SumoGeometry;\r\n\r\n/**\r\n * This class represents a lane record, which contains information about a specific lane.\r\n * It includes an identifier and the geometric positions of the lane.\r\n *\r\n * <p>Attributes:</p>\r\n * <ul>\r\n *   <li>id: A unique identifier for the lane.</li>\r\n *   <li>positions: The geometric positions of the lane, represented as a SumoGeometry object.</li>\r\n * </ul>\r\n *\r\n * <p>Methods:</p>\r\n * <ul>\r\n *   <li>{@link #getId()}: Retrieves the lane's identifier.</li>\r\n *   <li>{@link #setId(String)}: Updates the lane's identifier.</li>\r\n *   <li>{@link #getPositions()}: Retrieves the geometric positions of the lane.</li>\r\n * </ul>\r\n *\r\n * @author Oliver Priewe\r\n */\r\npublic class LaneDTO {\r\n    /** The unique identifier for the lane. */\r\n    private String id;\r\n\r\n    /** The geometric positions of the lane. */\r\n    private final SumoGeometry positions;\r\n\r\n    /**\r\n     * Constructs a new LaneRecord with the specified identifier and positions.\r\n     *\r\n     * @param id The unique identifier for the lane.\r\n     * @param positions The geometric positions of the lane.\r\n     */\r\n    public LaneDTO(String id, SumoGeometry positions) {\r\n        this.id = id;\r\n        this.positions = positions;\r\n    }\r\n\r\n    /**\r\n     * Retrieves the unique identifier of the lane.\r\n     *\r\n     * @return The lane's identifier.\r\n     */\r\n    public String getId() {\r\n        return id;\r\n    }\r\n\r\n    /**\r\n     * Updates the unique identifier of the lane.\r\n     *\r\n     * @param id The new identifier for the lane.\r\n     */\r\n    public void setId(String id) {\r\n        this.id = id;\r\n    }\r\n\r\n    /**\r\n     * Retrieves the geometric positions of the lane.\r\n     *\r\n     * @return The positions of the lane as a SumoGeometry object.\r\n     */\r\n    public SumoGeometry getPositions() {\r\n        return positions;\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java b/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java	(date 1765547648403)
+@@ -1,68 +1,0 @@
+-package de.fhfrankfurt.viatrix.core.models;
+-
+-import de.tudresden.sumo.objects.SumoGeometry;
+-
+-/**
+- * This class represents a lane record, which contains information about a specific lane.
+- * It includes an identifier and the geometric positions of the lane.
+- *
+- * <p>Attributes:</p>
+- * <ul>
+- *   <li>id: A unique identifier for the lane.</li>
+- *   <li>positions: The geometric positions of the lane, represented as a SumoGeometry object.</li>
+- * </ul>
+- *
+- * <p>Methods:</p>
+- * <ul>
+- *   <li>{@link #getId()}: Retrieves the lane's identifier.</li>
+- *   <li>{@link #setId(String)}: Updates the lane's identifier.</li>
+- *   <li>{@link #getPositions()}: Retrieves the geometric positions of the lane.</li>
+- * </ul>
+- *
+- * @author Oliver Priewe
+- */
+-public class LaneDTO {
+-    /** The unique identifier for the lane. */
+-    private String id;
+-
+-    /** The geometric positions of the lane. */
+-    private final SumoGeometry positions;
+-
+-    /**
+-     * Constructs a new LaneRecord with the specified identifier and positions.
+-     *
+-     * @param id The unique identifier for the lane.
+-     * @param positions The geometric positions of the lane.
+-     */
+-    public LaneDTO(String id, SumoGeometry positions) {
+-        this.id = id;
+-        this.positions = positions;
+-    }
+-
+-    /**
+-     * Retrieves the unique identifier of the lane.
+-     *
+-     * @return The lane's identifier.
+-     */
+-    public String getId() {
+-        return id;
+-    }
+-
+-    /**
+-     * Updates the unique identifier of the lane.
+-     *
+-     * @param id The new identifier for the lane.
+-     */
+-    public void setId(String id) {
+-        this.id = id;
+-    }
+-
+-    /**
+-     * Retrieves the geometric positions of the lane.
+-     *
+-     * @return The positions of the lane as a SumoGeometry object.
+-     */
+-    public SumoGeometry getPositions() {
+-        return positions;
+-    }
+-}
+Index: src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package de.fhfrankfurt.viatrix.core.api;\r\n\r\nimport de.fhfrankfurt.viatrix.core.models.*;\r\nimport de.fhfrankfurt.viatrix.core.models.vehicle.*;\r\nimport de.fhfrankfurt.viatrix.core.simulation.SimulationManager;\r\nimport de.tudresden.sumo.cmd.*;\r\nimport de.tudresden.sumo.objects.*;\r\nimport it.polito.appeal.traci.SumoTraciConnection;\r\n\r\nimport java.io.File;\r\nimport java.util.ArrayList;\r\nimport java.util.List;\r\nimport java.util.logging.Level;\r\nimport java.util.logging.Logger;\r\n\r\n/**\r\n * This class is Wrapper around the TraCI/SumoTraciConnection to:\r\n * <ol>\r\n *     <li>Establish a connection to SUMO and load a simulation.</li>\r\n *     <li>Communicate with SUMO. (e.g., get Vehicle-, Lane- and TrafficLight-data)</li>\r\n *     <li>Control the simulation. (e.g., doTimeStep() or injectVehicle())</li>\r\n *     <li>Act as an adapter to convert the simulation data into models/objects</li>\r\n * </ol>\r\n * <p>This class encapsulates all the work using {@link SumoTraciConnection} and provides\r\n * high level methods that can be used from everywhere.</p>\r\n * <p>In our application the TraasWrapper is stored in the {@link SimulationManager}-Singleton\r\n * which will also control the wrapper and call the most methods of this class.</p>\r\n *\r\n * @author Oliver\r\n */\r\npublic class TraasWrapper {\r\n    /*\r\n    TODO:\r\n    - Add variable subscriptions (Observer)\r\n    - Add methods for getting simulation analytics\r\n    - Maybe split the wrapper later (VehicleWrapper, AnalyticsWrapper,...)\r\n     */\r\n\r\n    private final Logger logger = Logger.getLogger(TraasWrapper.class.getName());\r\n\r\n    // SUMO and TraCI-parameters to start a simulation\r\n    private SumoTraciConnection connection;\r\n    private File sumoConfigFile;\r\n    private String port = \"8813\";\r\n    private double stepLength = 1.0 / 30.0; // Default step-length of 1/30 seconds\r\n\r\n    /**\r\n     * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.\r\n     * The constructor itself doesn't establish a connection to SUMO. The simulation can be started by calling\r\n     * {@link #loadSimulation(File, String)} or {@link #loadSimulation(File)}.\r\n     */\r\n    public TraasWrapper() {\r\n\r\n    }\r\n\r\n    /**\r\n     * Optional constructor for testing.\r\n     *\r\n     * @param connection the SumoTraciConnection\r\n     */\r\n    public TraasWrapper(SumoTraciConnection connection) {\r\n        this.connection = connection;\r\n    }\r\n\r\n    /**\r\n     * Sets the config file before loading a simulation\r\n     *\r\n     * @param sumoConfigFile the SUMO-Config File (*.sumocfg)\r\n     */\r\n    public void setConfigFile(File sumoConfigFile) {\r\n        this.sumoConfigFile = sumoConfigFile;\r\n    }\r\n\r\n    /**\r\n     * This method manually sets the SumoTraciConnection of the {@link TraasWrapper}\r\n     *\r\n     * @param connection the SumoTraciConnection\r\n     */\r\n    public void setConnection(SumoTraciConnection connection) {\r\n        logger.info(\"Setting SumoTraciConnection of TraasWrapper\");\r\n\r\n        // SumoTraciConnection shouldn't be null\r\n        if (connection == null) {\r\n            logger.warning(\"Connection has not been updated, because it's null.\");\r\n            return;\r\n        }\r\n\r\n        this.connection = connection;\r\n    }\r\n\r\n    /**\r\n     * Get the simulation step-length.\r\n     *\r\n     * @return the step-length in seconds\r\n     */\r\n    public double getStepLength() {\r\n        // Use try catch, because we can also get the local stepLength-value\r\n        try {\r\n            return (double) connection.do_job_get(Simulation.getDeltaT());\r\n\r\n        } catch (Exception ex) {\r\n            logger.log(Level.SEVERE, \"Could not get step length from SUMO. Returning local value: \" + stepLength, ex);\r\n            return stepLength;\r\n        }\r\n    }\r\n\r\n    /**\r\n     * Set the step length of a simulation step.\r\n     *\r\n     * @param stepLength the step-length in seconds\r\n     */\r\n    public void setStepLength(double stepLength) {\r\n        connection.addOption(\"step-length\", stepLength + \"\");\r\n        this.stepLength = getStepLength();\r\n    }\r\n\r\n    public void setSumoTraciConnection(SumoTraciConnection connection) {\r\n        this.connection = connection;\r\n    }\r\n\r\n    /**\r\n     * Establishes a connection to SUMO.\r\n     * This is necessary to load a simulation and get the simulation data.\r\n     *\r\n     * @param sumoConfigFile the path of the SUMO Config File to load.\r\n     * @param port           the port the server will run on.\r\n     * @throws Exception if the port is invalid or a connection couldn't be established.\r\n     */\r\n    public void loadSimulation(String sumoConfigFile, String port) throws Exception {\r\n        logger.info(\"Loading Simulation: \" + sumoConfigFile + \", on port: \" + port + \",  step length: \" + stepLength);\r\n        this.port = port;\r\n        String command = \"sumo\";\r\n        this.connection = new SumoTraciConnection(command, sumoConfigFile);\r\n        this.connection.addOption(\"step-length\", stepLength + \"\");\r\n        this.connection.runServer(Integer.parseInt(this.port));\r\n        logger.info(\"Successfully connected to SUMO\");\r\n    }\r\n\r\n    /**\r\n     * Establishes a connection to SUMO.\r\n     * This is necessary to load a simulation and get the simulation data.\r\n     *\r\n     * @param sumoConfigFile the SUMO Config File to load.\r\n     * @param port           the port the server will run on.\r\n     * @throws Exception if the port is invalid or a connection couldn't be established.\r\n     */\r\n    public void loadSimulation(File sumoConfigFile, String port) throws Exception {\r\n        loadSimulation(sumoConfigFile.getAbsolutePath(), port);\r\n    }\r\n\r\n    /**\r\n     * Establishes a connection to SUMO with the default port.\r\n     * This is necessary to load a simulation and get the simulation data.\r\n     *\r\n     * @param sumoConfigFile the SUMO Config File to load.\r\n     * @throws Exception if the port is invalid or a connection couldn't be established.\r\n     */\r\n    public void loadSimulation(File sumoConfigFile) throws Exception {\r\n        loadSimulation(sumoConfigFile, port);\r\n    }\r\n\r\n    /**\r\n     * This method will reload the current or last simulation.\r\n     *\r\n     * @throws Exception if the SUMO server couldn't be started.\r\n     */\r\n    public void reloadCurrentSimulation() throws Exception {\r\n        logger.info(\"Reloading current simulation\");\r\n        closeCurrentSimulation();\r\n        loadSimulation(this.sumoConfigFile);\r\n    }\r\n\r\n    /**\r\n     * This method closes the current SUMO Server.\r\n     *\r\n     */\r\n    public void closeCurrentSimulation() {\r\n        if (!connection.isClosed()) {\r\n            logger.info(\"Aborting current simulation\");\r\n            connection.close();\r\n        }\r\n    }\r\n\r\n    /**\r\n     * Method for loading a SUMO route-file (.rou.xml) into our simulation\r\n     *\r\n     * @param routeFile the absolute path of the route file.\r\n     */\r\n    public void addRouteFile(String routeFile) {\r\n        // calling this method that checks if connection to Sumo is valid , sonst error message\r\n        handleInvalidConnection();\r\n        // logging the message\r\n        logger.info(\"Adding route file: \" + routeFile);\r\n\r\n        //checking if the file exists if it doesnt an error is displayed\r\n        if (!new File(routeFile).exists()) {\r\n            System.out.println(\"Error: Route file not found -> \" + routeFile);\r\n            return;\r\n        }\r\n\r\n        //sending a commnad to Sumo to load the file into the simulation\r\n        connection.addOption(\"--route-files\", routeFile);\r\n        //logging another message\r\n        logger.info(\"Successfully added route file: \" + routeFile);\r\n    }\r\n\r\n    /**\r\n     * Get a List of all Vehicle-Ids in the current simulation.\r\n     *\r\n     * @return a List of Strings that contains the Ids.\r\n     * @throws Exception If there is no connection to SUMO.\r\n     */\r\n    public List<String> getVehicleIds() throws Exception {\r\n        handleInvalidConnection();\r\n        logger.info(\"Getting vehicle IDs\");\r\n\r\n        SumoStringList vehicleIds;\r\n        vehicleIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());\r\n\r\n        if (vehicleIds == null) {\r\n            logger.warning(\"No vehicles found in the simulation\");\r\n            return new ArrayList<>();\r\n        }\r\n\r\n        return vehicleIds;\r\n    }\r\n\r\n    /**\r\n     * This method requests SUMO to do a time step in the simulation.\r\n     *\r\n     * @throws Exception If there is no connection to SUMO.\r\n     */\r\n    public void doTimeStep() throws Exception {\r\n        handleInvalidConnection();\r\n        logger.info(\"Doing time step\");\r\n        connection.do_timestep();\r\n    }\r\n\r\n    /**\r\n     * This method gets all vehicles of the current simulation.\r\n     *\r\n     * @return a List of the vehicle as {@link VehicleDTO}\r\n     * @throws Exception If there is no connection to SUMO.\r\n     */\r\n    public List<VehicleDTO> getVehicleList() throws Exception {\r\n        handleInvalidConnection();\r\n        logger.log(Level.INFO, \"Getting vehicle list\");\r\n        List<VehicleDTO> vehicles = new ArrayList<>();\r\n\r\n        List<String> vehicleIds = getVehicleIds();\r\n        // For each id, we create a VehicleDTO to store the data\r\n        for (String id : vehicleIds) {\r\n            // Call the getVehicle()-method to get an\r\n            // VehicleDTO-object of the Vehicle with the id\r\n            VehicleDTO vehicle = getVehicle(id);\r\n            // Add to List\r\n            vehicles.add(vehicle);\r\n        }\r\n        // return List\r\n        return vehicles;\r\n    }\r\n\r\n    /**\r\n     * This method gets all lanes of the current simulation.\r\n     *\r\n     * @return a List of the vehicle as {@link LaneDTO}\r\n     * @throws Exception If there is no connection to SUMO.\r\n     */\r\n    public List<LaneDTO> getLaneList() throws Exception {\r\n        handleInvalidConnection();\r\n        logger.log(Level.INFO, \"Getting Lane List\");\r\n        List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());\r\n        List<LaneDTO> lanes = new ArrayList<>();\r\n        for (String id : laneIds) {\r\n            SumoGeometry laneShape = (SumoGeometry) connection.do_job_get(Lane.getShape(id));\r\n            LaneDTO lane = new LaneDTO(id, laneShape);\r\n            lanes.add(lane);\r\n        }\r\n\r\n        return lanes;\r\n    }\r\n\r\n    /**\r\n     * This method gets all traffic lights of the current simulation.\r\n     *\r\n     * @return a List of the vehicle as {@link TrafficLightDTO}\r\n     * @throws Exception If there is no connection to SUMO.\r\n     */\r\n    public List<TrafficLightDTO> getTrafficLightList() throws Exception {\r\n        handleInvalidConnection();\r\n        //logger.log(Level.INFO, \"Loading Traffic Lights\");\r\n        logger.info(\"Getting Traffic Light List\");\r\n        List<TrafficLightDTO> trafficLights = new ArrayList<>();\r\n        List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());\r\n\r\n        for (String id : tlIds) {\r\n            SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));\r\n            JunctionDTO junction = new JunctionDTO(id, position);\r\n            SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));\r\n            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, tlsController);\r\n            trafficLights.add(trafficLight);\r\n        }\r\n\r\n        return trafficLights;\r\n    }\r\n\r\n    /**\r\n     * Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id.\r\n     * Sumo translates the phase number - into the correct light. traffic light id + phase\r\n     *\r\n     * @param tlsId the ID of the traffic light\r\n     * @param phase the TLS phase to switch to\r\n     * @throws Exception if the connection to SUMO doesn't exist.\r\n     */\r\n    public void setTLSPhase(String tlsId, int phase) throws Exception {\r\n        // checking connection to sumo\r\n        handleInvalidConnection();\r\n        // logging a message\r\n        logger.info(\"Setting TLS \" + tlsId + \" to phase \" + phase);\r\n        //telling sumo which traffic light will get which phase\r\n        connection.do_job_set(Trafficlight.setPhase(tlsId,(byte) phase)); //byte cause i got an error displayed ? has something to do with API\r\n        //logging a message\r\n        logger.info(\"Traffic light phase set successfully.\");\r\n    }\r\n\r\n    /**\r\n     * Setting which program the tls should follow.\r\n     * The program is a pattern of phases the tls follows.\r\n     * Example: Main Program\r\n     * phase 0 : west&north set to red , east&south green ;\r\n     * phase 1 : west&north set to yellow , east&south red\r\n     *\r\n     * @param tlsId the ID of the traffic light\r\n     * @param programid the ID of the program\r\n     * @throws Exception if the connection to SUMO doesn't exist\r\n     */\r\n    public void setTLSProgram(String tlsId, String programid) throws Exception {\r\n        handleInvalidConnection();\r\n        logger.info(\"Setting TLS \" + tlsId + \" to program \" + programid);\r\n\r\n        connection.do_job_set(Trafficlight.setProgram(tlsId, programid));\r\n\r\n        logger.info(\"Traffic light program set successfully.\");\r\n    }\r\n\r\n    /**\r\n     * This method injects a vehicle into the simulation.\r\n     *\r\n     * @param vehicle a VehicleDTO with valid values.\r\n     * @throws Exception if there is no connection to SUMO or if there was an invalid parameter\r\n     */\r\n    public void injectVehicle(VehicleDTO vehicle) throws Exception {\r\n        handleInvalidConnection();\r\n        logger.log(Level.INFO, \"Injecting vehicle: \" + vehicle.toString());\r\n        String id = vehicle.getId();\r\n        VehicleType type = vehicle.getVehicleType();\r\n\r\n        // Vehicle Info\r\n        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, type.getMaxSpeed(), (byte) 0));\r\n        connection.do_job_set(Vehicle.setLength(id, type.getLength()));\r\n        connection.do_job_set(Vehicle.setSpeed(id, vehicle.getSpeed()));\r\n        connection.do_job_set(Vehicle.setColor(id, vehicle.getColor()));\r\n\r\n        // Type Info\r\n        connection.do_job_set(Vehicle.setMinGap(id, type.getMinGap()));\r\n        connection.do_job_set(Vehicle.setAccel(id, type.getAccel()));\r\n        connection.do_job_set(Vehicle.setDecel(id, type.getDecel()));\r\n        connection.do_job_set(Vehicle.setTau(id, type.getTau()));\r\n        connection.do_job_set(Vehicle.setImperfection(id, type.getSigma()));\r\n\r\n        logger.log(Level.INFO, \"Successfully injected vehicle: \" + vehicle.toString());\r\n        //connection.do_job_set(Vehicle.addFull(id, vehicle.getRouteId(), type.getId(), \"now\", \"0\", \"0\", \"max\", \"current\", \"max\",)\r\n    }\r\n\r\n    /**\r\n     * This method requests a running SUMO-Simulation for a vehicle and converts it into a {@link VehicleDTO}.\r\n     *\r\n     * @param id the ID of the vehicle.\r\n     * @return the data of a vehicle as VehicleDTO\r\n     * @throws Exception if the connection to SUMO or the vehicle doesn't exist.\r\n     */\r\n    public VehicleDTO getVehicle(String id) throws Exception {\r\n        handleInvalidConnection();\r\n        logger.log(Level.INFO, \"Getting vehicle \" + id);\r\n\r\n        // Get the VehicleType params first and create a VehicleType\r\n        VehicleType type = new VehicleType()\r\n                .setId((String) connection.do_job_get(Vehicle.getTypeID(id)))\r\n                .setVClass((String) connection.do_job_get(Vehicle.getVehicleClass(id)))\r\n                .setColor((SumoColor) connection.do_job_get(Vehicle.getColor(id)))\r\n                .setLength((double) connection.do_job_get(Vehicle.getLength(id)))\r\n                .setMinGap((double) connection.do_job_get(Vehicle.getMinGap(id)))\r\n                .setMaxSpeed((double) connection.do_job_get(Vehicle.getMaxSpeed(id)))\r\n                .setAccel((double) connection.do_job_get(Vehicle.getAccel(id)))\r\n                .setDecel((double) connection.do_job_get(Vehicle.getDecel(id)))\r\n                .setSigma((double) connection.do_job_get(Vehicle.getImperfection(id)))\r\n                .setTau((double) connection.do_job_get(Vehicle.getTau(id)));\r\n\r\n        VehicleDTO vehicle = new VehicleDTO(id)\r\n                .setVehicleType(type)\r\n                .setRouteId((String) connection.do_job_get(Vehicle.getRouteID(id)))\r\n                .setDepart((String) connection.do_job_get(Vehicle.getParameter(id, \"depart\")))\r\n                .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))\r\n                .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))\r\n                .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))\r\n                .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))\r\n                .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));\r\n\r\n        logger.log(Level.INFO, \"Successfully retrieved vehicle: \" + vehicle.toString());\r\n\r\n        return vehicle;\r\n    }\r\n\r\n    /**\r\n     * This method checks if a connection to SUMO exists.\r\n     *\r\n     * @throws IllegalStateException if the connection is null or closed.\r\n     */\r\n    public void handleInvalidConnection() {\r\n        // Check if the connection is not null or closed.\r\n        if (connection == null) {\r\n            logger.log(Level.SEVERE, \"TraCI Connection is null. Initialize a TraCI connection first.\");\r\n            throw new IllegalStateException(\"TraCI connection is not initialized! Call loadSimulation() first.\");\r\n        }\r\n        if (connection.isClosed()) {\r\n            logger.log(Level.SEVERE, \"The TraCI connection is already closed. Initialize a TraCI connection first.\");\r\n            throw new IllegalStateException(\"The TraCI connection has been closed. Please call loadSimulation() first.\");\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java b/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java
+--- a/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java	(revision fd6b2437c06936511b0b549d53080952ae5a32c8)
++++ b/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java	(date 1765547648409)
+@@ -4,12 +4,13 @@
+ import de.fhfrankfurt.viatrix.core.models.vehicle.*;
+ import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
+ import de.tudresden.sumo.cmd.*;
++import de.tudresden.sumo.config.Constants;
+ import de.tudresden.sumo.objects.*;
++import de.tudresden.sumo.util.SumoCommand;
+ import it.polito.appeal.traci.SumoTraciConnection;
+ 
+ import java.io.File;
+-import java.util.ArrayList;
+-import java.util.List;
++import java.util.*;
+ import java.util.logging.Level;
+ import java.util.logging.Logger;
+ 
+@@ -42,7 +43,7 @@
+     private SumoTraciConnection connection;
+     private File sumoConfigFile;
+     private String port = "8813";
+-    private double stepLength = 1.0 / 30.0; // Default step-length of 1/30 seconds
++    private double stepLength = 0.1; // Default step-length of 1/30 seconds
+ 
+     /**
+      * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.
+@@ -411,6 +412,64 @@
+         return vehicle;
+     }
+ 
++    /* TODO:
++    - Get Routes
++    - Create Random Route
++    - Get Route between two Points
++    - Get Edge Ids
++
++
++        Constants.ROUTING_MODE_DEFAULT
++        Vehicle.setRoute()
++        Route.add()
++        Simulation.findRoute()
++        Simulation.findIntermodalRoute()
++        Vehicle.changeTarget()
++     */
++
++    public SumoStringList getRouteIds() throws Exception {
++        handleInvalidConnection();
++        logger.info("Getting route IDs");
++        return (SumoStringList) connection.do_job_get(Route.getIDList());
++    }
++
++    public void changeVehicleRoute(String vehicleId, List<String> edgeIds) throws Exception {
++        handleInvalidConnection();
++        logger.info("Changing route of vehicle with ID: " + vehicleId + " to edges: " + edgeIds);
++        SumoStringList sumoEdgeIds = new SumoStringList(edgeIds);
++        connection.do_job_set(Vehicle.setRoute(vehicleId, sumoEdgeIds));
++        logger.info("Route of vehicle with ID: " + vehicleId + " changed successfully.");
++    }
++
++    // TODO: FIX this method
++    public void injectStressTestNewRandomRoute(Collection<VehicleDTO> vehicles) throws Exception {
++        handleInvalidConnection();
++        logger.info("Setting new random routes for vehicles.");
++
++        Random random = new Random();
++        List<String> edges = (SumoStringList) connection.do_job_get(Edge.getIDList());
++
++        for (VehicleDTO vehicle : vehicles) {
++            String vehicleId = vehicle.getId();
++            injectVehicle(vehicle);
++            //Vehicle.moveTo() FIX THIS
++            String randomEdge = edges.get(random.nextInt(edges.size()));
++            connection.do_job_set(Vehicle.changeTarget(vehicleId, randomEdge));
++        }
++
++        logger.info("New random routes set for all vehicles successfully.");
++    }
++
++
++    public void removeVehicle(String vehicleId) throws Exception {
++        handleInvalidConnection();
++        logger.info("Removing vehicle with ID: " + vehicleId);
++        // Remove the vehicle from the simulation
++        // Using REMOVE_TELEPORT to instantly remove the vehicle
++        connection.do_job_set(Vehicle.remove(vehicleId, (byte) Constants.REMOVE_TELEPORT));
++        logger.info("Vehicle with ID: " + vehicleId + " removed successfully.");
++    }
++
+     /**
+      * This method checks if a connection to SUMO exists.
+      *

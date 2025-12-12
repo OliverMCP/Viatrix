@@ -4,12 +4,13 @@ import de.fhfrankfurt.viatrix.core.models.*;
 import de.fhfrankfurt.viatrix.core.models.vehicle.*;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.tudresden.sumo.cmd.*;
+import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
+import de.tudresden.sumo.util.SumoCommand;
 import it.polito.appeal.traci.SumoTraciConnection;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -42,7 +43,7 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength = 1.0 / 30.0; // Default step-length of 1/30 seconds
+    private double stepLength = 0.1; // Default step-length of 1/30 seconds
 
     /**
      * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.
@@ -212,7 +213,7 @@ public class TraasWrapper {
      */
     public List<String> getVehicleIds() throws Exception {
         handleInvalidConnection();
-        logger.info("Getting vehicle IDs");
+        logger.fine("Getting vehicle IDs"); // Use fine level to avoid cluttering the logs
 
         SumoStringList vehicleIds;
         vehicleIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
@@ -232,7 +233,7 @@ public class TraasWrapper {
      */
     public void doTimeStep() throws Exception {
         handleInvalidConnection();
-        logger.info("Doing time step");
+        logger.fine("Doing time step"); // Use fine level to avoid cluttering the logs
         connection.do_timestep();
     }
 
@@ -244,7 +245,7 @@ public class TraasWrapper {
      */
     public List<VehicleDTO> getVehicleList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle list");
+        logger.fine("Getting vehicle list");
         List<VehicleDTO> vehicles = new ArrayList<>();
 
         List<String> vehicleIds = getVehicleIds();
@@ -268,7 +269,7 @@ public class TraasWrapper {
      */
     public List<LaneDTO> getLaneList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting Lane List");
+        logger.info("Getting Lane List");
         List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
         List<LaneDTO> lanes = new ArrayList<>();
         for (String id : laneIds) {
@@ -288,7 +289,6 @@ public class TraasWrapper {
      */
     public List<TrafficLightDTO> getTrafficLightList() throws Exception {
         handleInvalidConnection();
-        //logger.log(Level.INFO, "Loading Traffic Lights");
         logger.info("Getting Traffic Light List");
         List<TrafficLightDTO> trafficLights = new ArrayList<>();
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
@@ -381,7 +381,7 @@ public class TraasWrapper {
      */
     public VehicleDTO getVehicle(String id) throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle " + id);
+        logger.fine("Getting vehicle " + id);
 
         // Get the VehicleType params first and create a VehicleType
         VehicleType type = new VehicleType()
@@ -406,9 +406,67 @@ public class TraasWrapper {
                 .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                 .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
 
-        logger.log(Level.INFO, "Successfully retrieved vehicle: " + vehicle.toString());
+        logger.fine("Successfully retrieved vehicle: " + vehicle.toString());
 
         return vehicle;
+    }
+
+    /* TODO:
+    - Get Routes
+    - Create Random Route
+    - Get Route between two Points
+    - Get Edge Ids
+
+
+        Constants.ROUTING_MODE_DEFAULT
+        Vehicle.setRoute()
+        Route.add()
+        Simulation.findRoute()
+        Simulation.findIntermodalRoute()
+        Vehicle.changeTarget()
+     */
+
+    public SumoStringList getRouteIds() throws Exception {
+        handleInvalidConnection();
+        logger.info("Getting route IDs");
+        return (SumoStringList) connection.do_job_get(Route.getIDList());
+    }
+
+    public void changeVehicleRoute(String vehicleId, List<String> edgeIds) throws Exception {
+        handleInvalidConnection();
+        logger.info("Changing route of vehicle with ID: " + vehicleId + " to edges: " + edgeIds);
+        SumoStringList sumoEdgeIds = new SumoStringList(edgeIds);
+        connection.do_job_set(Vehicle.setRoute(vehicleId, sumoEdgeIds));
+        logger.info("Route of vehicle with ID: " + vehicleId + " changed successfully.");
+    }
+
+    // TODO: FIX this method
+    public void injectStressTestNewRandomRoute(Collection<VehicleDTO> vehicles) throws Exception {
+        handleInvalidConnection();
+        logger.info("Setting new random routes for vehicles.");
+
+        Random random = new Random();
+        List<String> edges = (SumoStringList) connection.do_job_get(Edge.getIDList());
+
+        for (VehicleDTO vehicle : vehicles) {
+            String vehicleId = vehicle.getId();
+            injectVehicle(vehicle);
+            //Vehicle.moveTo() FIX THIS
+            String randomEdge = edges.get(random.nextInt(edges.size()));
+            connection.do_job_set(Vehicle.changeTarget(vehicleId, randomEdge));
+        }
+
+        logger.info("New random routes set for all vehicles successfully.");
+    }
+
+
+    public void removeVehicle(String vehicleId) throws Exception {
+        handleInvalidConnection();
+        logger.info("Removing vehicle with ID: " + vehicleId);
+        // Remove the vehicle from the simulation
+        // Using REMOVE_TELEPORT to instantly remove the vehicle
+        connection.do_job_set(Vehicle.remove(vehicleId, (byte) Constants.REMOVE_TELEPORT));
+        logger.info("Vehicle with ID: " + vehicleId + " removed successfully.");
     }
 
     /**
