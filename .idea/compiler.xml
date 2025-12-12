@@ -10,8 +10,5 @@
         <module name="ViatrixBuildTest1" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="Viatrix" target="24" />
-    </bytecodeTargetLevel>
   </component>
 </project>

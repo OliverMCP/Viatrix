@@ -491,27 +491,20 @@ public class TraasWrapper {
         logger.fine("Successfully polled vehicle data.");
     }
 
-    public void updateVehicle(VehicleDTO vehicle) {
+    // TODO: Expand this method to update more vehicle type parameters
+    public void updateVehicleType(VehicleType type) {
         handleInvalidConnection();
-        logger.fine("Updating vehicle data for vehicle with ID: " + vehicle.getId());
+        logger.fine("Updating vehicle type data with ID: " + type.getId());
 
-        String id = vehicle.getId();
+        String id = type.getId();
         try {
-            connection.do_job_set(Vehicle.setColor(id, vehicle.getColor()));
-            connection.do_job_set(Vehicle.set);
+            connection.do_job_set(Vehicletype.setColor(id, type.getColor()));
 
-            // Update vehicle data
-            vehicle
-                    .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
-                    .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
-                    .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
-                    .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
-                    .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
         } catch (Exception ex) {
-            logger.log(Level.WARNING, "Could not update data for vehicle with ID: " + id, ex);
+            logger.log(Level.WARNING, "Could not update data for vehicle type with ID: " + id, ex);
         }
 
-        logger.fine("Successfully updated vehicle data for vehicle with ID: " + vehicle.getId());
+        logger.fine("Successfully updated vehicle type with ID: " + type.getId());
     }
 
     /**

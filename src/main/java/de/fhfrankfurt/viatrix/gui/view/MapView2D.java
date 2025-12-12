@@ -44,12 +44,12 @@ public class MapView2D extends Pane {
 
     private final Rectangle clip = new Rectangle(); // clipping rectangle
 
-    private final SimulationState state = SimulationManager.getInstance().getSimulationState();
+    private final SimulationState state;
 
     /**
      * Constructs a MapView2D instance with zoom and pan capabilities.
      */
-    public MapView2D() {
+    public MapView2D(SimulationState state) {
 
         // CSS Background colors
         setStyle("-fx-background-color: #31363F;"); // dark gray
@@ -61,6 +61,7 @@ public class MapView2D extends Pane {
         this.getChildren().add(mapGroup); // add map group to the pane
 
         setClip(clip); // apply clipping to the pane so content doesn't overflow
+        this.state = state;
         createUserControls(); // set up zoom and pan
     }
 
@@ -97,13 +98,9 @@ public class MapView2D extends Pane {
                 vehicles.add(vehicleView);
                 mapGroup.getChildren().add(vehicleView);
             }
-            return;
         }
-
-        for (VehicleDTO vehicleDTO : state.getVehicles()) {
-            if (vehicles.contains(vehicleDTO)) {
-                SimulationManager.getInstance().getTraasWrapper()
-            }
+        else {
+            SimulationManager.getInstance().getTraasWrapper().pollDynamicVehicleData(state.getVehicles());
         }
 
         // Update or add vehicles

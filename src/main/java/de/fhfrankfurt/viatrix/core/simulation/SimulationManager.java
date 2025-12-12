@@ -50,6 +50,7 @@ public class SimulationManager {
 
     /** Playback speed of the simulation. */
     private double playbackSpeed = 1.0;
+    private Boolean paused = false;
 
     private final MapView2D mapView;
 
@@ -59,7 +60,7 @@ public class SimulationManager {
     private SimulationManager() {
         wrapper = new TraasWrapper();
         simulationState = new SimulationState();
-        mapView = new MapView2D();
+        mapView = new MapView2D(simulationState);
         logger.fine("SimulationManager initialized.");
     }
 
