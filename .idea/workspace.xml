@@ -5,22 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="-">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/LaneView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/MapView2D.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/TLView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/VehicleView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/assets/images/icon.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/LaneDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +20,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="feature/simulation-views" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -64,6 +54,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Unnamed.executor": "Run",
+    "Application.Viatrix.executor": "Run",
     "Application.ViatrixApplication.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -72,10 +64,10 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "feature/simulation-views",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/java/de/fhfrankfurt/viatrix/gui/view",
+    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -88,8 +80,29 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\java\de\fhfrankfurt\viatrix\gui\view" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Viatrix" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="de.fhfrankfurt.viatrix.ViatrixApplication" />
+      <module name="ViatrixBuildTest1" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ViatrixBuildTest1" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ViatrixBuildTest1" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

@@ -4,10 +4,17 @@ import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
+import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController;
+import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.utils.FileController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.SceneAntialiasing;
+import javafx.scene.image.Image;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -21,85 +28,34 @@ public class ViatrixApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        /*
-         Start the Window
-         Load a sumocfg as test file
-         Connect to SUMO and load a simulation
-         Print simulation entities in console, do a time-step and iterate 5x
-         */
-
-        // Disable logging for demo purposes
-        LogManager.getLogManager().reset();
-
-        // Load the Window
+        // Load main FXML layout
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("viatrix-main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+        Scene scene = new Scene(fxmlLoader.load(), 1280, 720, true, SceneAntialiasing.DISABLED);
+
+        // Get controller and main border pane
+        ViatrixMainController controller = fxmlLoader.getController();
+        BorderPane borderPane = controller.getMainBorderPane();
+
+        // Get simulation manager, state and map view
+        SimulationManager manager = SimulationManager.getInstance();
+        SimulationState state = manager.getSimulationState();
+        MapView2D mapView = manager.getMapView();
+
+        // Set up the stage
+        stage.getIcons().add(new Image(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png")));
         stage.setTitle("Viatrix");
         stage.setScene(scene);
+        borderPane.setCenter(mapView);
+
         stage.show();
 
-        // Choose a config file
-        logger.info("Starting ViatrixApplication");
-        File sumoConfig = FileController.openSumoConfigFile();
+        // Load a demo simulation file from the desktop
+        //String configFile = System.getProperty("user.home") + File.separator + "Desktop" + File.separator + "Test.sumocfg";
+        String configFile = FileController.openSumoConfigFile().getAbsolutePath();
+        SimulationManager.getInstance().loadSimulation(configFile);
 
-        // Make sure the config exists and is not null
-        if  (sumoConfig == null || !sumoConfig.exists()) {
-            logger.warning("SumoConfig file not found. Please check if config file exists and try again.");
-            return;
-        }
-        logger.info("SumoConfig file found! Starting SUMO.");
-
-        // Instantiate the Wrapper
-        TraasWrapper wrapper = new TraasWrapper();
-
-
-        List<LaneDTO> lanes;
-        List<TrafficLightDTO> trafficLights;
-        List<VehicleDTO> vehicles;
-
-        try {
-            // Load the simulation
-            wrapper.loadSimulation(sumoConfig, "8813");
-            // Do a time-step to ensure simulation objects are loaded
-            wrapper.doTimeStep();
-
-
-
-        } catch (Exception e) {
-            logger.severe("Error starting SUMO. Check for invalid parameters!");
-            return;
-        }
-
-        try {
-            // Get lanes and traffic lights
-            lanes = wrapper.getLaneList();
-            trafficLights = wrapper.getTrafficLightList();
-
-            // Print simulation objects
-            System.out.println("There are " + lanes.size() + " lanes.");
-            System.out.println("There are " + trafficLights.size() + " traffic lights.");
-
-            // Print all vehicles and their position 5x
-            for (int i = 0; i < 5; i++) {
-                // Get vehicles via polling
-                // Will be changed to variable subscriptions in future for better performance
-                vehicles = wrapper.getVehicleList();
-
-                System.out.println("\n" + i + ". Iteration:\n");
-                System.out.println("Vehicles: ");
-
-                vehicles.forEach(vehicle -> {
-                    System.out.println("VehicleID: " + vehicle.getId() + ", X: " + vehicle.getX()+ ", Y: " + vehicle.getY());
-                });
-                // Do a time-step
-                wrapper.doTimeStep();
-            }
-
-        }
-        catch (Exception e) {
-            logger.severe("Error during simulation step. " + e.getMessage());
-            e.printStackTrace();
-        }
+        // Start the simulation thread
+        manager.runSimulationThread();
     }
 
     public static void main(String[] args) {

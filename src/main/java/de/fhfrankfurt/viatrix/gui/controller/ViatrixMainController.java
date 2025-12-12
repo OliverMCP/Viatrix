@@ -1,5 +1,13 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
-public class ViatrixMainController {
+import javafx.fxml.FXML;
+import javafx.scene.layout.BorderPane;
 
+public class ViatrixMainController {
+    @FXML
+    private BorderPane mainBorderPane;
+
+    public BorderPane getMainBorderPane() {
+        return mainBorderPane;
+    }
 }

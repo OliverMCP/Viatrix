@@ -213,7 +213,7 @@ public class TraasWrapper {
      */
     public List<String> getVehicleIds() throws Exception {
         handleInvalidConnection();
-        logger.info("Getting vehicle IDs");
+        logger.fine("Getting vehicle IDs"); // Use fine level to avoid cluttering the logs
 
         SumoStringList vehicleIds;
         vehicleIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
@@ -233,7 +233,7 @@ public class TraasWrapper {
      */
     public void doTimeStep() throws Exception {
         handleInvalidConnection();
-        logger.info("Doing time step");
+        logger.fine("Doing time step"); // Use fine level to avoid cluttering the logs
         connection.do_timestep();
     }
 
@@ -245,7 +245,7 @@ public class TraasWrapper {
      */
     public List<VehicleDTO> getVehicleList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle list");
+        logger.fine("Getting vehicle list");
         List<VehicleDTO> vehicles = new ArrayList<>();
 
         List<String> vehicleIds = getVehicleIds();
@@ -269,7 +269,7 @@ public class TraasWrapper {
      */
     public List<LaneDTO> getLaneList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting Lane List");
+        logger.info("Getting Lane List");
         List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
         List<LaneDTO> lanes = new ArrayList<>();
         for (String id : laneIds) {
@@ -289,7 +289,6 @@ public class TraasWrapper {
      */
     public List<TrafficLightDTO> getTrafficLightList() throws Exception {
         handleInvalidConnection();
-        //logger.log(Level.INFO, "Loading Traffic Lights");
         logger.info("Getting Traffic Light List");
         List<TrafficLightDTO> trafficLights = new ArrayList<>();
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
@@ -382,7 +381,7 @@ public class TraasWrapper {
      */
     public VehicleDTO getVehicle(String id) throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle " + id);
+        logger.fine("Getting vehicle " + id);
 
         // Get the VehicleType params first and create a VehicleType
         VehicleType type = new VehicleType()
@@ -407,7 +406,7 @@ public class TraasWrapper {
                 .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                 .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
 
-        logger.log(Level.INFO, "Successfully retrieved vehicle: " + vehicle.toString());
+        logger.fine("Successfully retrieved vehicle: " + vehicle.toString());
 
         return vehicle;
     }
