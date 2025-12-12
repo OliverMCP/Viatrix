@@ -1,5 +1,6 @@
 package de.fhfrankfurt.viatrix.gui.view;
 
+import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
@@ -92,21 +93,25 @@ public class MapView2D extends Pane {
             // Fit the view to content after adding lanes
             fitToContent();
         }
+        List<VehicleDTO> allVehicles = state.getVehicles();
+
         if (vehicles.isEmpty()) {
-            for (VehicleDTO vehicleDTO : state.getVehicles()) {
+            for (VehicleDTO vehicleDTO : allVehicles) {
                 VehicleView vehicleView = new VehicleView(vehicleDTO);
                 vehicles.add(vehicleView);
                 mapGroup.getChildren().add(vehicleView);
             }
+            return;
         }
-        else {
-            SimulationManager.getInstance().getTraasWrapper().pollDynamicVehicleData(state.getVehicles());
-        }
+
+        TraasWrapper wrapper = SimulationManager.getInstance().getTraasWrapper();
+        wrapper.pollDynamicVehicleData(allVehicles);
+
+        // Idea: Use a map for efficient lookup of existing vehicles by ID
 
         // Update or add vehicles
         Map<String, VehicleView> existingVehicles = vehicles.stream()
                 .collect(Collectors.toMap(v -> v.getVehicle().getId(), v -> v));
-
 
         // Update existing vehicles and add new ones
         for (VehicleDTO vehicleDTO : state.getVehicles()) {

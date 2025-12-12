@@ -16,6 +16,8 @@ public class TLView extends ImageView {
         setFitHeight(10);
     }
 
+
+
     public void update() {
 
         // Get the current phase of the traffic light
