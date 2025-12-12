@@ -118,7 +118,7 @@ public class SimulationManager {
      *
      * @return The `TraasWrapper` instance.
      */
-    public TraasWrapper getTraasController() {
+    public TraasWrapper getTraasWrapper() {
         return wrapper;
     }
 
@@ -150,12 +150,19 @@ public class SimulationManager {
      */
     public void runSimulationThread() {
         // Initialize lanes in simulation state first
-        simulationState.setLanes(simulationState.getLanes());
+        //simulationState.setLanes(simulationState.getLanes());
+
+        try {
+            simulationState.setLanes(wrapper.getLaneList());
+        }
+        catch (Exception e) {
+            logger.log(Level.SEVERE, e.getMessage());
+        }
 
         // Start the simulation thread
         simulationThread = new Thread(() -> {
             logger.log(Level.INFO, "Simulation thread started.");
-            double stepLengthMs = wrapper.getStepLength(); // step length in milliseconds
+            double stepLengthMs = wrapper.getStepLength() * 1000; // step length in milliseconds
 
             // Run as long as the thread is not interrupted
             while(!Thread.currentThread().isInterrupted()) {
@@ -167,7 +174,7 @@ public class SimulationManager {
                     wrapper.doTimeStep();
                     // Update the simulation state with the latest vehicle data
                     simulationState.setVehicles(wrapper.getVehicleList());
-                    simulationState.setLanes(wrapper.getLaneList());
+
 
                     // Update the map view on the JavaFX Application Thread
                     javafx.application.Platform.runLater(mapView::buildView);
@@ -179,7 +186,7 @@ public class SimulationManager {
                 // Calculate the time taken for fetching and updating
                 long deltaTime = System.currentTimeMillis() - startTime;
                 // Calculate sleep time to match playback speed
-                long sleepTime = (long) (stepLengthMs) - deltaTime;
+                long sleepTime = (long) stepLengthMs - deltaTime;
 
                 // Optional: Log the duration of each time step for performance monitoring
                 // logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");

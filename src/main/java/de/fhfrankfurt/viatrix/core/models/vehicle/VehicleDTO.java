@@ -63,6 +63,7 @@ public class VehicleDTO {
 
     private VehicleStats stats;
 
+
     /**
      * Create a new VehicleRecord with the given identifier.
      *

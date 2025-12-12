@@ -43,7 +43,7 @@ public class VehicleView extends Circle {
         }
 
         SimulationManager manager = SimulationManager.getInstance();
-        double stepLength = manager.getTraasController().getStepLength();
+        double stepLength = manager.getTraasWrapper().getStepLength();
         double playbackSpeed = manager.getPlaybackSpeed();
         ANIMATION_DURATION_MS = 100; // (int) (stepLength / playbackSpeed * 1000);
     }

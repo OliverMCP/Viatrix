@@ -5,6 +5,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
     import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
     import java.util.ArrayList;
+    import java.util.HashMap;
     import java.util.List;
 
     /**
@@ -23,21 +24,21 @@ package de.fhfrankfurt.viatrix.core.simulation;
      */
     public class SimulationState {
         /** List of vehicles currently in the simulation. */
-        private List<VehicleDTO> vehicles;
+        private HashMap<String, VehicleDTO> vehicles;
 
         /** List of lanes currently in the simulation. */
-        private List<LaneDTO> lanes;
+        private HashMap<String, LaneDTO> lanes;
 
         /** List of traffic lights currently in the simulation. */
-        private List<TrafficLightDTO> trafficLights;
+        private HashMap<String, TrafficLightDTO> trafficLights;
 
         /**
          * Constructs a new `SimulationState` with empty lists for vehicles, lanes, and traffic lights.
          */
         public SimulationState() {
-            vehicles = new ArrayList<>();
-            lanes = new ArrayList<>();
-            trafficLights = new ArrayList<>();
+            vehicles = new HashMap<>();
+            lanes = new HashMap<>();
+            trafficLights = new HashMap<>();
         }
 
         /**
@@ -46,7 +47,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @return A list of `VehicleRecord` objects.
          */
         public List<VehicleDTO> getVehicles() {
-            return vehicles;
+            return vehicles.values().stream().toList();
         }
 
         /**
@@ -55,7 +56,9 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @param vehicles A list of `VehicleRecord` objects to set.
          */
         public void setVehicles(List<VehicleDTO> vehicles) {
-            this.vehicles = vehicles;
+            for (VehicleDTO vehicle : vehicles) {
+                this.vehicles.put(vehicle.getId(), vehicle);
+            }
         }
 
         /**
@@ -64,7 +67,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @return A list of `LaneRecord` objects.
          */
         public List<LaneDTO> getLanes() {
-            return lanes;
+            return lanes.values().stream().toList();
         }
 
         /**
@@ -73,7 +76,9 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @param lanes A list of `LaneRecord` objects to set.
          */
         public void setLanes(List<LaneDTO> lanes) {
-            this.lanes = lanes;
+            for (LaneDTO lane : lanes) {
+                this.lanes.put(lane.getId(), lane);
+            }
         }
 
         /**
@@ -83,11 +88,11 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @param edge The `LaneRecord` object representing the lane.
          * @return `true` if the lane was added, `false` if it already exists.
          */
-        public boolean addEdge(String id, LaneDTO edge) {
-            if (lanes.contains(id)) {
+        public boolean addEdge(String id, LaneDTO lane) {
+            if (lanes.containsKey(id)) {
                 return false;
             }
-            lanes.add(edge);
+            lanes.put(id, lane);
             return true;
         }
 
@@ -99,12 +104,10 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @throws Exception If the vehicle does not exist.
          */
         public VehicleDTO getVehicle(String id) throws Exception {
-            for (VehicleDTO vehicle : vehicles) {
-                if (vehicle.getId().equals(id)) {
-                    return vehicle;
-                }
+            if (!vehicles.containsKey(id)){
+                throw new Exception("Vehicle does not exist");
             }
-            throw new Exception("Vehicle does not exist");
+            return vehicles.get(id);
         }
 
         /**
@@ -113,7 +116,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @return A list of `TrafficLight` objects.
          */
         public List<TrafficLightDTO> getTrafficLights() {
-            return trafficLights;
+            return trafficLights.values().stream().toList();
         }
 
         /**
@@ -122,6 +125,8 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * @param trafficLights A list of `TrafficLight` objects to set.
          */
         public void setTrafficLights(List<TrafficLightDTO> trafficLights) {
-            this.trafficLights = trafficLights;
+            for (TrafficLightDTO trafficLight : trafficLights) {
+                this.trafficLights.put(trafficLight.getJunction().getId(), trafficLight);
+            }
         }
     }

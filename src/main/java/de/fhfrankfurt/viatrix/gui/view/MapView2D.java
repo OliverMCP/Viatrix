@@ -44,6 +44,8 @@ public class MapView2D extends Pane {
 
     private final Rectangle clip = new Rectangle(); // clipping rectangle
 
+    private final SimulationState state = SimulationManager.getInstance().getSimulationState();
+
     /**
      * Constructs a MapView2D instance with zoom and pan capabilities.
      */
@@ -75,22 +77,33 @@ public class MapView2D extends Pane {
      * It adds lanes and vehicles to the view and updates their positions.
      */
     public void buildView() {
-        logger.fine("Building MapView2D...");
-        SimulationState state = SimulationManager.getInstance().getSimulationState();
+        logger.info("Building MapView2D...");
+
         // Ensure the view size and clipping are up to date
         updateClip();
-
         // Add lanes only once
         if (lanes.isEmpty()) {
-
             for (LaneDTO lane : state.getLanes()) {
                 LaneView laneView = new LaneView(lane);
                 lanes.add(laneView);
                 mapGroup.getChildren().add(laneView);
             }
-
             // Fit the view to content after adding lanes
             fitToContent();
+        }
+        if (vehicles.isEmpty()) {
+            for (VehicleDTO vehicleDTO : state.getVehicles()) {
+                VehicleView vehicleView = new VehicleView(vehicleDTO);
+                vehicles.add(vehicleView);
+                mapGroup.getChildren().add(vehicleView);
+            }
+            return;
+        }
+
+        for (VehicleDTO vehicleDTO : state.getVehicles()) {
+            if (vehicles.contains(vehicleDTO)) {
+                SimulationManager.getInstance().getTraasWrapper()
+            }
         }
 
         // Update or add vehicles
