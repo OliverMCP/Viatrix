@@ -4,11 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small fixes:&#10;fix: Small bug fixes">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/Vehicle.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,9 +70,10 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
+    "project.structure.side.proportion": "0.15862069",
+    "settings.editor.selected.configurable": "project.propCompiler",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
@@ -89,7 +94,7 @@
       <option name="presentableId" value="Default" />
       <updated>1764116158686</updated>
       <workItem from="1764116159821" duration="173000" />
-      <workItem from="1765550231065" duration="3402000" />
+      <workItem from="1765550231065" duration="5336000" />
     </task>
     <task id="LOCAL-00001" summary="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes">
       <option name="closed" value="true" />
@@ -99,7 +104,23 @@
       <option name="project" value="LOCAL" />
       <updated>1765553392039</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Small fixes:&#10;fix: Small bug fixes">
+      <option name="closed" value="true" />
+      <created>1765553695224</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1765553695224</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Small fixes:&#10;fix: Small bug fixes">
+      <option name="closed" value="true" />
+      <created>1765553895249</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1765553895249</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -107,6 +128,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Small fixes:&#10;fix(PDFExporter): Can export multiple stats in one document.&#10;fix: Maven dependency issue for iText&#10;refactor: Remove empty classes&#10;fix: Small bug fixes" />
+    <MESSAGE value="Small fixes:&#10;fix: Small bug fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Small fixes:&#10;fix: Small bug fixes" />
   </component>
 </project>

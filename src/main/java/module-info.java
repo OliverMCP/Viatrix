@@ -8,7 +8,6 @@ module de.fhfrankfurt.viatrix {
 
     requires itextpdf; // <-- add this
     requires org.apache.commons.csv;
-    requires java.logging;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;

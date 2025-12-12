@@ -98,7 +98,8 @@ public class PDFExporter {
         for (TrafficLightDTO t : tls) {
             addCell(table, t.getJunction().getId());
             addCell(table, safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null));
-            addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
+            //addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
+            addCell(table, "N/A");
         }
 
         document.add(new Paragraph("Traffic Lights in Simulation", titleFont));

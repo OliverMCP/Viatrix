@@ -65,7 +65,8 @@ public class CSVExporter {
             writer.write(String.join(",",
                     t.getJunction().getId(),
                     safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null),
-                    safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null)
+                    "N/A"
+                    //safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null)
             ));
             writer.write("\n");
         }
