@@ -65,4 +65,25 @@ public class LaneDTO {
     public SumoGeometry getPositions() {
         return positions;
     }
+
+    /**
+     * Retrieves the coordinates of the lane's positions as a flat array of doubles.
+     * The array alternates between x and y values for each coordinate. We need this format
+     * for rendering the lane in JavaFX since it expects a flat array of doubles for polyline points.
+     *
+     * @return A double array containing the x and y coordinates of the lane's positions.
+     */
+    public double[] getPoints() {
+
+        // Each coordinate has an x and y value, so we need twice the size
+        double[] coords = new double[positions.coords.size() * 2];
+
+        // Fill the array with x and y values
+        for (int i = 0; i < positions.coords.size(); i++) {
+            coords[i * 2] = positions.coords.get(i).x;
+            coords[i * 2 + 1] = positions.coords.get(i).y;
+        }
+        return coords;
+    }
+
 }
