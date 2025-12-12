@@ -1,8 +1,6 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
 import de.fhfrankfurt.viatrix.core.models.VehicleStats;
-import de.fhfrankfurt.viatrix.core.models.VehicleDTO;
-
-import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
 import java.util.List;
 
@@ -40,7 +38,7 @@ public class StatisticsCalculator {
             totalSpeed += v.getSpeed();
 
             totalAccel += s.getAcceleration();
-            totalDecel += s.getDeceleration();
+            totalDecel += s.getDecel();
             totalSpeedDeviation += s.getSpeedDeviation();
 
             if (v.getSpeed() == 0) stoppedCount++;
@@ -48,14 +46,14 @@ public class StatisticsCalculator {
             totalFuel += s.getFuelConsumption();
             totalElectricity += s.getElectricityConsumption();
 
-            totalCO2 += s.getCo2();
-            totalCO += s.getCo();
-            totalHC += s.getHc();
-            totalNOx += s.getNox();
-            totalPMx += s.getPmx();
+            totalCO2 += s.getCO2();
+            totalCO += s.getCO();
+            totalHC += s.getHC();
+            totalNOx += s.getNOx();
+            totalPMx += s.getPMx();
 
             totalNoise += s.getNoise();
-            totalDistance += v.getLanePos();
+            totalDistance += s.getDistance();
             totalSpeed += v.getSpeed();
 
             // Accel / Decel

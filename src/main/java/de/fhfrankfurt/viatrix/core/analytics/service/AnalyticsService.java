@@ -1,6 +1,6 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
 
-import de.fhfrankfurt.viatrix.core.models.Vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import java.util.List;
 import java.util.logging.Logger;
