@@ -1,4 +1,4 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
-public class TestController {
+public class VehicleInjectionController {
 }

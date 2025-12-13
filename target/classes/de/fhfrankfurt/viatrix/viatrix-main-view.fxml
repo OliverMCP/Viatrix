@@ -7,36 +7,92 @@
    <children>
       <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
-            <MenuBar prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
+            <MenuBar fx:id="MenuBarMain" prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
               <menus>
-                <Menu mnemonicParsing="false" text="File">
+                <Menu fx:id="MenuFile" mnemonicParsing="false" text="File">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Close" />
+                    <MenuItem fx:id="menuItemOpenSUMOConfig" mnemonicParsing="false" text="Open SUMO Config" />
+                        <MenuItem fx:id="MenuItemOpenNetwork" mnemonicParsing="false" text="Open Network" />
+                        <MenuItem fx:id="MenuItemOpenRouteFile" mnemonicParsing="false" text="Open Route File" />
+                        <MenuItem fx:id="MenuItemReloadSimulation" mnemonicParsing="false" text="Reload Simulation" />
+                        <Menu fx:id="MenuExportAs" mnemonicParsing="false" text="Export as">
+                          <items>
+                            <MenuItem fx:id="MenuItemExportAsPDF" mnemonicParsing="false" text="Export as PDF" />
+                              <MenuItem fx:id="MenuItemExportAsCSV" mnemonicParsing="false" text="Export as CSV" />
+                          </items>
+                        </Menu>
                   </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Edit">
+                <Menu fx:id="MenuSimulation" mnemonicParsing="false" text="Simulation">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Delete" />
+                        <MenuItem fx:id="MenuItemSettings" mnemonicParsing="false" text="Settings" />
+                        <MenuItem fx:id="MenuItemStart" mnemonicParsing="false" text="Start" />
+                        <MenuItem fx:id="MenuItemDoATimeStep" mnemonicParsing="false" text="Do a time step" />
+                    <MenuItem fx:id="MenuItemPause" mnemonicParsing="false" text="Pause" />
+                        <MenuItem fx:id="MenuItemResume" mnemonicParsing="false" text="Resume" />
+                        <MenuItem fx:id="MenuItemStop" mnemonicParsing="false" text="Stop" />
+                        <MenuItem fx:id="MenuItemReload" mnemonicParsing="false" text="Reload" />
                   </items>
                 </Menu>
-                  <Menu mnemonicParsing="false" text="View">
+                  <Menu fx:id="MenuView" mnemonicParsing="false" text="View">
                     <items>
-                      <MenuItem mnemonicParsing="false" text="Action 1" />
+                        <Menu fx:id="MenuControlView" mnemonicParsing="false" text="Control View">
+                          <items>
+                            <MenuItem fx:id="MenuItemControlViewShow" mnemonicParsing="false" text="Show" />
+                              <MenuItem fx:id="MenuItemControlViewHIde" mnemonicParsing="false" text="Hide" />
+                          </items>
+                        </Menu>
+                        <Menu fx:id="MenuAnalyticsView" mnemonicParsing="false" text="Analytics View">
+                          <items>
+                              <MenuItem fx:id="MenuItemAnalyticsViewShow" mnemonicParsing="false" text="Show" />
+                            <MenuItem fx:id="MenuItemAnalyticsViewHide" mnemonicParsing="false" text="Hide" />
+                          </items>
+                        </Menu>
+                        <Menu fx:id="MenuThemes" mnemonicParsing="false" text="Themes">
+                          <items>
+                              <MenuItem fx:id="MenuItemThemesDark" mnemonicParsing="false" text="Dark" />
+                            <MenuItem fx:id="MenuItemThemesBright" mnemonicParsing="false" text="Bright" />
+                              <MenuItem fx:id="MenuItemThemesAutomatic" mnemonicParsing="false" text="Automatic" />
+                          </items>
+                        </Menu>
+                        <Menu fx:id="MenuSimulationView" mnemonicParsing="false" text="Simulation View">
+                          <items>
+                            <MenuItem fx:id="MenuItemSimulationView2D" mnemonicParsing="false" text="2D" />
+                              <MenuItem fx:id="MenuItemSimulationView3D" mnemonicParsing="false" text="3D" />
+                          </items>
+                        </Menu>
                     </items>
                   </Menu>
-                  <Menu mnemonicParsing="false" text="Simulation">
-                    <items>
-                      <MenuItem mnemonicParsing="false" text="Action 1" />
-                    </items>
+                  <Menu fx:id="MenuHelp" mnemonicParsing="false" text="Help">
+                      <MenuItem fx:id="MenuItemUserDocumentation" mnemonicParsing="false" text="User Documentation" />
+                      <MenuItem fx:id="MenuItemTechnicalDocumentation" mnemonicParsing="false" text="Technical Documentation" />
+                      <MenuItem fx:id="MenuItemAboutViatrix" mnemonicParsing="false" text="About Viatrix" />
                   </Menu>
-                <Menu mnemonicParsing="false" text="Help">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="About" />
-                  </items>
-                </Menu>
+                  <Menu fx:id="MenuEdit" mnemonicParsing="false" text="Edit">
+                      <MenuItem mnemonicParsing="false" text="About" />
+                  </Menu>
               </menus>
             </MenuBar>
         </top>
+          <left>
+              <Accordion>
+                  <panes>
+                      <TitledPane animated="false" prefHeight="850.0" prefWidth="400.0" text="Edit Vehicle">
+                          <ScrollPane maxWidth="420.0" hbarPolicy="NEVER">
+                              <fx:include source="vehicle-edit-view.fxml" />
+                          </ScrollPane>
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="600.0" prefWidth="400.0" text="Inject Vehicle">
+                          <fx:include source="vehicle-injection-view.fxml" />
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Edit Traffic Light">
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Analytics">
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Export Data">
+                      </TitledPane>
+                  </panes></Accordion>
+          </left>
         <bottom>
 
         </bottom>

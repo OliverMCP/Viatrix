@@ -64,20 +64,35 @@
                     </items>
                   </Menu>
                   <Menu fx:id="MenuHelp" mnemonicParsing="false" text="Help">
-                    <items>
-                        <MenuItem fx:id="MenuItemUserDocumentation" mnemonicParsing="false" text="User Documentation" />
+                      <MenuItem fx:id="MenuItemUserDocumentation" mnemonicParsing="false" text="User Documentation" />
                       <MenuItem fx:id="MenuItemTechnicalDocumentation" mnemonicParsing="false" text="Technical Documentation" />
-                        <MenuItem fx:id="MenuItemAboutViatrix" mnemonicParsing="false" text="About Viatrix" />
-                    </items>
+                      <MenuItem fx:id="MenuItemAboutViatrix" mnemonicParsing="false" text="About Viatrix" />
                   </Menu>
-                <Menu fx:id="MenuEdit" mnemonicParsing="false" text="Edit">
-                  <items>
-                    <MenuItem mnemonicParsing="false" text="About" />
-                  </items>
-                </Menu>
+                  <Menu fx:id="MenuEdit" mnemonicParsing="false" text="Edit">
+                      <MenuItem mnemonicParsing="false" text="About" />
+                  </Menu>
               </menus>
             </MenuBar>
         </top>
+          <left>
+              <Accordion>
+                  <panes>
+                      <TitledPane animated="false" prefHeight="850.0" prefWidth="400.0" text="Edit Vehicle">
+                          <ScrollPane maxWidth="420.0" hbarPolicy="NEVER">
+                              <fx:include source="vehicle-edit-view.fxml" />
+                          </ScrollPane>
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="600.0" prefWidth="400.0" text="Inject Vehicle">
+                          <fx:include source="vehicle-injection-view.fxml" />
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Edit Traffic Light">
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Analytics">
+                      </TitledPane>
+                      <TitledPane animated="false" prefHeight="200.0" prefWidth="400.0" text="Export Data">
+                      </TitledPane>
+                  </panes></Accordion>
+          </left>
         <bottom>
 
         </bottom>
