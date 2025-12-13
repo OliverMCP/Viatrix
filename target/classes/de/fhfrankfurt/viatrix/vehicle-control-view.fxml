@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane fx:id="AnchorPane" prefHeight="400.0" prefWidth="470.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
    <children>
-      <Pane layoutX="14.0" prefHeight="200.0" prefWidth="200.0" />
+      <ListView fx:id="ListViewofAllCurrentVihicles" layoutX="32.0" layoutY="56.0" prefHeight="106.0" prefWidth="221.0" AnchorPane.bottomAnchor="238.0" />
+      <Label fx:id="LabelofAllCurrentVihicles" layoutX="32.0" layoutY="38.0" text="All current vehicles" />
+      <Label fx:id="LableofLivemonitoringofvehicleproperties" layoutX="35.0" layoutY="182.0" text="Live monitoring of vehicle properties" />
+      <Button fx:id="ButtonUpdateVehicle" layoutX="331.0" layoutY="204.0" mnemonicParsing="false" text="Update Vehicle" />
+      <VBox fx:id="Vbox" layoutX="329.0" layoutY="103.0" prefHeight="93.0" prefWidth="100.0">
+         <children>
+            <TextField fx:id="VboxTextFieldMaxSpeed" promptText="Max Speed" />
+            <TextField fx:id="VboxTextFieldCapacity" promptText="Capacity" />
+            <TextField fx:id="VboxTextFieldWeight" promptText="Weight" />
+         </children></VBox>
+      <ListView fx:id="ListViewLiveMonitoringOfVehicleProperties" layoutX="35.0" layoutY="204.0" prefHeight="106.0" prefWidth="222.0" />
    </children>
 </AnchorPane>

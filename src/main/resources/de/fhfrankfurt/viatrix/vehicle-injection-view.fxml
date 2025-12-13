@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="607.0" prefWidth="333.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+    <children>
+
+        <!-- Vehicle Presets -->
+        <Label layoutX="20" layoutY="20" text="Select Vehicle Preset:" />
+        <ChoiceBox fx:id="vehiclePresetChoiceBox" layoutX="150" layoutY="20" prefWidth="150" />
+
+        <!-- Vehicle Type Parameters -->
+        <Label layoutX="20" layoutY="60" style="-fx-font-weight: bold;" text="Vehicle Type Parameters:" />
+        <VBox layoutX="20" layoutY="90" spacing="5">
+            <TextField fx:id="maxSpeedField" promptText="Max Speed" />
+            <TextField fx:id="capacityField" promptText="Capacity" />
+            <TextField fx:id="weightField" promptText="Weight" />
+            <!-- Add more type-specific fields here if needed -->
+        </VBox>
+
+        <!-- Color Picker -->
+        <Label layoutX="20" layoutY="200" text="Vehicle Color:" />
+        <ColorPicker fx:id="vehicleColorPicker" layoutX="120" layoutY="195" />
+
+        <!-- Inject Vehicle Button -->
+        <Button fx:id="injectButton" layoutX="20" layoutY="240" prefWidth="150" text="Inject Vehicle" />
+      <VBox prefHeight="200.0" prefWidth="100.0" />
+
+    </children>
+</AnchorPane>
