@@ -2,6 +2,9 @@ package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 import de.tudresden.sumo.objects.SumoColor;
 import de.tudresden.sumo.objects.SumoPosition2D;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.scene.paint.Color;
 
 /**
  * Represents a SUMO vehicle and stores commonly used simulation parameters and
@@ -58,10 +61,9 @@ public class VehicleDTO {
     private double angle;
 
     /** Visual color used for rendering the vehicle. */
-    private SumoColor color;
+    private Color color;
 
     private VehicleStats stats;
-
 
     /**
      * Create a new VehicleRecord with the given identifier.
@@ -301,10 +303,10 @@ public class VehicleDTO {
     /**
      * Set the display color for the vehicle.
      *
-     * @param color SumoColor used for rendering
+     * @param color Color used for rendering
      * @return this VehicleRecord (fluent)
      */
-    public VehicleDTO setColor(SumoColor color) {
+    public VehicleDTO setColor(Color color) {
         this.color = color;
         return this;
     }
@@ -312,9 +314,9 @@ public class VehicleDTO {
     /**
      * Get the display color for the vehicle.
      *
-     * @return SumoColor or {@code null} if not set
+     * @return Color or {@code null} if not set
      */
-    public SumoColor getColor() {
+    public Color getColor() {
         return color;
     }
 

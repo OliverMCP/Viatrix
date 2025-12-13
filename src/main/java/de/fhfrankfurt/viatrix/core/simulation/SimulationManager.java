@@ -174,7 +174,10 @@ public class SimulationManager {
                 try {
                     wrapper.doTimeStep();
                     // Update the simulation state with the latest vehicle data
-                    simulationState.setVehicles(wrapper.getVehicleList());
+
+                    if (simulationState.getVehicles().isEmpty()) {
+                        simulationState.setVehicles(wrapper.getVehicleList());
+                    }
 
 
                     // Update the map view on the JavaFX Application Thread

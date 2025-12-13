@@ -29,6 +29,15 @@ public class ViatrixApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        // Get simulation manager, state and map view
+        SimulationManager manager = SimulationManager.getInstance();
+        SimulationState state = manager.getSimulationState();
+        MapView2D mapView = manager.getMapView();
+
+        // Get simulation config file
+        String configFile = FileController.openSumoConfigFile().getAbsolutePath();
+        manager.loadSimulation(configFile);
+
         // Load main FXML layout
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("viatrix-main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720, true, SceneAntialiasing.DISABLED);
@@ -36,11 +45,6 @@ public class ViatrixApplication extends Application {
         // Get controller and main border pane
         ViatrixMainController controller = fxmlLoader.getController();
         BorderPane borderPane = controller.getMainBorderPane();
-
-        // Get simulation manager, state and map view
-        SimulationManager manager = SimulationManager.getInstance();
-        SimulationState state = manager.getSimulationState();
-        MapView2D mapView = manager.getMapView();
 
         // Set up the stage
         stage.getIcons().add(new Image(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png")));
@@ -52,8 +56,6 @@ public class ViatrixApplication extends Application {
 
         // Load a demo simulation file from the desktop
         //String configFile = System.getProperty("user.home") + File.separator + "Desktop" + File.separator + "Test.sumocfg";
-        String configFile = FileController.openSumoConfigFile().getAbsolutePath();
-        SimulationManager.getInstance().loadSimulation(configFile);
 
         // Start the simulation thread
         manager.runSimulationThread();

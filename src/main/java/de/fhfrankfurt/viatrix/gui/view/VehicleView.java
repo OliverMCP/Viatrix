@@ -33,19 +33,18 @@ public class VehicleView extends Circle {
         //centerXProperty().bind(vehicle.getXProperty());
         //centerYProperty().bind(vehicle.getYProperty());
 
-        SumoColor col = vehicle.getColor();
+        Color color = vehicle.getColor();
 
-        if (col == null) {
+        if (color == null) {
             setStroke(Color.RED);
         } else {
-            Color color = Color.rgb(col.r, col.g, col.b);
             setStroke(color);
         }
 
         SimulationManager manager = SimulationManager.getInstance();
         double stepLength = manager.getTraasWrapper().getStepLength();
         double playbackSpeed = manager.getPlaybackSpeed();
-        ANIMATION_DURATION_MS = 100; // (int) (stepLength / playbackSpeed * 1000);
+        ANIMATION_DURATION_MS = (int) (stepLength / playbackSpeed * 1000);
     }
 
     /**

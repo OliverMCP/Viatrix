@@ -50,8 +50,7 @@ package de.fhfrankfurt.viatrix.core.models.vehicle;
      public static VehicleType createVehicleType(VehicleClass vClass) {
          VehicleType vehicle = new VehicleType();
          // vClass-independent parameters
-         vehicle.setColor(new SumoColor(255, 255, 255, 0))
-                 .setAccel(2.6)
+         vehicle.setAccel(2.6)
                  .setDecel(4.5)
                  .setSigma(0.5)  // Driver imperfection factor (0 = perfect, 1 = highly imperfect)
                  .setTau(1.0);   // Minimum reaction time of a driver

@@ -356,10 +356,9 @@ public class TraasWrapper {
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
-        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, type.getMaxSpeed(), (byte) 0));
+        connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, 0, (byte) 0));
         connection.do_job_set(Vehicle.setLength(id, type.getLength()));
-        connection.do_job_set(Vehicle.setSpeed(id, vehicle.getSpeed()));
-        connection.do_job_set(Vehicle.setColor(id, vehicle.getColor()));
+        connection.do_job_set(Vehicle.setMaxSpeed(id, type.getMaxSpeed()));
 
         // Type Info
         connection.do_job_set(Vehicle.setMinGap(id, type.getMinGap()));
@@ -387,7 +386,7 @@ public class TraasWrapper {
         VehicleType type = new VehicleType()
                 .setId((String) connection.do_job_get(Vehicle.getTypeID(id)))
                 .setVClass((String) connection.do_job_get(Vehicle.getVehicleClass(id)))
-                .setColor((SumoColor) connection.do_job_get(Vehicle.getColor(id)))
+                //.setColor((SumoColor) connection.do_job_get(Vehicle.getColor(id)))
                 .setLength((double) connection.do_job_get(Vehicle.getLength(id)))
                 .setMinGap((double) connection.do_job_get(Vehicle.getMinGap(id)))
                 .setMaxSpeed((double) connection.do_job_get(Vehicle.getMaxSpeed(id)))
@@ -426,10 +425,27 @@ public class TraasWrapper {
         Vehicle.changeTarget()
      */
 
-    public SumoStringList getRouteIds() throws Exception {
+    public List<String> getRouteIds() {
         handleInvalidConnection();
         logger.info("Getting route IDs");
-        return (SumoStringList) connection.do_job_get(Route.getIDList());
+
+        try {
+            SumoStringList allRoutes = (SumoStringList) connection.do_job_get(Route.getIDList());
+            List<String> injectableRoutes = new ArrayList<>();
+
+            for (String routeId : allRoutes) {
+                // Check if the route is injectable
+                if (routeId.startsWith("!")) continue;
+
+                injectableRoutes.add(routeId);
+            }
+            return injectableRoutes;
+
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not retrieve route IDs.", ex);
+        }
+
+        return new ArrayList<String>();
     }
 
     public void changeVehicleRoute(String vehicleId, List<String> edgeIds) throws Exception {
@@ -491,9 +507,18 @@ public class TraasWrapper {
         handleInvalidConnection();
         logger.fine("Polling vehicle data for " + vehicles.size() + " vehicles.");
 
-        for (VehicleDTO vehicle : vehicles) {
-            String id = vehicle.getId();
-            try {
+        try {
+            SumoStringList loadedVehicleIds = (SumoStringList) connection.do_job_get(Simulation.getArrivedIDList());
+
+            for (VehicleDTO vehicle : vehicles) {
+                String id = vehicle.getId();
+
+                if (loadedVehicleIds.contains(id)) {
+
+                    removeVehicle(id);
+                    logger.fine("Skipping polling for vehicle with ID: " + id + " as it has already arrived.");
+                    continue;
+                }
                 // Update vehicle data
                 vehicle
                         .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
@@ -501,12 +526,13 @@ public class TraasWrapper {
                         .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
                         .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                         .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
-            } catch (Exception ex) {
-                logger.log(Level.WARNING, "Could not poll data for vehicle with ID: " + id, ex);
             }
-        }
 
-        logger.fine("Successfully polled vehicle data.");
+            logger.fine("Successfully polled vehicle data.");
+
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not poll data: ", ex);
+        }
     }
 
     // TODO: Expand this method to update more vehicle type parameters
@@ -516,13 +542,30 @@ public class TraasWrapper {
 
         String id = type.getId();
         try {
-            connection.do_job_set(Vehicletype.setColor(id, type.getColor()));
+
 
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Could not update data for vehicle type with ID: " + id, ex);
         }
 
         logger.fine("Successfully updated vehicle type with ID: " + type.getId());
+    }
+
+    /**
+     * This method gets all vehicle type IDs of the current simulation.
+     *
+     */
+    public List<String> getVehicleTypeIds() {
+        handleInvalidConnection();
+        logger.info("Getting vehicle type IDs");
+
+        try {
+            return (SumoStringList) connection.do_job_get(Vehicletype.getIDList());
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not retrieve vehicle type IDs.", ex);
+        }
+
+        return null;
     }
 
     /**
@@ -540,5 +583,37 @@ public class TraasWrapper {
             logger.log(Level.SEVERE, "The TraCI connection is already closed. Initialize a TraCI connection first.");
             throw new IllegalStateException("The TraCI connection has been closed. Please call loadSimulation() first.");
         }
+    }
+
+    /**
+     * This method checks if a simulation is currently running.
+     *
+     * @return true if a simulation is running, false otherwise.
+     */
+    public boolean isSimulationRunning() {
+        return connection != null && !connection.isClosed();
+    }
+
+    public VehicleType getVehicleType(String typeId) {
+        VehicleType type = new VehicleType();
+
+        try {
+            type.setId(typeId)
+                    .setVClass((String) connection.do_job_get(Vehicletype.getVehicleClass(typeId)))
+                    //.setColor((SumoColor) connection.do_job_get(Vehicletype.getColor(typeId)))
+                    .setLength((double) connection.do_job_get(Vehicletype.getLength(typeId)))
+                    .setMinGap((double) connection.do_job_get(Vehicletype.getMinGap(typeId)))
+                    .setMaxSpeed((double) connection.do_job_get(Vehicletype.getMaxSpeed(typeId)))
+                    .setAccel((double) connection.do_job_get(Vehicletype.getAccel(typeId)))
+                    .setDecel((double) connection.do_job_get(Vehicletype.getDecel(typeId)))
+                    .setSigma((double) connection.do_job_get(Vehicletype.getImperfection(typeId)))
+                    .setTau((double) connection.do_job_get(Vehicletype.getTau(typeId)))
+                    .setSpeedFactor((double) connection.do_job_get(Vehicletype.getSpeedFactor(typeId)));
+        }
+        catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not retrieve vehicle type with ID: " + typeId, ex);
+        }
+
+        return type;
     }
 }
