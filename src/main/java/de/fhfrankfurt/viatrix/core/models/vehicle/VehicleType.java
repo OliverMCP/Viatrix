@@ -13,7 +13,6 @@ import de.tudresden.sumo.objects.SumoColor;
  * <ul>
  *   <li>id: Unique identifier for the vehicle type.</li>
  *   <li>vClass: Vehicle class (e.g., passenger, bus, truck).</li>
- *   <li>color: Visual color of the vehicle type.</li>
  *   <li>length, width, height: Dimensions of the vehicle.</li>
  *   <li>minGap: Minimum gap maintained by the vehicle.</li>
  *   <li>maxSpeed: Maximum speed of the vehicle.</li>
