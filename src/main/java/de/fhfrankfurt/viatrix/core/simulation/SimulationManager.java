@@ -1,6 +1,7 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
+import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.utils.FileController;
 
 import java.io.File;
@@ -49,13 +50,22 @@ public class SimulationManager {
 
     /** Playback speed of the simulation. */
     private double playbackSpeed = 1.0;
+    private Boolean paused = false;
+
+    private final MapView2D mapView;
 
     /**
      * Private constructor to enforce the singleton pattern.
      */
     private SimulationManager() {
-        simulationState = new SimulationState();
         wrapper = new TraasWrapper();
+        simulationState = new SimulationState();
+        mapView = new MapView2D(simulationState);
+        logger.fine("SimulationManager initialized.");
+    }
+
+    public MapView2D getMapView() {
+        return mapView;
     }
 
     /**
@@ -71,6 +81,15 @@ public class SimulationManager {
         File configFile = FileController.openSumoConfigFile();
         try {
             wrapper.loadSimulation(configFile);
+        }
+        catch (Exception ex) {
+            Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
+        }
+    }
+
+    public void loadSimulation(String file) {
+        try {
+            wrapper.loadSimulation(file, "8813");
         }
         catch (Exception ex) {
             Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
@@ -100,7 +119,7 @@ public class SimulationManager {
      *
      * @return The `TraasWrapper` instance.
      */
-    public TraasWrapper getTraasController() {
+    public TraasWrapper getTraasWrapper() {
         return wrapper;
     }
 
@@ -132,28 +151,51 @@ public class SimulationManager {
      */
     public void runSimulationThread() {
         // Initialize lanes in simulation state first
-        simulationState.setLanes(simulationState.getLanes());
+        //simulationState.setLanes(simulationState.getLanes());
+
+        try {
+            simulationState.setLanes(wrapper.getLaneList());
+        }
+        catch (Exception e) {
+            logger.log(Level.SEVERE, e.getMessage());
+        }
+
+        // Start the simulation thread
         simulationThread = new Thread(() -> {
             logger.log(Level.INFO, "Simulation thread started.");
+            double stepLengthMs = wrapper.getStepLength() * 1000; // step length in milliseconds
 
+            // Run as long as the thread is not interrupted
             while(!Thread.currentThread().isInterrupted()) {
+                // Measure the time taken for each step
                 long startTime = System.currentTimeMillis();
-                double stepLengthMs = wrapper.getStepLength() * 1000 / playbackSpeed ;
+                // Update interval in milliseconds
 
                 try {
                     wrapper.doTimeStep();
+                    // Update the simulation state with the latest vehicle data
                     simulationState.setVehicles(wrapper.getVehicleList());
+
+
+                    // Update the map view on the JavaFX Application Thread
+                    javafx.application.Platform.runLater(mapView::buildView);
                 }
                 catch (Exception e) {
                     logger.log(Level.SEVERE, e.getMessage());
                 }
 
-                long deltaTime = System.currentTimeMillis() - startTime; // duration fetching the data
-                long sleepTime = (long) (stepLengthMs) - deltaTime; // time to sleep to match playback speed
+                // Calculate the time taken for fetching and updating
+                long deltaTime = System.currentTimeMillis() - startTime;
+                // Calculate sleep time to match playback speed
+                long sleepTime = (long) stepLengthMs - deltaTime;
+
                 // Optional: Log the duration of each time step for performance monitoring
-                // logger.info("Time step duration: " + duration + " ms");
+                // logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
+                // logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
+
                 if (sleepTime > 0) {
                     try {
+                        // Sleep to control the simulation speed
                         Thread.sleep(sleepTime);
                     } catch (InterruptedException e) {
                         // Restore the interrupted status
@@ -163,12 +205,11 @@ public class SimulationManager {
                 }
             }
         });
-        simulationThread.setDaemon(true);
         simulationThread.start();
     }
 
     /**
-     * Stops the simulation thread if it is running.
+     * Interrupts the simulation thread if it is running.
      *
      * <p>This method interrupts the simulation thread to stop its execution.</p>
      */
@@ -177,5 +218,6 @@ public class SimulationManager {
             return;
         }
         simulationThread.interrupt();
+        logger.info("Simulation thread stopped.");
     }
 }

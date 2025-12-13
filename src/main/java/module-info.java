@@ -6,9 +6,12 @@ module de.fhfrankfurt.viatrix {
     requires java.desktop;
     requires java.logging;
 
+    requires itextpdf; // <-- add this
+    requires org.apache.commons.csv;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;
     exports de.fhfrankfurt.viatrix.gui.controller;
+    exports de.fhfrankfurt.viatrix.core.analytics.export;
     opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;
 }

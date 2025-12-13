@@ -1,14 +1,16 @@
 package de.fhfrankfurt.viatrix.core.api;
 
 import de.fhfrankfurt.viatrix.core.models.*;
+import de.fhfrankfurt.viatrix.core.models.vehicle.*;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.tudresden.sumo.cmd.*;
+import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
+import de.tudresden.sumo.util.SumoCommand;
 import it.polito.appeal.traci.SumoTraciConnection;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -28,74 +30,20 @@ import java.util.logging.Logger;
  * @author Oliver
  */
 public class TraasWrapper {
-    private java.lang.Object Trafficlight;
-
     /*
     TODO:
-    addRouteFile()
-    setTLSPhase
-    setTLSProgram
-    thank you so much !
-    what should i do next ?
+    - Add variable subscriptions (Observer)
+    - Add methods for getting simulation analytics
+    - Maybe split the wrapper later (VehicleWrapper, AnalyticsWrapper,...)
      */
-
-
-    // Method for loading the routefile (.rou.xml) into Sumo
-    public void addRouteFile(String routeFile) throws Exception {
-        // calling this method that checks if connection to Sumo is valid , sonst error message
-        handleInvalidConnection();
-        // logging the message
-        logger.info("Adding route file: " + routeFile);
-
-        //checking if the file exists if it doesnt an error is displayed
-        if (!new File(routeFile).exists()) {
-            System.out.println("Error: Route file not found -> " + routeFile);
-            return;
-        }
-        //sending a commnad to Sumo to load the file into the simulation
-        connection.do_job_set(Simulation.load(new String[] {"--route-files", routeFile}));
-        //logging another message
-        logger.info("Successfully added route file: " + routeFile);
-
-    }
-
-
-    //Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id
-    // Sumo translates the phase number - into the correct light
-    // traffic light id + phase
-    public void setTLSPhase(String tlsid, int phase) throws Exception {
-       // checking connection to sumo
-        handleInvalidConnection();
-        // logging a message
-        logger.info("Setting TLS " + tlsid + " to phase " + phase);
-
-        //telling sumo which traffic light will get which phase
-        connection.do_job_set(Trafficlight.setPhase(tlsid,(byte) phase)); //byte cause i got an error displayed ? has something to do with API
-        //logging a message
-        logger.info("Traffic light phase set successfully.");
-    }
-
-
-    //Setting which program the tls should follow.
-    //the program is the pattern of phases the tls follows , for example : Main Program
-    // phase 0 : west&north set to red , east&south green , phase 1 : west&north set to yellow , east&south red
-    public void setTLSProgram(String tlsid, String programid) throws Exception {
-        handleInvalidConnection();
-        logger.info("Setting TLS " + tlsid + " to program " + programid);
-
-        connection.do_job_set(Trafficlight.setProgram(tlsid, programid));
-        logger.info("Traffic light program set successfully.");
-    }
-
-
-
 
     private final Logger logger = Logger.getLogger(TraasWrapper.class.getName());
 
+    // SUMO and TraCI-parameters to start a simulation
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength;
+    private double stepLength = 0.1; // Default step-length of 1/30 seconds
 
     /**
      * If the empty constructor is called. This Wrapper will use the default values for the port and step-length.
@@ -103,37 +51,69 @@ public class TraasWrapper {
      * {@link #loadSimulation(File, String)} or {@link #loadSimulation(File)}.
      */
     public TraasWrapper() {
-        setStepLength(1.0 / 30.0);
+
     }
 
+    /**
+     * Optional constructor for testing.
+     *
+     * @param connection the SumoTraciConnection
+     */
     public TraasWrapper(SumoTraciConnection connection) {
         this.connection = connection;
     }
 
+    /**
+     * Sets the config file before loading a simulation
+     *
+     * @param sumoConfigFile the SUMO-Config File (*.sumocfg)
+     */
     public void setConfigFile(File sumoConfigFile) {
         this.sumoConfigFile = sumoConfigFile;
     }
 
+    /**
+     * This method manually sets the SumoTraciConnection of the {@link TraasWrapper}
+     *
+     * @param connection the SumoTraciConnection
+     */
     public void setConnection(SumoTraciConnection connection) {
+        logger.info("Setting SumoTraciConnection of TraasWrapper");
+
+        // SumoTraciConnection shouldn't be null
+        if (connection == null) {
+            logger.warning("Connection has not been updated, because it's null.");
+            return;
+        }
+
         this.connection = connection;
     }
 
+    /**
+     * Get the simulation step-length.
+     *
+     * @return the step-length in seconds
+     */
     public double getStepLength() {
+        // Use try catch, because we can also get the local stepLength-value
         try {
             return (double) connection.do_job_get(Simulation.getDeltaT());
-        }
-        catch (Exception ex) {
+
+        } catch (Exception ex) {
             logger.log(Level.SEVERE, "Could not get step length from SUMO. Returning local value: " + stepLength, ex);
-            return  stepLength;
+            return stepLength;
         }
     }
 
+    /**
+     * Set the step length of a simulation step.
+     *
+     * @param stepLength the step-length in seconds
+     */
     public void setStepLength(double stepLength) {
         connection.addOption("step-length", stepLength + "");
         this.stepLength = getStepLength();
     }
-
-
 
     public void setSumoTraciConnection(SumoTraciConnection connection) {
         this.connection = connection;
@@ -142,8 +122,9 @@ public class TraasWrapper {
     /**
      * Establishes a connection to SUMO.
      * This is necessary to load a simulation and get the simulation data.
+     *
      * @param sumoConfigFile the path of the SUMO Config File to load.
-     * @param port the port the server will run on.
+     * @param port           the port the server will run on.
      * @throws Exception if the port is invalid or a connection couldn't be established.
      */
     public void loadSimulation(String sumoConfigFile, String port) throws Exception {
@@ -159,8 +140,9 @@ public class TraasWrapper {
     /**
      * Establishes a connection to SUMO.
      * This is necessary to load a simulation and get the simulation data.
+     *
      * @param sumoConfigFile the SUMO Config File to load.
-     * @param port the port the server will run on.
+     * @param port           the port the server will run on.
      * @throws Exception if the port is invalid or a connection couldn't be established.
      */
     public void loadSimulation(File sumoConfigFile, String port) throws Exception {
@@ -170,15 +152,17 @@ public class TraasWrapper {
     /**
      * Establishes a connection to SUMO with the default port.
      * This is necessary to load a simulation and get the simulation data.
+     *
      * @param sumoConfigFile the SUMO Config File to load.
      * @throws Exception if the port is invalid or a connection couldn't be established.
      */
-    public void loadSimulation(File sumoConfigFile) throws Exception{
+    public void loadSimulation(File sumoConfigFile) throws Exception {
         loadSimulation(sumoConfigFile, port);
     }
 
     /**
      * This method will reload the current or last simulation.
+     *
      * @throws Exception if the SUMO server couldn't be started.
      */
     public void reloadCurrentSimulation() throws Exception {
@@ -189,6 +173,7 @@ public class TraasWrapper {
 
     /**
      * This method closes the current SUMO Server.
+     *
      */
     public void closeCurrentSimulation() {
         if (!connection.isClosed()) {
@@ -198,13 +183,37 @@ public class TraasWrapper {
     }
 
     /**
+     * Method for loading a SUMO route-file (.rou.xml) into our simulation
+     *
+     * @param routeFile the absolute path of the route file.
+     */
+    public void addRouteFile(String routeFile) {
+        // calling this method that checks if connection to Sumo is valid , sonst error message
+        handleInvalidConnection();
+        // logging the message
+        logger.info("Adding route file: " + routeFile);
+
+        //checking if the file exists if it doesnt an error is displayed
+        if (!new File(routeFile).exists()) {
+            System.out.println("Error: Route file not found -> " + routeFile);
+            return;
+        }
+
+        //sending a commnad to Sumo to load the file into the simulation
+        connection.addOption("--route-files", routeFile);
+        //logging another message
+        logger.info("Successfully added route file: " + routeFile);
+    }
+
+    /**
      * Get a List of all Vehicle-Ids in the current simulation.
+     *
      * @return a List of Strings that contains the Ids.
      * @throws Exception If there is no connection to SUMO.
      */
     public List<String> getVehicleIds() throws Exception {
         handleInvalidConnection();
-        logger.info("Getting vehicle IDs");
+        logger.fine("Getting vehicle IDs"); // Use fine level to avoid cluttering the logs
 
         SumoStringList vehicleIds;
         vehicleIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
@@ -219,30 +228,32 @@ public class TraasWrapper {
 
     /**
      * This method requests SUMO to do a time step in the simulation.
+     *
      * @throws Exception If there is no connection to SUMO.
      */
     public void doTimeStep() throws Exception {
         handleInvalidConnection();
-        logger.info("Doing time step");
+        logger.fine("Doing time step"); // Use fine level to avoid cluttering the logs
         connection.do_timestep();
     }
 
     /**
      * This method gets all vehicles of the current simulation.
-     * @return a List of the vehicle as {@link VehicleRecord}
+     *
+     * @return a List of the vehicle as {@link VehicleDTO}
      * @throws Exception If there is no connection to SUMO.
      */
-    public List<VehicleRecord> getVehicleList() throws Exception {
+    public List<VehicleDTO> getVehicleList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle list");
-        List<VehicleRecord> vehicles = new ArrayList<>();
+        logger.fine("Getting vehicle list");
+        List<VehicleDTO> vehicles = new ArrayList<>();
 
         List<String> vehicleIds = getVehicleIds();
-        // For each id, we create a VehicleRecord to store the data
+        // For each id, we create a VehicleDTO to store the data
         for (String id : vehicleIds) {
             // Call the getVehicle()-method to get an
-            // VehicleRecord-object of the Vehicle with the id
-            VehicleRecord vehicle = getVehicle(id);
+            // VehicleDTO-object of the Vehicle with the id
+            VehicleDTO vehicle = getVehicle(id);
             // Add to List
             vehicles.add(vehicle);
         }
@@ -252,17 +263,18 @@ public class TraasWrapper {
 
     /**
      * This method gets all lanes of the current simulation.
-     * @return a List of the vehicle as {@link LaneRecord}
+     *
+     * @return a List of the vehicle as {@link LaneDTO}
      * @throws Exception If there is no connection to SUMO.
      */
-    public List<LaneRecord> getLaneList() throws Exception {
+    public List<LaneDTO> getLaneList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting Lane List");
+        logger.info("Getting Lane List");
         List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
-        List<LaneRecord> lanes = new ArrayList<>();
+        List<LaneDTO> lanes = new ArrayList<>();
         for (String id : laneIds) {
             SumoGeometry laneShape = (SumoGeometry) connection.do_job_get(Lane.getShape(id));
-            LaneRecord lane = new LaneRecord(id, laneShape);
+            LaneDTO lane = new LaneDTO(id, laneShape);
             lanes.add(lane);
         }
 
@@ -271,20 +283,21 @@ public class TraasWrapper {
 
     /**
      * This method gets all traffic lights of the current simulation.
-     * @return a List of the vehicle as {@link TrafficLight}
+     *
+     * @return a List of the vehicle as {@link TrafficLightDTO}
      * @throws Exception If there is no connection to SUMO.
      */
-    public List <TrafficLight> getTrafficLightList() throws Exception {
+    public List<TrafficLightDTO> getTrafficLightList() throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Loading Traffic Lights");
-        List<TrafficLight> trafficLights = new ArrayList<>();
+        logger.info("Getting Traffic Light List");
+        List<TrafficLightDTO> trafficLights = new ArrayList<>();
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
 
         for (String id : tlIds) {
             SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
-            JunctionRecord junction = new JunctionRecord(id, position);
-            SumoTLSProgram tlsProgram = (SumoTLSProgram) connection.do_job_get(Trafficlight.getProgram(id));
-            TrafficLight trafficLight = new TrafficLight(junction, tlsProgram);
+            JunctionDTO junction = new JunctionDTO(id, position);
+            SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, tlsController);
             trafficLights.add(trafficLight);
         }
 
@@ -292,18 +305,58 @@ public class TraasWrapper {
     }
 
     /**
+     * Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id.
+     * Sumo translates the phase number - into the correct light. traffic light id + phase
+     *
+     * @param tlsId the ID of the traffic light
+     * @param phase the TLS phase to switch to
+     * @throws Exception if the connection to SUMO doesn't exist.
+     */
+    public void setTLSPhase(String tlsId, int phase) throws Exception {
+        // checking connection to sumo
+        handleInvalidConnection();
+        // logging a message
+        logger.info("Setting TLS " + tlsId + " to phase " + phase);
+        //telling sumo which traffic light will get which phase
+        connection.do_job_set(Trafficlight.setPhase(tlsId,(byte) phase)); //byte cause i got an error displayed ? has something to do with API
+        //logging a message
+        logger.info("Traffic light phase set successfully.");
+    }
+
+    /**
+     * Setting which program the tls should follow.
+     * The program is a pattern of phases the tls follows.
+     * Example: Main Program
+     * phase 0 : west&north set to red , east&south green ;
+     * phase 1 : west&north set to yellow , east&south red
+     *
+     * @param tlsId the ID of the traffic light
+     * @param programid the ID of the program
+     * @throws Exception if the connection to SUMO doesn't exist
+     */
+    public void setTLSProgram(String tlsId, String programid) throws Exception {
+        handleInvalidConnection();
+        logger.info("Setting TLS " + tlsId + " to program " + programid);
+
+        connection.do_job_set(Trafficlight.setProgram(tlsId, programid));
+
+        logger.info("Traffic light program set successfully.");
+    }
+
+    /**
      * This method injects a vehicle into the simulation.
-     * @param vehicle a VehicleRecord with valid values.
+     *
+     * @param vehicle a VehicleDTO with valid values.
      * @throws Exception if there is no connection to SUMO or if there was an invalid parameter
      */
-    public void injectVehicle(VehicleRecord vehicle) throws Exception {
+    public void injectVehicle(VehicleDTO vehicle) throws Exception {
         handleInvalidConnection();
         logger.log(Level.INFO, "Injecting vehicle: " + vehicle.toString());
         String id = vehicle.getId();
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
-        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), (int) vehicle.getDepart(), 0, type.getMaxSpeed(), (byte) 0));
+        connection.do_job_set(Vehicle.add(id, vehicle.getVehicleType().getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, type.getMaxSpeed(), (byte) 0));
         connection.do_job_set(Vehicle.setLength(id, type.getLength()));
         connection.do_job_set(Vehicle.setSpeed(id, vehicle.getSpeed()));
         connection.do_job_set(Vehicle.setColor(id, vehicle.getColor()));
@@ -320,14 +373,15 @@ public class TraasWrapper {
     }
 
     /**
-     * This method requests a running SUMO-Simulation for a vehicle and converts it into a {@link VehicleRecord}.
+     * This method requests a running SUMO-Simulation for a vehicle and converts it into a {@link VehicleDTO}.
+     *
      * @param id the ID of the vehicle.
-     * @return the data of a vehicle as VehicleRecord
+     * @return the data of a vehicle as VehicleDTO
      * @throws Exception if the connection to SUMO or the vehicle doesn't exist.
      */
-    public VehicleRecord getVehicle(String id) throws Exception {
+    public VehicleDTO getVehicle(String id) throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Getting vehicle " + id);
+        logger.fine("Getting vehicle " + id);
 
         // Get the VehicleType params first and create a VehicleType
         VehicleType type = new VehicleType()
@@ -342,23 +396,138 @@ public class TraasWrapper {
                 .setSigma((double) connection.do_job_get(Vehicle.getImperfection(id)))
                 .setTau((double) connection.do_job_get(Vehicle.getTau(id)));
 
-        VehicleRecord vehicle = new VehicleRecord(id)
+        VehicleDTO vehicle = new VehicleDTO(id)
                 .setVehicleType(type)
                 .setRouteId((String) connection.do_job_get(Vehicle.getRouteID(id)))
-                .setDepart((int)(double) connection.do_job_get(Vehicle.getParameter(id, "depart")))
+                .setDepart((String) connection.do_job_get(Vehicle.getParameter(id, "depart")))
                 .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
                 .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
                 .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
                 .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                 .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
 
-        logger.log(Level.INFO, "Successfully retrieved vehicle: " + vehicle.toString());
+        logger.fine("Successfully retrieved vehicle: " + vehicle.toString());
 
         return vehicle;
     }
 
+    /* TODO:
+    - Get Routes
+    - Create Random Route
+    - Get Route between two Points
+    - Get Edge Ids
+
+
+        Constants.ROUTING_MODE_DEFAULT
+        Vehicle.setRoute()
+        Route.add()
+        Simulation.findRoute()
+        Simulation.findIntermodalRoute()
+        Vehicle.changeTarget()
+     */
+
+    public SumoStringList getRouteIds() throws Exception {
+        handleInvalidConnection();
+        logger.info("Getting route IDs");
+        return (SumoStringList) connection.do_job_get(Route.getIDList());
+    }
+
+    public void changeVehicleRoute(String vehicleId, List<String> edgeIds) throws Exception {
+        handleInvalidConnection();
+        logger.info("Changing route of vehicle with ID: " + vehicleId + " to edges: " + edgeIds);
+        SumoStringList sumoEdgeIds = new SumoStringList(edgeIds);
+        connection.do_job_set(Vehicle.setRoute(vehicleId, sumoEdgeIds));
+        logger.info("Route of vehicle with ID: " + vehicleId + " changed successfully.");
+    }
+
+    // TODO: FIX this method
+    public void injectStressTestNewRandomRoute(Collection<VehicleDTO> vehicles) throws Exception {
+        handleInvalidConnection();
+        logger.info("Setting new random routes for vehicles.");
+
+        Random random = new Random();
+        List<String> edges = (SumoStringList) connection.do_job_get(Edge.getIDList());
+
+        for (VehicleDTO vehicle : vehicles) {
+            String vehicleId = vehicle.getId();
+            injectVehicle(vehicle);
+            //Vehicle.moveTo() FIX THIS
+            String randomEdge = edges.get(random.nextInt(edges.size()));
+            connection.do_job_set(Vehicle.changeTarget(vehicleId, randomEdge));
+        }
+
+        logger.info("New random routes set for all vehicles successfully.");
+    }
+
+    public Map<String, SumoPosition2D> getVehiclePositions(List<String> vehicleIds) {
+        handleInvalidConnection();
+        logger.fine("Getting positions for " + vehicleIds.size() + " vehicles.");
+
+        Map<String, SumoPosition2D> positions = new HashMap<>();
+        try {
+            for (String vehicleId : vehicleIds) {
+                SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Vehicle.getPosition(vehicleId));
+                positions.put(vehicleId, position);
+            }
+        }
+        catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not retrieve vehicle positions.", ex);
+        }
+
+        logger.fine("Successfully retrieved vehicle positions.");
+        return positions;
+    }
+
+    public void removeVehicle(String vehicleId) throws Exception {
+        handleInvalidConnection();
+        logger.info("Removing vehicle with ID: " + vehicleId);
+        // Remove the vehicle from the simulation
+        // Using REMOVE_TELEPORT to instantly remove the vehicle
+        connection.do_job_set(Vehicle.remove(vehicleId, (byte) Constants.REMOVE_TELEPORT));
+        logger.info("Vehicle with ID: " + vehicleId + " removed successfully.");
+    }
+
+    public void pollDynamicVehicleData(List<VehicleDTO> vehicles) {
+        handleInvalidConnection();
+        logger.fine("Polling vehicle data for " + vehicles.size() + " vehicles.");
+
+        for (VehicleDTO vehicle : vehicles) {
+            String id = vehicle.getId();
+            try {
+                // Update vehicle data
+                vehicle
+                        .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
+                        .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
+                        .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
+                        .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
+                        .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
+            } catch (Exception ex) {
+                logger.log(Level.WARNING, "Could not poll data for vehicle with ID: " + id, ex);
+            }
+        }
+
+        logger.fine("Successfully polled vehicle data.");
+    }
+
+    // TODO: Expand this method to update more vehicle type parameters
+    public void updateVehicleType(VehicleType type) {
+        handleInvalidConnection();
+        logger.fine("Updating vehicle type data with ID: " + type.getId());
+
+        String id = type.getId();
+        try {
+            connection.do_job_set(Vehicletype.setColor(id, type.getColor()));
+
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Could not update data for vehicle type with ID: " + id, ex);
+        }
+
+        logger.fine("Successfully updated vehicle type with ID: " + type.getId());
+    }
+
     /**
      * This method checks if a connection to SUMO exists.
+     *
      * @throws IllegalStateException if the connection is null or closed.
      */
     public void handleInvalidConnection() {

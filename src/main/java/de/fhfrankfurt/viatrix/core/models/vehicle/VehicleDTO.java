@@ -1,0 +1,331 @@
+package de.fhfrankfurt.viatrix.core.models.vehicle;
+
+import de.tudresden.sumo.objects.SumoColor;
+import de.tudresden.sumo.objects.SumoPosition2D;
+
+/**
+ * Represents a SUMO vehicle and stores commonly used simulation parameters and
+ * runtime state for that vehicle.
+ *
+ * <p>The class acts as a simple data holder (POJO) for vehicle-related attributes
+ * used by the simulation. It provides fluent setters to make construction and
+ * updates concise, and standard getters to access stored values.</p>
+ *
+ * <p>Fields include identifiers, type and route information, dynamic state such
+ * as position and speed, and appearance information like color.</p>
+ *
+ * <h3>Usage</h3>
+ * <pre>
+ * VehicleRecord v = new VehicleRecord("veh1")
+ *     .setRouteId("r1")
+ *     .setDepart(0)
+ *     .setSpeed(13.9);
+ * </pre>
+ *
+ * Note: some convenience setters such as {@link #setX(double)} and {@link #setY(double)}
+ * operate on the {@link SumoPosition2D} stored in {@link #position} and will throw
+ * a {@code NullPointerException} if {@code position} has not been initialized
+ * via {@link #setPosition(SumoPosition2D)}.
+ *
+ * @author Oliver
+ */
+public class VehicleDTO {
+    /** Unique vehicle identifier. */
+    private String id;
+
+    /** Vehicle type descriptor (may be created via {@link VehicleTypeFactory}). */
+    private VehicleType vehicleType;
+
+    /** Identifier of the route this vehicle will follow (optional). */
+    private String routeId;
+
+    /** Departure time (simulation time unit) for the vehicle. */
+    private String depart;
+
+    /** Current or planned speed for the vehicle (m/s). */
+    private double speed;
+
+    /** Current 2D position of the vehicle in the simulation. */
+    private SumoPosition2D position;
+
+    /** Identifier of the lane the vehicle is currently on. */
+    private String laneId;
+
+    /** Longitudinal position along the lane (meters). */
+    private double lanePos;
+
+    /** Orientation angle of the vehicle (degrees). */
+    private double angle;
+
+    /** Visual color used for rendering the vehicle. */
+    private SumoColor color;
+
+    private VehicleStats stats;
+
+
+    /**
+     * Create a new VehicleRecord with the given identifier.
+     *
+     * @param id unique id of the vehicle
+     */
+    public VehicleDTO(String id) {
+        this.id = id;
+    }
+
+    //region JavaBean Get-/Set-Methods
+
+    /**
+     * Set the vehicle identifier.
+     *
+     * @param id new id
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setId(String id) {
+        this.id = id;
+        return this;
+    }
+
+    /**
+     * Get the vehicle identifier.
+     *
+     * @return vehicle id
+     */
+    public String getId() {
+        return id;
+    }
+
+    /**
+     * Set the vehicle type descriptor.
+     *
+     * @param vehicleType vehicle type
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setVehicleType(VehicleType vehicleType) {
+        this.vehicleType = vehicleType;
+        return this;
+    }
+
+    /**
+     * Get the vehicle type descriptor.
+     *
+     * @return vehicle type
+     */
+    public VehicleType getVehicleType() {
+        return vehicleType;
+    }
+
+    /**
+     * Set the route id assigned to this vehicle.
+     *
+     * @param routeId route identifier
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setRouteId(String routeId) {
+        this.routeId = routeId;
+        return this;
+    }
+
+    /**
+     * Get the route id assigned to this vehicle.
+     *
+     * @return route id or {@code null} if not set
+     */
+    public String getRouteId() {
+        return routeId;
+    }
+
+    /**
+     * Set the departure time for this vehicle (simulation time unit).
+     *
+     * @param entryTime departure time
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setDepart(String entryTime) {
+        this.depart = entryTime;
+        return this;
+    }
+
+    /**
+     * Get the departure time of this vehicle.
+     *
+     * @return departure time
+     */
+    public String getDepart() {
+        return depart;
+    }
+
+    /**
+     * Set the current or planned speed for the vehicle (m/s).
+     *
+     * @param speed speed in m/s
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setSpeed(double speed) {
+        this.speed = speed;
+        return this;
+    }
+
+    /**
+     * Get the current or planned speed for the vehicle (m/s).
+     *
+     * @return speed in m/s
+     */
+    public double getSpeed() {
+        return speed;
+    }
+
+    /**
+     * Set the absolute 2D position object for this vehicle.
+     *
+     * @param position SumoPosition2D instance describing x/y coordinates
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setPosition(SumoPosition2D position) {
+        this.position = position;
+        return this;
+    }
+
+    /**
+     * Get the current 2D position object for this vehicle.
+     *
+     * @return position object or {@code null} if not set
+     */
+    public SumoPosition2D getPosition() {
+        return position;
+    }
+
+    /**
+     * Set the X coordinate of the stored {@link #position}.
+     *
+     * @param x new X coordinate
+     * @return this VehicleRecord (fluent)
+     * @throws NullPointerException if {@code position} is {@code null}
+     */
+    public VehicleDTO setX(double x) {
+        this.position.x = x;
+        return this;
+    }
+
+    /**
+     * Get the X coordinate of the stored {@link #position}.
+     *
+     * @return X coordinate
+     * @throws NullPointerException if {@code position} is {@code null}
+     */
+    public double getX() {
+        return this.position.x;
+    }
+
+    /**
+     * Set the Y coordinate of the stored {@link #position}.
+     *
+     * @param y new Y coordinate
+     * @return this VehicleRecord (fluent)
+     * @throws NullPointerException if {@code position} is {@code null}
+     */
+    public VehicleDTO setY(double y) {
+        this.position.y = y;
+        return this;
+    }
+
+    /**
+     * Get the Y coordinate of the stored {@link #position}.
+     *
+     * @return Y coordinate
+     * @throws NullPointerException if {@code position} is {@code null}
+     */
+    public double getY() {
+        return this.position.y;
+    }
+
+    /**
+     * Set the longitudinal position along the lane (meters).
+     *
+     * @param lanePos longitudinal lane position
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setLanePos(double lanePos) {
+        this.lanePos = lanePos;
+        return this;
+    }
+
+    /**
+     * Get the longitudinal position along the lane (meters).
+     *
+     * @return lane position in meters
+     */
+    public double getLanePos() {
+        return lanePos;
+    }
+
+    /**
+     * Set the id of the lane the vehicle occupies.
+     *
+     * @param laneId lane identifier
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setLaneId(String laneId) {
+        this.laneId = laneId;
+        return this;
+    }
+
+    /**
+     * Get the id of the lane the vehicle occupies.
+     *
+     * @return lane id or {@code null} if not set
+     */
+    public String getLaneId() {
+        return laneId;
+    }
+
+    /**
+     * Set the vehicle orientation angle in degrees.
+     *
+     * @param angle orientation angle
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setAngle(double angle) {
+        this.angle = angle;
+        return this;
+    }
+
+    /**
+     * Get the vehicle orientation angle in degrees.
+     *
+     * @return orientation angle
+     */
+    public double getAngle() {
+        return angle;
+    }
+
+    /**
+     * Set the display color for the vehicle.
+     *
+     * @param color SumoColor used for rendering
+     * @return this VehicleRecord (fluent)
+     */
+    public VehicleDTO setColor(SumoColor color) {
+        this.color = color;
+        return this;
+    }
+
+    /**
+     * Get the display color for the vehicle.
+     *
+     * @return SumoColor or {@code null} if not set
+     */
+    public SumoColor getColor() {
+        return color;
+    }
+
+    public VehicleDTO setStats(VehicleStats stats) {
+        this.stats = stats;
+        return this;
+    }
+
+    public VehicleStats getStats() {
+        return stats;
+    }
+    //endregion
+
+}

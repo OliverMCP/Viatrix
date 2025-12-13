@@ -1,0 +1,80 @@
+package de.fhfrankfurt.viatrix.core.models;
+
+import de.tudresden.sumo.objects.SumoTLSController;
+import de.tudresden.sumo.objects.SumoTLSProgram;
+
+/**
+ * This class represents a traffic light, which is associated with a specific junction
+ * and a traffic light program.
+ *
+ * <p>Attributes:</p>
+ * <ul>
+ *   <li>junction: The junction where the traffic light is located.</li>
+ *   <li>program: The traffic light program controlling the light's behavior.</li>
+ * </ul>
+ *
+ * <p>Methods:</p>
+ * <ul>
+ *   <li>{@link #getController()}: Retrieves the traffic light program.</li>
+ *   <li>{@link #setController(SumoTLSController)}: Updates the traffic light program.</li>
+ *   <li>{@link #getJunction()}: Retrieves the junction associated with the traffic light.</li>
+ *   <li>{@link #setJunction(JunctionDTO)}: Updates the junction associated with the traffic light.</li>
+ * </ul>
+ *
+ * @author Oliver Priewe
+ */
+public class TrafficLightDTO {
+
+    /** The junction where the traffic light is located. */
+    private JunctionDTO junction;
+
+    /** The traffic light program controlling the light's behavior. */
+    private SumoTLSController controller;
+
+    /**
+     * Constructs a new TrafficLight with the specified junction and program.
+     *
+     * @param junction The junction where the traffic light is located.
+     * @param program The traffic light program controlling the light's behavior.
+     */
+    public TrafficLightDTO(JunctionDTO junction, SumoTLSController controller) {
+        this.junction = junction;
+        this.controller = controller;
+    }
+
+    /**
+     * Retrieves the traffic light program.
+     *
+     * @return The traffic light program as a SumoTLSProgram object.
+     */
+    public SumoTLSController getController() {
+        return controller;
+    }
+
+    /**
+     * Updates the traffic light program.
+     *
+     * @param program The new traffic light program.
+     */
+    public void setController(SumoTLSController controller) {
+        this.controller = controller;
+    }
+
+    /**
+     * Retrieves the junction associated with the traffic light.
+     *
+     * @return The junction as a JunctionRecord object.
+     */
+    public JunctionDTO getJunction() {
+        return junction;
+    }
+
+    /**
+     * Updates the junction associated with the traffic light.
+     *
+     * @param junction The new junction for the traffic light.
+     */
+    public void setJunction(JunctionDTO junction) {
+        this.junction = junction;
+    }
+}
