@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="GUI Functionality:&#10;feat: Inject vehicles into a running simulation&#10;fix: Fixed unnecessary vehicle polling for visualization&#10;fix (vehicle-edit-view.fxml): Adjust vehicle parameter&#10;fix: Fix vehicle color bug. Colors are now local values">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Improve TraasWrapper:&#10;feat: Insert StressTest into SUMO&#10;refactor: Clean wrapper class, document code and improve structure">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/StressTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/StressTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/MapView2D.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,7 +143,7 @@
       <workItem from="1765392607733" duration="7863000" />
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
-      <workItem from="1765643457826" duration="3041000" />
+      <workItem from="1765643457826" duration="7930000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -182,7 +185,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765643720317</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Improve TraasWrapper:&#10;feat: Insert StressTest into SUMO&#10;refactor: Clean wrapper class, document code and improve structure">
+      <option name="closed" value="true" />
+      <created>1765650946425</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1765650946425</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -195,6 +206,23 @@
     <MESSAGE value="refactor" />
     <MESSAGE value="Cleaned GUI Views" />
     <MESSAGE value="GUI Functionality:&#10;feat: Inject vehicles into a running simulation&#10;fix: Fixed unnecessary vehicle polling for visualization&#10;fix (vehicle-edit-view.fxml): Adjust vehicle parameter&#10;fix: Fix vehicle color bug. Colors are now local values" />
-    <option name="LAST_COMMIT_MESSAGE" value="GUI Functionality:&#10;feat: Inject vehicles into a running simulation&#10;fix: Fixed unnecessary vehicle polling for visualization&#10;fix (vehicle-edit-view.fxml): Adjust vehicle parameter&#10;fix: Fix vehicle color bug. Colors are now local values" />
+    <MESSAGE value="Improve TraasWrapper:&#10;feat: Insert StressTest into SUMO&#10;refactor: Clean wrapper class, document code and improve structure" />
+    <option name="LAST_COMMIT_MESSAGE" value="Improve TraasWrapper:&#10;feat: Insert StressTest into SUMO&#10;refactor: Clean wrapper class, document code and improve structure" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java</url>
+          <line>500</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java</url>
+          <line>105</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

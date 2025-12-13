@@ -115,7 +115,6 @@ public class VehicleInjectionController {
 
         String vehicleId = txtVehicleId.getText();
         Color vehicleColor = colorPicker.getValue();
-        System.out.println(vehicleColor.toString());
 
 
 
@@ -125,7 +124,6 @@ public class VehicleInjectionController {
                 .setDepart(txtDepart.getText())
                 .setVehicleType(vType);
 
-        System.out.println(newVehicle.getColor().toString());
         // Inject vehicle into the simulation
         try {
             state.addVehicle(newVehicle);

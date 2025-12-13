@@ -104,8 +104,10 @@ public class MapView2D extends Pane {
             return;
         }
 
-        TraasWrapper wrapper = SimulationManager.getInstance().getTraasWrapper();
-        wrapper.pollDynamicVehicleData(allVehicles);
+        // Remove vehicles that are no longer present in the simulation state
+        vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
+
+
 
         // Idea: Use a map for efficient lookup of existing vehicles by ID
 
@@ -129,9 +131,6 @@ public class MapView2D extends Pane {
             mapGroup.getChildren().add(newVehicle);
 
         }
-
-        // Remove vehicles that are no longer present in the simulation state
-        vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
     }
 
     /**

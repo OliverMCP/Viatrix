@@ -108,6 +108,8 @@ public class TraasWrapper {
         String command = "sumo";
         this.connection = new SumoTraciConnection(command, sumoConfigFile);
         this.connection.addOption("step-length", stepLength + "");
+        // TODO: Deadline should be configurable
+        connection.addOption("end", "100000");
         this.connection.runServer(Integer.parseInt(this.port));
         logger.info("Successfully connected to SUMO");
     }
@@ -473,25 +475,21 @@ public class TraasWrapper {
      * This method polls dynamic data for a list of vehicles and updates their attributes.
      * @param vehicles the list of VehicleDTO objects to be updated.
      */
-    public void pollDynamicVehicleData(List<VehicleDTO> vehicles) {
+    public List<VehicleDTO> pollDynamicVehicleData(List<VehicleDTO> vehicles) {
         handleInvalidConnection();
         logger.fine("Polling vehicle data for " + vehicles.size() + " vehicles.");
 
         try {
-            SumoStringList loadedVehicleIds = (SumoStringList) connection.do_job_get(Simulation.getArrivedIDList());
+            SumoStringList alive = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
 
             for (VehicleDTO vehicle : vehicles) {
                 String id = vehicle.getId();
 
-                if (loadedVehicleIds.contains(id)) {
-
-                    removeVehicle(id);
-                    logger.fine("Skipping polling for vehicle with ID: " + id + " as it has already arrived.");
+                if (!alive.contains(id)) {
                     continue;
                 }
                 // Update vehicle data
-                vehicle
-                        .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
+                vehicle.setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
                         .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
                         .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
                         .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
@@ -503,6 +501,8 @@ public class TraasWrapper {
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Could not poll data: ", ex);
         }
+
+        return vehicles;
     }
 
     /**
@@ -598,8 +598,9 @@ public class TraasWrapper {
         for (String id : tlIds) {
             SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
             JunctionDTO junction = new JunctionDTO(id, position);
-            SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
-            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, tlsController);
+            //SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            SumoTLSProgram program = (SumoTLSProgram) connection.do_job_get(Trafficlight.getProgram(id));
+            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, program);
             trafficLights.add(trafficLight);
         }
 
