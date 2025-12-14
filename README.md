@@ -23,7 +23,7 @@ Double-click on *run.cmd* (or *run.sh* if you're running on Linux/Mac) \
 - Domain layer classes (DTOs)
 - OO-Wrapper and SUMO integration (step simulation in real time)
 - Simulation classes (SimulationManager, SimulationState)
-- SimulationManager: Polling thread 
+- SimulationManager: polling thread 
 
 ### Milestone II:
 - Real-time data retrieval from SUMO (vehicles, traffic lights)
