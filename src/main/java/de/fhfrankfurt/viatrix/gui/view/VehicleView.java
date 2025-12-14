@@ -26,26 +26,28 @@ public class VehicleView extends Circle {
      * @param vehicle the VehicleDTO to represent
      */
     public VehicleView(VehicleDTO vehicle) {
-        super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
+        //super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
+        super(vehicle.getX(), vehicle.getY(), 6); // radius 1.6 meters approx
         this.vehicle = vehicle;
 
         // Bind the circle's center to the vehicle's position properties
         //centerXProperty().bind(vehicle.getXProperty());
         //centerYProperty().bind(vehicle.getYProperty());
 
-        SumoColor col = vehicle.getColor();
+        Color color = vehicle.getColor();
 
-        if (col == null) {
-            setStroke(Color.RED);
+        if (color == null) {
+            setFill(Color.RED);
+
         } else {
-            Color color = Color.rgb(col.r, col.g, col.b);
-            setStroke(color);
+            setFill(color);
         }
+        setStroke(Color.BLACK);
 
         SimulationManager manager = SimulationManager.getInstance();
         double stepLength = manager.getTraasWrapper().getStepLength();
         double playbackSpeed = manager.getPlaybackSpeed();
-        ANIMATION_DURATION_MS = 100; // (int) (stepLength / playbackSpeed * 1000);
+        ANIMATION_DURATION_MS = (int) (stepLength / playbackSpeed * 1000);
     }
 
     /**
@@ -67,8 +69,8 @@ public class VehicleView extends Circle {
                         new KeyValue(centerYProperty(), getCenterY())
                 ),
                 new KeyFrame(Duration.millis(ANIMATION_DURATION_MS),
-                        new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.EASE_BOTH),
-                        new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.EASE_BOTH)
+                        new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.LINEAR),
+                        new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.LINEAR)
                 )
         );
         timeline.play();

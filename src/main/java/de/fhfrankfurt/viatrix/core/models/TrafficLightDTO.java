@@ -15,8 +15,8 @@ import de.tudresden.sumo.objects.SumoTLSProgram;
  *
  * <p>Methods:</p>
  * <ul>
- *   <li>{@link #getController()}: Retrieves the traffic light program.</li>
- *   <li>{@link #setController(SumoTLSController)}: Updates the traffic light program.</li>
+ *   <li>{@link #getProgram()}: Retrieves the traffic light program.</li>
+ *   <li>{@link #setProgram(SumoTLSController)}: Updates the traffic light program.</li>
  *   <li>{@link #getJunction()}: Retrieves the junction associated with the traffic light.</li>
  *   <li>{@link #setJunction(JunctionDTO)}: Updates the junction associated with the traffic light.</li>
  * </ul>
@@ -29,7 +29,7 @@ public class TrafficLightDTO {
     private JunctionDTO junction;
 
     /** The traffic light program controlling the light's behavior. */
-    private SumoTLSController controller;
+    private SumoTLSProgram program;
 
     /**
      * Constructs a new TrafficLight with the specified junction and program.
@@ -37,9 +37,9 @@ public class TrafficLightDTO {
      * @param junction The junction where the traffic light is located.
      * @param program The traffic light program controlling the light's behavior.
      */
-    public TrafficLightDTO(JunctionDTO junction, SumoTLSController controller) {
+    public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program) {
         this.junction = junction;
-        this.controller = controller;
+        this.program = program;
     }
 
     /**
@@ -47,8 +47,8 @@ public class TrafficLightDTO {
      *
      * @return The traffic light program as a SumoTLSProgram object.
      */
-    public SumoTLSController getController() {
-        return controller;
+    public SumoTLSProgram getProgram() {
+        return program;
     }
 
     /**
@@ -56,8 +56,17 @@ public class TrafficLightDTO {
      *
      * @param program The new traffic light program.
      */
-    public void setController(SumoTLSController controller) {
-        this.controller = controller;
+    public void setProgram(SumoTLSProgram program) {
+        this.program = program;
+    }
+
+    /**
+     * Updates the traffic light program.
+     *
+     * @param program The new traffic light program.
+     */
+    public void setController(SumoTLSProgram program) {
+        this.program = program;
     }
 
     /**

@@ -5,6 +5,10 @@ import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.scene.Group;
@@ -14,6 +18,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,13 +34,11 @@ import java.util.stream.Collectors;
 public class MapView2D extends Pane {
     private final Logger logger = Logger.getLogger(MapView2D.class.getName());
 
-    @FXML
-    BorderPane mainBorderPane;
-
     // For simulation objects
     private final List<VehicleView> vehicles = new ArrayList<>();
     private final List<LaneView> lanes = new ArrayList<>();
     private final Group mapGroup = new Group();
+
 
     // For user controls
     private final Translate translate = new Translate();
@@ -104,8 +107,10 @@ public class MapView2D extends Pane {
             return;
         }
 
-        TraasWrapper wrapper = SimulationManager.getInstance().getTraasWrapper();
-        wrapper.pollDynamicVehicleData(allVehicles);
+        // Remove vehicles that are no longer present in the simulation state
+        vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
+
+
 
         // Idea: Use a map for efficient lookup of existing vehicles by ID
 
@@ -129,9 +134,6 @@ public class MapView2D extends Pane {
             mapGroup.getChildren().add(newVehicle);
 
         }
-
-        // Remove vehicles that are no longer present in the simulation state
-        vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
     }
 
     /**
@@ -186,10 +188,15 @@ public class MapView2D extends Pane {
         // Handle dragging to move the view
         this.setOnMouseDragged(event -> {
             if (dragging) {
+                // Calculate the change in mouse position
                 double deltaX = event.getX() - lastX;
                 double deltaY = event.getY() - lastY;
+
+                // Update the translation based on mouse movement
                 translate.setX(translate.getX() + deltaX);
                 translate.setY(translate.getY() + deltaY);
+
+                // Update last mouse position
                 lastX = event.getX();
                 lastY = event.getY();
             }
@@ -202,10 +209,10 @@ public class MapView2D extends Pane {
 
         // Zooming with mouse scroll
         addEventFilter(ScrollEvent.SCROLL, event -> {
-            // determine the zoom factor based on scroll direction
+            // Determine the zoom factor based on scroll direction
             double zoomFactor = (event.getDeltaY() > 0) ? 1.2 : 0.8;
 
-            // get relative mouse position
+            // Get relative mouse position
             double mouseX = event.getX();
             double mouseY = event.getY();
 
@@ -214,15 +221,28 @@ public class MapView2D extends Pane {
 
             // New Scale
             double newScale = oldScale * zoomFactor;
-            scale.setX(newScale);
-            scale.setY(-newScale);
 
             // Get diffrence, so the zoom points to the mouse position
+            // See: https://stackoverflow.com/a/29545368
             double f = (newScale / oldScale) - 1;
-            translate.setX(translate.getX() - f * (mouseX - translate.getX()));
-            translate.setY(translate.getY() - f * (mouseY - translate.getY()));
+            double dx = (mouseX - translate.getX());
+            double dy = (mouseY - translate.getY());
 
+            // Animate the zooming for better visual effect
+            int ANIMATION_DURATION_MS = 42;
+            Timeline srollTimeline = new Timeline(
+                    new KeyFrame(Duration.millis(ANIMATION_DURATION_MS),
+                            new KeyValue(scale.xProperty(), newScale, Interpolator.LINEAR),
+                            new KeyValue(scale.yProperty(), -newScale, Interpolator.LINEAR),
+                            // Adjust translation to keep mouse position stable
+                            new KeyValue(translate.xProperty(), translate.getX() - f * dx, Interpolator.LINEAR),
+                            new KeyValue(translate.yProperty(), translate.getY() - f * dy, Interpolator.LINEAR)
+                    )
+            );
+
+            srollTimeline.play();
         });
+
         logger.fine("User controls for MapView2D created.");
     }
 

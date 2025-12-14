@@ -61,6 +61,10 @@ package de.fhfrankfurt.viatrix.core.simulation;
             }
         }
 
+        public void addVehicle(VehicleDTO vehicle) {
+            this.vehicles.put(vehicle.getId(), vehicle);
+        }
+
         /**
          * Retrieves the list of lanes in the simulation.
          *

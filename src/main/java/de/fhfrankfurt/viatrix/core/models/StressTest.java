@@ -1,6 +1,10 @@
 package de.fhfrankfurt.viatrix.core.models;
 
-public class StressTestClass {
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+
+import java.util.List;
+
+public class StressTest {
     public enum RouteMode {
         RANDOM_NEW,
         RANDOM_EXISTING,
@@ -11,18 +15,17 @@ public class StressTestClass {
     private int numberOfVehicles;
     private String depart; // kann auch int sein, je nach Simulation
     private RouteMode routeMode;
-    private String routeId; // nur gesetzt, wenn routeMode == FIXED
+    private VehicleDTO vehicleTemplate;
 
-    public StressTestClass() { }
 
-    public StressTestClass(String laneId, int numberOfVehicles, String depart, RouteMode routeMode) {
+    public StressTest() { }
+
+    public StressTest(String laneId, int numberOfVehicles, String depart, RouteMode routeMode, VehicleDTO vehicle) {
         this.laneId = laneId;
         this.numberOfVehicles = numberOfVehicles;
         this.depart = depart;
         this.routeMode = routeMode;
-        if (routeMode == RouteMode.FIXED) {
-            this.routeId = ""; // hier kannst du default setzen oder via Setter
-        }
+        this.vehicleTemplate = vehicle;
     }
 
     // ---- GETTER & SETTER ----
@@ -58,13 +61,11 @@ public class StressTestClass {
         this.routeMode = routeMode;
     }
 
-    public String getRouteId() {
-        return routeId;
+    public VehicleDTO getVehicleTemplate() {
+        return vehicleTemplate;
     }
 
-    public void setRouteId(String routeId) {
-        if (this.routeMode == RouteMode.FIXED) {
-            this.routeId = routeId;
-        }
+    public void setVehicleTemplate(VehicleDTO vehicleTemplate) {
+        this.vehicleTemplate = vehicleTemplate;
     }
 }
