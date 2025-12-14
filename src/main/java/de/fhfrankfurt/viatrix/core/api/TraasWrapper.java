@@ -109,7 +109,7 @@ public class TraasWrapper {
         this.connection = new SumoTraciConnection(command, sumoConfigFile);
         this.connection.addOption("step-length", stepLength + "");
         // TODO: Deadline should be configurable
-        connection.addOption("end", "100000");
+        //connection.addOption("end", "100000");
         this.connection.runServer(Integer.parseInt(this.port));
         logger.info("Successfully connected to SUMO");
     }

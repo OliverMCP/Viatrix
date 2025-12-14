@@ -215,6 +215,7 @@ public class VehicleDTO {
      * @throws NullPointerException if {@code position} is {@code null}
      */
     public double getX() {
+        if (this.position == null) return 0;
         return this.position.x;
     }
 
@@ -237,6 +238,9 @@ public class VehicleDTO {
      * @throws NullPointerException if {@code position} is {@code null}
      */
     public double getY() {
+        // Return 0 if position is not set to avoid race conditions,
+        // Sometimes vehicles are created without position initially, and the thread wants to read it (e.g. for rendering)
+        if (this.position == null) return 0;
         return this.position.y;
     }
 

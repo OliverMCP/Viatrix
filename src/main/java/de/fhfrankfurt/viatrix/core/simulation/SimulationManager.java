@@ -49,7 +49,7 @@ public class SimulationManager {
     private final TraasWrapper wrapper;
 
     /** Playback speed of the simulation. */
-    private double playbackSpeed = 4.0;
+    private double playbackSpeed = 1.0;
     private Boolean paused = false;
 
     private final MapView2D mapView;
@@ -164,10 +164,10 @@ public class SimulationManager {
         // Start the simulation thread
         simulationThread = new Thread(() -> {
             logger.log(Level.INFO, "Simulation thread started.");
-            double stepLengthMs = wrapper.getStepLength() / playbackSpeed * 1000; // step length in milliseconds
-
+            double stepLength = wrapper.getStepLength(); // step length in seconds
             // Run as long as the thread is not interrupted
             while(!Thread.currentThread().isInterrupted()) {
+                double stepLengthMs = stepLength / playbackSpeed * 1000; // step length in milliseconds adjusted for playback speed
                 // Measure the time taken for each step
                 long startTime = System.currentTimeMillis();
                 // Update interval in milliseconds

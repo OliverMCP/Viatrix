@@ -26,7 +26,8 @@ public class VehicleView extends Circle {
      * @param vehicle the VehicleDTO to represent
      */
     public VehicleView(VehicleDTO vehicle) {
-        super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
+        //super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
+        super(vehicle.getX(), vehicle.getY(), 6); // radius 1.6 meters approx
         this.vehicle = vehicle;
 
         // Bind the circle's center to the vehicle's position properties
@@ -36,10 +37,12 @@ public class VehicleView extends Circle {
         Color color = vehicle.getColor();
 
         if (color == null) {
-            setStroke(Color.RED);
+            setFill(Color.RED);
+
         } else {
-            setStroke(color);
+            setFill(color);
         }
+        setStroke(Color.BLACK);
 
         SimulationManager manager = SimulationManager.getInstance();
         double stepLength = manager.getTraasWrapper().getStepLength();
@@ -66,8 +69,8 @@ public class VehicleView extends Circle {
                         new KeyValue(centerYProperty(), getCenterY())
                 ),
                 new KeyFrame(Duration.millis(ANIMATION_DURATION_MS),
-                        new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.EASE_BOTH),
-                        new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.EASE_BOTH)
+                        new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.LINEAR),
+                        new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.LINEAR)
                 )
         );
         timeline.play();
