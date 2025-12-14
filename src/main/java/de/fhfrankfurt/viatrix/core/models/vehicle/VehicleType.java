@@ -13,7 +13,6 @@ import de.tudresden.sumo.objects.SumoColor;
  * <ul>
  *   <li>id: Unique identifier for the vehicle type.</li>
  *   <li>vClass: Vehicle class (e.g., passenger, bus, truck).</li>
- *   <li>color: Visual color of the vehicle type.</li>
  *   <li>length, width, height: Dimensions of the vehicle.</li>
  *   <li>minGap: Minimum gap maintained by the vehicle.</li>
  *   <li>maxSpeed: Maximum speed of the vehicle.</li>
@@ -21,6 +20,7 @@ import de.tudresden.sumo.objects.SumoColor;
  *   <li>decel: Deceleration capability of the vehicle.</li>
  *   <li>sigma: Driver imperfection factor.</li>
  *   <li>tau: Reaction time of the driver.</li>
+ *   <li>seedFactor: Speed factor of the driver</li>
  * </ul>
  *
  * <p>Methods:</p>
@@ -42,11 +42,6 @@ public class VehicleType {
      * Vehicle class (e.g., passenger, bus, truck).
      */
     private String vClass;
-
-    /**
-     * Visual color of the vehicle type.
-     */
-    private SumoColor color;
 
     /**
      * Length of the vehicle.
@@ -94,6 +89,11 @@ public class VehicleType {
     private double tau;
 
     /**
+     * Speed factor of the driver.
+     */
+    private double speedFactor;
+
+    /**
      * Sets the unique identifier for the vehicle type.
      *
      * @param id The unique identifier.
@@ -112,17 +112,6 @@ public class VehicleType {
      */
     public VehicleType setVClass(String vClass) {
         this.vClass = vClass;
-        return this;
-    }
-
-    /**
-     * Sets the color of the vehicle type.
-     *
-     * @param color The color.
-     * @return The current VehicleType instance.
-     */
-    public VehicleType setColor(SumoColor color) {
-        this.color = color;
         return this;
     }
 
@@ -244,15 +233,6 @@ public class VehicleType {
     }
 
     /**
-     * Gets the color of the vehicle type.
-     *
-     * @return The color.
-     */
-    public SumoColor getColor() {
-        return color;
-    }
-
-    /**
      * Gets the length of the vehicle.
      *
      * @return The length.
@@ -331,5 +311,25 @@ public class VehicleType {
      */
     public double getTau() {
         return tau;
+    }
+
+    /**
+     * Sets the speed factor of the driver.
+     *
+     * @param speedFactor The speed factor.
+     * @return The current VehicleType instance.
+     */
+    public VehicleType setSpeedFactor(double speedFactor) {
+        this.speedFactor = speedFactor;
+        return this;
+    }
+
+    /**
+     * Gets the speed factor of the driver.
+     *
+     * @return The speed factor.
+     */
+    public double getSpeedFactor() {
+        return speedFactor;
     }
 }

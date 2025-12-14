@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="70.0" prefWidth="600" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.SimulationControlView">
+   <left>
+      <GridPane hgap="12.0" prefHeight="70.0" prefWidth="600">
+          <columnConstraints>
+              <ColumnConstraints hgrow="NEVER" minWidth="120.0" prefWidth="150.0" />
+              <ColumnConstraints hgrow="NEVER" minWidth="100" prefWidth="200.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="150.0" prefWidth="160.0" />
+          </columnConstraints>
+          <rowConstraints>
+              <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+              <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          </rowConstraints>
+          <children>
+              <Label text="Simulation Controls:" />
+              <Label text="Playback Speed:" GridPane.columnIndex="1" />
+              <Label text="Simulation Time:" GridPane.columnIndex="2" />
+              <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
+                  <children>
+                      <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="80.0" style="-fx-background-radius: 30 0 0 30;" text="Pause/Play" />
+                      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="80.0" style="-fx-background-radius: 0 30 30 0;" text="Reset" />
+                  </children>
+              </HBox>
+              <Slider fx:id="speedSlider" blockIncrement="0.5" majorTickUnit="1.0" max="4.0" min="0.5" minorTickCount="1" onScroll="#onSpeedSliderScroll" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+              <Pane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="25.0" prefWidth="150.0" style="-fx-background-color: #ddd;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                  <children>
+                      <Label fx:id="timeLabel" alignment="CENTER_RIGHT" contentDisplay="RIGHT" layoutX="10.0" layoutY="4.0" prefHeight="17.0" prefWidth="131.0" text="00:00:00" textAlignment="RIGHT" />
+                  </children>
+            </Pane>
+          </children>
+          <padding>
+              <Insets left="12.0" right="12.0" />
+          </padding>
+      </GridPane>
+   </left>
+   <right>
+      <VBox alignment="TOP_CENTER" spacing="6.0">
+         <children>
+              <Label text="View:">
+               <padding>
+                  <Insets top="12.0" />
+               </padding>
+            </Label>
+              <ComboBox prefWidth="150.0" promptText="2D" visibleRowCount="2" />
+         </children>
+         <padding>
+            <Insets right="12.0" />
+         </padding>
+      </VBox>
+   </right>
+   <bottom>
+      <Separator prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </bottom>
+</BorderPane>

@@ -153,6 +153,7 @@ public class SimulationManager {
         // Initialize lanes in simulation state first
         //simulationState.setLanes(simulationState.getLanes());
 
+
         try {
             simulationState.setLanes(wrapper.getLaneList());
         }
@@ -163,10 +164,10 @@ public class SimulationManager {
         // Start the simulation thread
         simulationThread = new Thread(() -> {
             logger.log(Level.INFO, "Simulation thread started.");
-            double stepLengthMs = wrapper.getStepLength() * 1000; // step length in milliseconds
-
+            double stepLength = wrapper.getStepLength(); // step length in seconds
             // Run as long as the thread is not interrupted
             while(!Thread.currentThread().isInterrupted()) {
+                double stepLengthMs = stepLength / playbackSpeed * 1000; // step length in milliseconds adjusted for playback speed
                 // Measure the time taken for each step
                 long startTime = System.currentTimeMillis();
                 // Update interval in milliseconds
@@ -174,8 +175,12 @@ public class SimulationManager {
                 try {
                     wrapper.doTimeStep();
                     // Update the simulation state with the latest vehicle data
-                    simulationState.setVehicles(wrapper.getVehicleList());
+                    if (simulationState.getVehicles().isEmpty()) {
+                        simulationState.setVehicles(wrapper.getVehicleList());
+                    }
 
+                    TraasWrapper wrapper = SimulationManager.getInstance().getTraasWrapper();
+                    simulationState.setVehicles(wrapper.pollDynamicVehicleData(simulationState.getVehicles()));
 
                     // Update the map view on the JavaFX Application Thread
                     javafx.application.Platform.runLater(mapView::buildView);
