@@ -20,10 +20,10 @@ Double-click on *run.cmd* (or *run.sh* if you're running on Linux/Mac) \
 ## Milestones
 ### Milestone I:
 - Basic JavaFX-UI skeleton
-- Domain Layer Classes (DTOs)
+- Domain layer classes (DTOs)
 - OO-Wrapper and SUMO integration (step simulation in real time)
-- Simulation Classes (SimulationManager, SimulationState)
-- SimulationManager Polling Thread 
+- Simulation classes (SimulationManager, SimulationState)
+- SimulationManager: Polling thread 
 
 ### Milestone II:
 - Real-time data retrieval from SUMO (vehicles, traffic lights)
