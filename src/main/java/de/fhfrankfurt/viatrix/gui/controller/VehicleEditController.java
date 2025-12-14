@@ -6,89 +6,64 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.util.List;
-
+/**
+ * Controller class for editing vehicle properties in the simulation.
+ */
 public class VehicleEditController {
 
     @FXML
-    private TableColumn tableColumnID;
-    @FXML
-    private TableColumn tableColumnVType;
-    @FXML
-    private TableColumn tableColumnRoute;
-    @FXML
-    private TableColumn tableColumnLane;
-    @FXML
-    private TableColumn tableColumnLanePos;
-    @FXML
-    private TableColumn tableColumnPosX;
-    @FXML
-    private TableColumn tableColumnPosY;
-    @FXML
-    private TableColumn tableColumnSpeed;
-
+    private TableColumn tableColumnID,
+            tableColumnVType,
+            tableColumnRoute,
+            tableColumnLane,
+            tableColumnLanePos,
+            tableColumnPosX,
+            tableColumnPosY,
+            tableColumnSpeed;
 
     @FXML
-    private TextField txtVehicleId;
-    @FXML
-    private TextField txtRouteId;
-    @FXML
-    private TextField txtDepart;
-    @FXML
-    private ComboBox comboTypeID;
-    @FXML
-    private ComboBox comboVClass;
+    private ComboBox comboTypeID,
+            comboVClass;
+
     @FXML
     private ChoiceBox vTypeBox;
+
     @FXML
-    private ColorPicker colorPicker;
-    @FXML
-    private TextField txtLength;
-    @FXML
-    private TextField txtMinGap;
-    @FXML
-    private TextField txtMaxSpeed;
-    @FXML
-    private TextField txtAccel;
-    @FXML
-    private TextField txtDecel;
+    private TextField txtVehicleId,
+            txtRouteId,
+            txtDepart,
+            txtLength,
+            txtMinGap,
+            txtMaxSpeed,
+            txtAccel,
+            txtDecel,
+            txtTau,
+            txtSpeedFactor;
+
     @FXML
     private Slider sliderImperfection;
     @FXML
-    private TextField txtTau;
-    @FXML
-    private TextField txtSpeedFactor;
-
-
+    private ColorPicker colorPicker;
 
     @FXML
-    private Button btnUpdateVehicle;
-    @FXML
-    private Button btnDeleteVehicle;
+    private Button btnUpdateVehicle,
+            btnDeleteVehicle;
 
     private ObservableList<VehicleDTO> vehicleData;
     private SimulationManager manager;
 
-    public VehicleEditController() {
-        vehicleData = javafx.collections.FXCollections.observableArrayList();
-    }
-
+    /**
+     * Initializes the controller class.
+     * This method is automatically called after the fxml file has been loaded.
+     *
+     */
     @FXML
     public void initialize() {
         // Initialization code here
         manager = SimulationManager.getInstance();
         vehicleData = javafx.collections.FXCollections.observableArrayList(manager.getSimulationState().getVehicles());
 
-        for (VehicleDTO vehicle : vehicleData) {
-            tableColumnID.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> vehicle.getId())));
-            tableColumnVType.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> vehicle.getVehicleType().getId())));
-            tableColumnRoute.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> vehicle.getRouteId())));
-            tableColumnLane.setCellFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> vehicle.getLaneId())));
-            tableColumnLanePos.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> String.valueOf(vehicle.getLanePos()))));
-            tableColumnPosX.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> String.valueOf(vehicle.getPosition().x))));
-            tableColumnPosY.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> String.valueOf(vehicle.getPosition().y))));
-            tableColumnSpeed.setCellValueFactory(cellData -> javafx.beans.property.SimpleStringProperty.stringExpression(javafx.beans.binding.Bindings.createStringBinding(() -> String.valueOf(vehicle.getSpeed()))));
-        }
+        // TODO: Set up table columns and other UI components
     }
 
 

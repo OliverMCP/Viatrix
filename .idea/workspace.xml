@@ -1,23 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AnalysisUIOptions">
+    <option name="ANALYZE_TEST_SOURCES" value="false" />
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="refactor">
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-query-view.fxml" afterDir="false" />
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Added Missing JavaDoc">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/TestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/ExportRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/AnalyticsService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/StressTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/StressTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleStats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleStats.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleTypeFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleTypeFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/SimulationControlView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/SimulationControlView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-control-view.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/MapView2D.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/TLView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/TLView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/VehicleView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/VehicleView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/FileController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/simulation-control-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/simulation-control-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-edit-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-edit-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-injection-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-injection-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/vehicle-injection-view2.fxml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/de/fhfrankfurt/viatrix/vehicle-control-view.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,6 +103,9 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -109,6 +135,9 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "editing.templates",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
@@ -174,7 +203,31 @@
       <option name="project" value="LOCAL" />
       <updated>1765578443607</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Update Readme">
+      <option name="closed" value="true" />
+      <created>1765738107555</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1765738107555</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Update Readme">
+      <option name="closed" value="true" />
+      <created>1765738169742</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1765738169742</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Update Readme">
+      <option name="closed" value="true" />
+      <created>1765738252643</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1765738252643</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -185,6 +238,8 @@
     <MESSAGE value="Bug Fixes:&#10;fix(MapView2D): minimize polling data from SUMO for visualization.&#10;fix(SimulationManager): fix de" />
     <MESSAGE value="Refactor:&#10;refactor: small refactor (move VehicleStats and rename StressTest)" />
     <MESSAGE value="refactor" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor" />
+    <MESSAGE value="Update Readme" />
+    <MESSAGE value="Added Missing JavaDoc" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Missing JavaDoc" />
   </component>
 </project>

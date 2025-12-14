@@ -1,6 +1,5 @@
 package de.fhfrankfurt.viatrix.core.models;
 
-import de.tudresden.sumo.objects.SumoTLSController;
 import de.tudresden.sumo.objects.SumoTLSProgram;
 
 /**
@@ -16,7 +15,7 @@ import de.tudresden.sumo.objects.SumoTLSProgram;
  * <p>Methods:</p>
  * <ul>
  *   <li>{@link #getProgram()}: Retrieves the traffic light program.</li>
- *   <li>{@link #setProgram(SumoTLSController)}: Updates the traffic light program.</li>
+ *   <li>{@link #setProgram(SumoTLSProgram)}: Updates the traffic light program.</li>
  *   <li>{@link #getJunction()}: Retrieves the junction associated with the traffic light.</li>
  *   <li>{@link #setJunction(JunctionDTO)}: Updates the junction associated with the traffic light.</li>
  * </ul>

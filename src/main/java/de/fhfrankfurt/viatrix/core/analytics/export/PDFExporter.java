@@ -1,8 +1,9 @@
 package de.fhfrankfurt.viatrix.core.analytics.export;
 
 import com.itextpdf.text.*;
-import com.itextpdf.text.pdf.*;
-
+import com.itextpdf.text.pdf.PdfPCell;
+import com.itextpdf.text.pdf.PdfPTable;
+import com.itextpdf.text.pdf.PdfWriter;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
@@ -11,21 +12,40 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import java.io.FileOutputStream;
 import java.util.List;
 
+/**
+ * PDFExporter is responsible for exporting simulation data such as vehicles,
+ * lanes, traffic lights, analytics results and images of charts to a PDF document.
+ */
 public class PDFExporter {
 
-    private static Font titleFont = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);
-    private static Font headerFont = new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD);
-    private static Font cellFont = new Font(Font.FontFamily.HELVETICA, 11);
+    // ------------------------ FORMATTING --------------------------------------
+    private static final Font titleFont = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);
+    private static final Font headerFont = new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD);
+    private static final Font cellFont = new Font(Font.FontFamily.HELVETICA, 11);
     private static Document document;
 
+    private PDFExporter() {
+        // Static class
+    }
 
     // ------------------------ DOCUMENT SETUP -----------------------------------
+    /**
+     * Creates a new PDF document at the specified file path.
+     *
+     * @param filePath The path where the PDF document will be saved.
+     * @throws Exception If document creation fails.
+     */
     public static void newDocument(String filePath) throws Exception {
         document = new Document(PageSize.A4);
         PdfWriter.getInstance(document, new FileOutputStream(filePath));
         document.open();
     }
 
+    /**
+     * Exports and closes the current PDF document.
+     *
+     * @throws Exception If exporting fails.
+     */
     public static void exportDocument() throws Exception {
         if (document != null) {
             document.close();
@@ -37,6 +57,12 @@ public class PDFExporter {
 
     // ------------------------ VEHICLES ----------------------------------------
 
+    /**
+     * Adds a table of vehicles to the PDF document.
+     *
+     * @param vehicles The list of VehicleDTOs to add.
+     * @throws Exception If adding vehicles fails.
+     */
     public static void addVehicles(List<VehicleDTO> vehicles) throws Exception {
         PdfPTable table = new PdfPTable(4);
         table.setWidthPercentage(100);
@@ -60,6 +86,12 @@ public class PDFExporter {
 
     // ------------------------ LANES -------------------------------------------
 
+    /**
+     * Adds a table of lanes to the PDF document.
+     *
+     * @param lanes The list of LaneDTOs to add.
+     * @throws Exception If adding lanes fails.
+     */
     public static void addLanes(List<LaneDTO> lanes) throws Exception {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
@@ -81,8 +113,15 @@ public class PDFExporter {
         document.add(table);
     }
 
+
     // ------------------------ TRAFFIC LIGHTS ----------------------------------
 
+    /**
+     * Adds a table of traffic lights to the PDF document.
+     *
+     * @param tls The list of TrafficLightDTOs to add.
+     * @throws Exception If adding traffic lights fails.
+     */
     public static void addTrafficLights(List<TrafficLightDTO> tls) throws Exception {
         PdfPTable table = new PdfPTable(3);
         table.setWidthPercentage(100);
@@ -98,8 +137,7 @@ public class PDFExporter {
         for (TrafficLightDTO t : tls) {
             addCell(table, t.getJunction().getId());
             addCell(table, safe(t.getJunction().getPosition() != null ? t.getJunction().getPosition().toString() : null));
-            //addCell(table, safe(t.getTlsController() != null ? t.getTlsController().getProgramID() : null));
-            addCell(table, "N/A");
+            addCell(table, safe(t.getProgram() != null ? t.getProgram().subID : null));
         }
 
         document.add(new Paragraph("Traffic Lights in Simulation", titleFont));
@@ -109,6 +147,12 @@ public class PDFExporter {
 
     // ------------------------ ANALYTICS ---------------------------------------
 
+    /**
+     * Adds analytics results to the PDF document.
+     *
+     * @param r The AnalyticsResult containing the metrics to add.
+     * @throws Exception If adding analytics fails.
+     */
     public static void addAnalytics(AnalyticsResult r) throws Exception {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
@@ -158,6 +202,12 @@ public class PDFExporter {
 
     // ------------------------ UTILS -------------------------------------------
 
+    /**
+     * Adds a header cell to the table.
+     *
+     * @param table The table to add the header to.
+     * @param text  The text content of the header.
+     */
     private static void addHeader(PdfPTable table, String text) {
         PdfPCell cell = new PdfPCell(new Phrase(text, headerFont));
         cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
@@ -165,17 +215,36 @@ public class PDFExporter {
         table.addCell(cell);
     }
 
+    /**
+     * Adds a regular cell to the table.
+     *
+     * @param table The table to add the cell to.
+     * @param text  The text content of the cell.
+     */
     private static void addCell(PdfPTable table, String text) {
         PdfPCell cell = new PdfPCell(new Phrase(text != null ? text : "N/A", cellFont));
         cell.setHorizontalAlignment(Element.ALIGN_CENTER);
         table.addCell(cell);
     }
 
+    /**
+     * Adds a metric row to the table.
+     *
+     * @param table  The table to add the metric to.
+     * @param metric The name of the metric.
+     * @param value  The value of the metric.
+     */
     private static void addMetric(PdfPTable table, String metric, double value) {
         addCell(table, metric);
         addCell(table, String.valueOf(value));
     }
 
+    /**
+     * Safely converts an object to string, returning "N/A" if null.
+     *
+     * @param o The object to convert.
+     * @return The string representation or "N/A".
+     */
     private static String safe(Object o) {
         return o == null ? "N/A" : o.toString();
     }
@@ -184,6 +253,9 @@ public class PDFExporter {
 
     /**
      * Adds a list of images to the document (fully optional).
+     *
+     * @throws Exception If adding images fails.
+     * @param images The list of images to add.
      */
     public static void addImages(List<Image> images) throws Exception {
         if (images == null || images.isEmpty()) return;
@@ -202,6 +274,9 @@ public class PDFExporter {
 
     /**
      * Loads PNG/JPG from a file on disk.
+     *
+     * @param path The file path to the image.
+     * @return The loaded iText Image, or null if loading failed.
      */
     public static Image loadImage(String path) {
         try {
@@ -213,7 +288,10 @@ public class PDFExporter {
     }
 
     /**
-     * Converts BufferedImage → iText Image (useful for JavaFX snapshots & charts)
+     * Converts BufferedImage to iText Image (useful for JavaFX snapshots and charts)
+     *
+     * @param bImg The BufferedImage to convert.
+     * @return The converted iText Image, or null if conversion failed.
      */
     public static Image fromBufferedImage(java.awt.image.BufferedImage bImg) {
         try {

@@ -1,13 +1,6 @@
 package de.fhfrankfurt.viatrix;
 
-import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
-import de.fhfrankfurt.viatrix.core.models.LaneDTO;
-import de.fhfrankfurt.viatrix.core.models.StressTest;
-import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
-import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import de.fhfrankfurt.viatrix.gui.controller.VehicleInjectionController;
 import de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController;
 import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.utils.FileController;
@@ -19,26 +12,49 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
-import java.util.List;
-import java.util.logging.LogManager;
+import java.util.Objects;
 import java.util.logging.Logger;
 
+/**
+ * Main application class for Viatrix, a traffic simulation viewer and controller.
+ *
+ * <p>This class initializes the JavaFX application, loads the main UI layout,
+ * and starts the simulation thread.</p>
+ *
+ * <p>Responsibilities:</p>
+ * <ul>
+ *   <li>Loading the simulation configuration file.</li>
+ *   <li>Setting up the main application window.</li>
+ *   <li>Starting the simulation thread.</li>
+ * </ul>
+ *
+ * <p>Usage:</p>
+ * <pre>
+ * java -jar viatrix.jar
+ * </pre>
+ */
 public class ViatrixApplication extends Application {
     Logger logger = Logger.getLogger(ViatrixApplication.class.getName());
 
+    /**
+     * Starts the Viatrix application.
+     * @param stage the primary stage for this application
+     * @throws IOException if an I/O error occurs during loading
+     */
     @Override
     public void start(Stage stage) throws IOException {
+        logger.info("Starting Viatrix Application...");
         // Get simulation manager, state and map view
         SimulationManager manager = SimulationManager.getInstance();
-        SimulationState state = manager.getSimulationState();
         MapView2D mapView = manager.getMapView();
 
-        // Get simulation config file
+        logger.info("Loading simulation configuration...");
+        // Get the simulation config file
         String configFile = FileController.openSumoConfigFile().getAbsolutePath();
         manager.loadSimulation(configFile);
 
+        logger.info("Setting up main UI Window...");
         // Load main FXML layout
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("viatrix-main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720, true, SceneAntialiasing.DISABLED);
@@ -48,20 +64,24 @@ public class ViatrixApplication extends Application {
         BorderPane borderPane = controller.getMainBorderPane();
 
         // Set up the stage
-        stage.getIcons().add(new Image(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png")));
+        stage.getIcons().add(new Image(Objects.requireNonNull(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png"))));
         stage.setTitle("Viatrix");
         stage.setScene(scene);
         borderPane.setCenter(mapView);
-
         stage.show();
 
-        // Load a demo simulation file from the desktop
-        //String configFile = System.getProperty("user.home") + File.separator + "Desktop" + File.separator + "Test.sumocfg";
+        logger.info("Starting simulation thread...");
 
         // Start the simulation thread
         manager.runSimulationThread();
+
+        logger.info("Viatrix Application started successfully.");
     }
 
+    /**
+     * The main entry point for the Viatrix application.
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         launch();
     }

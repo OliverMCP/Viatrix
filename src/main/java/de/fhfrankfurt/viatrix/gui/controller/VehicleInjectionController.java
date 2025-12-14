@@ -6,7 +6,6 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import de.tudresden.sumo.objects.SumoColor;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,38 +16,37 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Controller for the Vehicle Injection UI.
+ * Handles user input for injecting vehicles into the simulation.
+ */
 public class VehicleInjectionController {
 
     private final Logger logger = Logger.getLogger(VehicleInjectionController.class.getName());
 
     @FXML
-    private TextField txtVehicleId;
+    private TextField txtVehicleId,
+            txtDepart,
+            txtLength,
+            txtMinGap,
+            txtMaxSpeed,
+            txtAccel,
+            txtDecel,
+            txtTau,
+            txtSpeedFactor;
+
+    @FXML
+    private ComboBox comboVType,
+            comboVClass;
+
     @FXML
     private ChoiceBox choiceRouteId;
-    @FXML
-    private TextField txtDepart;
-    @FXML
-    private ComboBox comboVType;
-    @FXML
-    private ComboBox comboVClass;
+
     @FXML
     private ColorPicker colorPicker;
-    @FXML
-    private TextField txtLength;
-    @FXML
-    private TextField txtMinGap;
-    @FXML
-    private TextField txtMaxSpeed;
-    @FXML
-    private TextField txtAccel;
-    @FXML
-    private TextField txtDecel;
+
     @FXML
     private Slider sliderImperfection;
-    @FXML
-    private TextField txtTau;
-    @FXML
-    private TextField txtSpeedFactor;
 
     @FXML
     private Button btnInjectVehicle;
@@ -58,6 +56,11 @@ public class VehicleInjectionController {
     private SimulationState state;
     private TraasWrapper wrapper;
 
+    /**
+     * Initializes the controller after the FXML elements have been loaded.
+     * Sets up the choice boxes and event handlers.
+     *
+     */
     @FXML
     public void initialize() {
         // Initialization code here
@@ -77,16 +80,13 @@ public class VehicleInjectionController {
         comboVClass.setItems(vehicleClasses);
         comboVClass.setValue(vehicleClasses.getFirst());
 
-
-        comboVType.addEventHandler((ActionEvent.ACTION), actionEvent -> handleVehicleTypeSelection());
-        btnInjectVehicle.addEventHandler((ActionEvent.ACTION), actionEvent -> handleInjectVehicle());
-
-
-
+        comboVType.addEventHandler((ActionEvent.ACTION), _ -> handleVehicleTypeSelection());
+        btnInjectVehicle.addEventHandler((ActionEvent.ACTION), _ -> handleInjectVehicle());
     }
 
     /**
      * Handles the injection of a vehicle into the simulation when the inject button is clicked.
+     *
      */
     private void handleInjectVehicle() {
         // Code to inject vehicle into the simulation
@@ -134,7 +134,6 @@ public class VehicleInjectionController {
         catch (Exception ex) {
             logger.log(Level.SEVERE, "Failed to inject vehicle: " + vehicleId, ex);
             showAlert("Error", "Failed to inject vehicle", "An error occurred while injecting the vehicle: " + ex.getMessage());
-            return;
         }
     }
 
@@ -271,6 +270,13 @@ public class VehicleInjectionController {
         alert.showAndWait();
     }
 
+    /**
+     * Increments the numeric suffix of a vehicle ID.
+     * If the ID does not end with a number, appends '1'.
+     *
+     * @param baseId the base vehicle ID
+     * @return the incremented vehicle ID
+     */
     private String incrementVehicleId(String baseId) {
         if (baseId == null || baseId.isEmpty()) {
             return "vehicle_1";

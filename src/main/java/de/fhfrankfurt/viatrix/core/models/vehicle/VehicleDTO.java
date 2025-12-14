@@ -1,9 +1,6 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
-import de.tudresden.sumo.objects.SumoColor;
 import de.tudresden.sumo.objects.SumoPosition2D;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.paint.Color;
 
 /**
@@ -17,7 +14,8 @@ import javafx.scene.paint.Color;
  * <p>Fields include identifiers, type and route information, dynamic state such
  * as position and speed, and appearance information like color.</p>
  *
- * <h3>Usage</h3>
+ * <br />
+ * <p><b>Usage:</b></p>
  * <pre>
  * VehicleRecord v = new VehicleRecord("veh1")
  *     .setRouteId("r1")
@@ -324,11 +322,22 @@ public class VehicleDTO {
         return color;
     }
 
+    /**
+     * Set the vehicle statistics.
+     *
+     * @param stats VehicleStats instance
+     * @return this VehicleRecord (fluent)
+     */
     public VehicleDTO setStats(VehicleStats stats) {
         this.stats = stats;
         return this;
     }
 
+    /**
+     * Get the vehicle statistics.
+     *
+     * @return VehicleStats instance
+     */
     public VehicleStats getStats() {
         return stats;
     }

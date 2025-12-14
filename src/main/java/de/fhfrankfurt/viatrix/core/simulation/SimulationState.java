@@ -1,12 +1,11 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
-    import de.fhfrankfurt.viatrix.core.models.LaneDTO;
-    import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-    import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.LaneDTO;
+import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 
-    import java.util.ArrayList;
-    import java.util.HashMap;
-    import java.util.List;
+import java.util.HashMap;
+import java.util.List;
 
     /**
      * Represents the state of the simulation, including vehicles, lanes, and traffic lights.
@@ -24,13 +23,13 @@ package de.fhfrankfurt.viatrix.core.simulation;
      */
     public class SimulationState {
         /** List of vehicles currently in the simulation. */
-        private HashMap<String, VehicleDTO> vehicles;
+        private final HashMap<String, VehicleDTO> vehicles;
 
         /** List of lanes currently in the simulation. */
-        private HashMap<String, LaneDTO> lanes;
+        private final HashMap<String, LaneDTO> lanes;
 
         /** List of traffic lights currently in the simulation. */
-        private HashMap<String, TrafficLightDTO> trafficLights;
+        private final HashMap<String, TrafficLightDTO> trafficLights;
 
         /**
          * Constructs a new `SimulationState` with empty lists for vehicles, lanes, and traffic lights.
@@ -61,6 +60,11 @@ package de.fhfrankfurt.viatrix.core.simulation;
             }
         }
 
+        /**
+         * Adds a single vehicle to the simulation.
+         *
+         * @param vehicle The `VehicleRecord` object representing the vehicle to add.
+         */
         public void addVehicle(VehicleDTO vehicle) {
             this.vehicles.put(vehicle.getId(), vehicle);
         }
@@ -89,7 +93,7 @@ package de.fhfrankfurt.viatrix.core.simulation;
          * Adds a lane to the simulation if it does not already exist.
          *
          * @param id The unique identifier of the lane.
-         * @param edge The `LaneRecord` object representing the lane.
+         * @param lane The `LaneRecord` object representing the lane.
          * @return `true` if the lane was added, `false` if it already exists.
          */
         public boolean addEdge(String id, LaneDTO lane) {

@@ -50,6 +50,9 @@ public class SimulationManager {
 
     /** Playback speed of the simulation. */
     private double playbackSpeed = 1.0;
+
+    /** Indicates whether the simulation is paused. */
+    // TODO: Implement pause/play/reload functionality
     private Boolean paused = false;
 
     private final MapView2D mapView;
@@ -64,6 +67,11 @@ public class SimulationManager {
         logger.fine("SimulationManager initialized.");
     }
 
+    /**
+     * Retrieves the `MapView2D` instance for visualizing the simulation.
+     *
+     * @return The `MapView2D` instance.
+     */
     public MapView2D getMapView() {
         return mapView;
     }
@@ -87,6 +95,17 @@ public class SimulationManager {
         }
     }
 
+    /**
+     * Loads the simulation from the specified configuration file.
+     *
+     * <p>This method takes a file path as input and uses the `TraasWrapper` to load
+     * the SUMO simulation from that file.</p>
+     *
+     * <p>Logs an error if the simulation cannot be started due to missing or corrupted files,
+     * or if SUMO is not installed.</p>
+     *
+     * @param file The path to the SUMO configuration file.
+     */
     public void loadSimulation(String file) {
         try {
             wrapper.loadSimulation(file, "8813");

@@ -1,31 +1,58 @@
 package de.fhfrankfurt.viatrix.utils;
 
 import javafx.stage.FileChooser;
+
 import java.io.File;
 
+/**
+ * Utility class for handling file selection dialogs related to SUMO files.
+ */
 public class FileController {
 
+    private FileController() {
+        // Private constructor to prevent instantiation
+    }
+
+    /**
+     * Opens a file chooser dialog to select a SUMO configuration file.
+     *
+     * @return The selected SUMO configuration file, or null if no file was selected.
+     */
     public static File openSumoConfigFile() {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open SUMO Config File");
-        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SUMO Configuration File", "*.sumocfg"));
-        return fileChooser.showOpenDialog(null);
+        return openFile("Open SUMO Configuration File", "SUMO Config File", "*.sumocfg");
     }
 
+    /**
+     * Opens a file chooser dialog to select a SUMO network file.
+     *
+     * @return The selected SUMO network file, or null if no file was selected.
+     */
     public static File openNetworkFile() {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open SUMO Network File");
-        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SUMO Network File", "*.net.xml"));
-        return fileChooser.showOpenDialog(null);
+        return openFile("Open SUMO Network File", "SUMO Network File", "*.net.xml");
     }
 
+    /**
+     * Opens a file chooser dialog to select a SUMO route file.
+     *
+     * @return The selected SUMO route file, or null if no file was selected.
+     */
     public static File openRouteFile() {
+        return openFile("Open SUMO Route File", "SUMO Route File", "*.rou.xml");
+    }
+
+    /**
+     * Opens a file chooser dialog with the specified title and file extension filter.
+     *
+     * @param title                The title of the file chooser dialog.
+     * @param extensionDescription The description of the file extension filter.
+     * @param extensionPattern     The file extension pattern (e.g., "*.sumocfg").
+     * @return The selected file, or null if no file was selected.
+     */
+    public static File openFile(String title, String extensionDescription, String extensionPattern) {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open SUMO Route File");
+        fileChooser.setTitle(title);
         fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("*.rou.xml"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(extensionDescription, extensionPattern));
         return fileChooser.showOpenDialog(null);
     }
 }

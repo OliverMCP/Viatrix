@@ -2,7 +2,6 @@ package de.fhfrankfurt.viatrix.gui.view;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
-import de.tudresden.sumo.objects.SumoColor;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -11,6 +10,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
+import java.util.Objects;
+
 /**
  * VehicleView represents a visual representation of a vehicle in the simulation.
  * It extends Circle and updates its position and rotation based on the associated VehicleDTO.
@@ -18,7 +19,6 @@ import javafx.util.Duration;
  */
 public class VehicleView extends Circle {
     private final VehicleDTO vehicle;
-    private final int ANIMATION_DURATION_MS;
 
     /**
      * Constructs a VehicleView for the given VehicleDTO.
@@ -30,24 +30,10 @@ public class VehicleView extends Circle {
         super(vehicle.getX(), vehicle.getY(), 6); // radius 1.6 meters approx
         this.vehicle = vehicle;
 
-        // Bind the circle's center to the vehicle's position properties
-        //centerXProperty().bind(vehicle.getXProperty());
-        //centerYProperty().bind(vehicle.getYProperty());
-
         Color color = vehicle.getColor();
-
-        if (color == null) {
-            setFill(Color.RED);
-
-        } else {
-            setFill(color);
-        }
+        // Set color based on vehicle's color or default to red
+        setFill(Objects.requireNonNullElse(color, Color.RED));
         setStroke(Color.BLACK);
-
-        SimulationManager manager = SimulationManager.getInstance();
-        double stepLength = manager.getTraasWrapper().getStepLength();
-        double playbackSpeed = manager.getPlaybackSpeed();
-        ANIMATION_DURATION_MS = (int) (stepLength / playbackSpeed * 1000);
     }
 
     /**
@@ -58,17 +44,20 @@ public class VehicleView extends Circle {
     public void update(VehicleDTO vehicle) {
         // Update position and rotation
         setRotate(-vehicle.getAngle());
+        SimulationManager manager = SimulationManager.getInstance();
+        double stepLength = manager.getTraasWrapper().getStepLength();
+        double playbackSpeed = manager.getPlaybackSpeed();
+        int animationDuration = (int) (stepLength / playbackSpeed * 1000);
 
         // Animate movement to new position for smooth transition
-        // Create a timeline that consists of two keyframes: one at the start (current position)
-        // and one at the end (new position), with interpolation in between for smoother animations.
+        // Create a timeline that consists of two keyframes: one at the start (current position) and one at the end (new position)
         Timeline timeline = new Timeline(
 
                 new KeyFrame(Duration.ZERO,
                         new KeyValue(centerXProperty(), getCenterX()),
                         new KeyValue(centerYProperty(), getCenterY())
                 ),
-                new KeyFrame(Duration.millis(ANIMATION_DURATION_MS),
+                new KeyFrame(Duration.millis(animationDuration),
                         new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.LINEAR),
                         new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.LINEAR)
                 )

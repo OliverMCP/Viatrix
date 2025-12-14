@@ -1,10 +1,22 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
+
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 
 import java.util.List;
 
+/**
+ * StatisticsCalculator is responsible for calculating various statistics
+ * based on a list of vehicles.
+ */
 public class StatisticsCalculator {
+
+    /**
+     * Calculates vehicle statistics from a list of vehicles.
+     *
+     * @param vehicles the list of vehicles to analyze
+     * @return the calculated analytics result
+     */
     public AnalyticsResult calculateVehicleStats(List<VehicleDTO> vehicles) {
 
         AnalyticsResult result = new AnalyticsResult();

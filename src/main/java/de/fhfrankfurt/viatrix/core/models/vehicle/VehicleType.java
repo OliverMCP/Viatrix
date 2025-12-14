@@ -1,7 +1,5 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
-import de.tudresden.sumo.objects.SumoColor;
-
 /**
  * Represents a vehicle type with various attributes such as dimensions, speed, and behavior parameters.
  *

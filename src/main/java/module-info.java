@@ -1,4 +1,6 @@
-
+/**
+ * Module definition for the Viatrix application.
+ */
 module de.fhfrankfurt.viatrix {
     requires javafx.controls;
     requires javafx.fxml;
@@ -6,12 +8,19 @@ module de.fhfrankfurt.viatrix {
     requires java.desktop;
     requires java.logging;
 
-    requires itextpdf; // <-- add this
+    requires itextpdf;
     requires org.apache.commons.csv;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;
-    exports de.fhfrankfurt.viatrix.gui.controller;
     exports de.fhfrankfurt.viatrix.core.analytics.export;
+    exports de.fhfrankfurt.viatrix.core.analytics.service;
+    exports de.fhfrankfurt.viatrix.core.api;
+    exports de.fhfrankfurt.viatrix.core.models;
+    exports de.fhfrankfurt.viatrix.core.models.vehicle;
+    exports de.fhfrankfurt.viatrix.core.simulation;
+    exports de.fhfrankfurt.viatrix.gui.controller;
+    exports de.fhfrankfurt.viatrix.gui.view;
+    exports de.fhfrankfurt.viatrix.utils;
     opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;
 }

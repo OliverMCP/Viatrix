@@ -1,12 +1,18 @@
 package de.fhfrankfurt.viatrix.core.api;
 
-import de.fhfrankfurt.viatrix.core.models.*;
-import de.fhfrankfurt.viatrix.core.models.vehicle.*;
+import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
+import de.fhfrankfurt.viatrix.core.models.LaneDTO;
+import de.fhfrankfurt.viatrix.core.models.StressTest;
+import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
-import de.tudresden.sumo.objects.*;
-import de.tudresden.sumo.util.SumoCommand;
+import de.tudresden.sumo.objects.SumoGeometry;
+import de.tudresden.sumo.objects.SumoPosition2D;
+import de.tudresden.sumo.objects.SumoStringList;
+import de.tudresden.sumo.objects.SumoTLSProgram;
 import it.polito.appeal.traci.SumoTraciConnection;
 
 import java.io.File;
@@ -296,7 +302,7 @@ public class TraasWrapper {
         connection.do_job_set(Vehicle.setTau(id, type.getTau()));
         connection.do_job_set(Vehicle.setImperfection(id, type.getSigma()));
 
-        logger.log(Level.INFO, "Successfully injected vehicle: " + vehicle.toString());
+        logger.log(Level.INFO, "Successfully injected vehicle: " + vehicle.getId());
         //connection.do_job_set(Vehicle.addFull(id, vehicle.getRouteId(), type.getId(), "now", "0", "0", "max", "current", "max",)
     }
 
@@ -364,7 +370,7 @@ public class TraasWrapper {
             logger.log(Level.WARNING, "Could not retrieve route IDs.", ex);
         }
 
-        return new ArrayList<String>();
+        return new ArrayList<>();
     }
 
     /**
@@ -473,7 +479,9 @@ public class TraasWrapper {
 
     /**
      * This method polls dynamic data for a list of vehicles and updates their attributes.
+     *
      * @param vehicles the list of VehicleDTO objects to be updated.
+     * @return the updated list of VehicleDTO objects.
      */
     public List<VehicleDTO> pollDynamicVehicleData(List<VehicleDTO> vehicles) {
         handleInvalidConnection();
@@ -535,6 +543,7 @@ public class TraasWrapper {
     /**
      * This method gets all vehicle type IDs of the current simulation.
      *
+     * @return a List of Strings that contains the Ids.
      */
     public List<String> getVehicleTypeIds() {
         handleInvalidConnection();
@@ -630,8 +639,8 @@ public class TraasWrapper {
      * Setting which program the tls should follow.
      * The program is a pattern of phases the tls follows.
      * Example: Main Program
-     * phase 0 : west&north set to red , east&south green ;
-     * phase 1 : west&north set to yellow , east&south red
+     * phase 0 : west and north set to red, east and south green
+     * phase 1 : west and north set to yellow, east and south red
      *
      * @param tlsId the ID of the traffic light
      * @param programid the ID of the program

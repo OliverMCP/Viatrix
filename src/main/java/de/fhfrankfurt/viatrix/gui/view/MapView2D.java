@@ -1,19 +1,15 @@
 package de.fhfrankfurt.viatrix.gui.view;
 
-import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.scene.Group;
 import javafx.scene.input.ScrollEvent;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Scale;
@@ -29,7 +25,8 @@ import java.util.stream.Collectors;
 /**
  * MapView2D is a JavaFX Pane that provides a 2D view of the simulation map.
  * It supports zooming and panning, and displays lanes and vehicles based on the simulation state.
- * @autor Oliver
+ *
+ * @author Oliver
  */
 public class MapView2D extends Pane {
     private final Logger logger = Logger.getLogger(MapView2D.class.getName());
@@ -52,6 +49,8 @@ public class MapView2D extends Pane {
 
     /**
      * Constructs a MapView2D instance with zoom and pan capabilities.
+     *
+     * @param state the current simulation state containing lanes and vehicles
      */
     public MapView2D(SimulationState state) {
 
@@ -62,7 +61,7 @@ public class MapView2D extends Pane {
         scale.setY(-1); // invert Y axis for typical map coordinates
         mapGroup.getTransforms().addAll(translate, scale);
 
-        this.getChildren().add(mapGroup); // add map group to the pane
+        this.getChildren().add(mapGroup); // add the map group to the pane
 
         setClip(clip); // apply clipping to the pane so content doesn't overflow
         this.state = state;
@@ -110,10 +109,6 @@ public class MapView2D extends Pane {
         // Remove vehicles that are no longer present in the simulation state
         vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
 
-
-
-        // Idea: Use a map for efficient lookup of existing vehicles by ID
-
         // Update or add vehicles
         Map<String, VehicleView> existingVehicles = vehicles.stream()
                 .collect(Collectors.toMap(v -> v.getVehicle().getId(), v -> v));
@@ -132,7 +127,6 @@ public class MapView2D extends Pane {
             VehicleView newVehicle = new VehicleView(vehicleDTO);
             vehicles.add(newVehicle);
             mapGroup.getChildren().add(newVehicle);
-
         }
     }
 
@@ -203,13 +197,11 @@ public class MapView2D extends Pane {
         });
 
         // Stop dragging on mouse release
-        this.setOnMouseReleased(event -> {
-            dragging = false;
-        });
+        this.setOnMouseReleased(_ -> dragging = false);
 
         // Zooming with mouse scroll
         addEventFilter(ScrollEvent.SCROLL, event -> {
-            // Determine the zoom factor based on scroll direction
+            // Determine the zoom factor based on the scroll direction
             double zoomFactor = (event.getDeltaY() > 0) ? 1.2 : 0.8;
 
             // Get relative mouse position
@@ -222,7 +214,7 @@ public class MapView2D extends Pane {
             // New Scale
             double newScale = oldScale * zoomFactor;
 
-            // Get diffrence, so the zoom points to the mouse position
+            // Get the difference, so the zoom points to the mouse position
             // See: https://stackoverflow.com/a/29545368
             double f = (newScale / oldScale) - 1;
             double dx = (mouseX - translate.getX());

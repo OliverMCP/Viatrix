@@ -45,6 +45,11 @@ public enum VehicleClass {
     /** Any other type of vehicle not listed above. */
     OTHER;
 
+    /**
+     * Converts the VehicleClass enum values to an ObservableList of their names.
+     *
+     * @return An ObservableList containing the names of all VehicleClass enum values.
+     */
     public static ObservableList toObservableList() {
         ObservableList<String> list = javafx.collections.FXCollections.observableArrayList();
         for (VehicleClass vc : VehicleClass.values()) {

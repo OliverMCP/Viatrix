@@ -9,9 +9,25 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * CSVExporter is responsible for exporting simulation data such as vehicles,
+ * lanes, traffic lights, and analytics results to CSV files.
+ */
 public class CSVExporter {
+
+    private CSVExporter() {
+        // Private constructor to prevent instantiation
+    }
+
     // ------------------------- VEHICLES --------------------------------------
 
+    /**
+     * Exports a list of vehicles to a CSV file.
+     *
+     * @param vehicles the list of vehicles to export
+     * @param filePath the path of the CSV file to write to
+     * @throws IOException if an I/O error occurs
+     */
     public static void exportVehicles(List<VehicleDTO> vehicles, String filePath) throws IOException {
         FileWriter writer = new FileWriter(filePath);
 
@@ -32,6 +48,13 @@ public class CSVExporter {
 
     // --------------------------- LANES ---------------------------------------
 
+    /**
+     * Exports a list of lanes to a CSV file.
+     *
+     * @param lanes    the list of lanes to export
+     * @param filePath the path of the CSV file to write to
+     * @throws IOException if an I/O error occurs
+     */
     public static void exportLanes(List<LaneDTO> lanes, String filePath) throws IOException {
         FileWriter writer = new FileWriter(filePath);
 
@@ -54,6 +77,13 @@ public class CSVExporter {
 
     // ------------------------ TRAFFIC LIGHTS ---------------------------------
 
+    /**
+     * Exports a list of traffic lights to a CSV file.
+     *
+     * @param tls      the list of traffic lights to export
+     * @param filePath the path of the CSV file to write to
+     * @throws IOException if an I/O error occurs
+     */
     public static void exportTrafficLights(List<TrafficLightDTO> tls, String filePath) throws IOException {
         FileWriter writer = new FileWriter(filePath);
 
@@ -76,6 +106,13 @@ public class CSVExporter {
 
     // ------------------------ ANALYTICS RESULT -------------------------------
 
+    /**
+     * Exports analytics results to a CSV file.
+     *
+     * @param r        the analytics result to export
+     * @param filePath the path of the CSV file to write to
+     * @throws IOException if an I/O error occurs
+     */
     public static void exportAnalytics(AnalyticsResult r, String filePath) throws IOException {
         FileWriter writer = new FileWriter(filePath);
 
@@ -121,6 +158,12 @@ public class CSVExporter {
 
     // ------------------------- UTIL ------------------------------------------
 
+    /**
+     * Safely converts an object to a string, replacing commas to avoid CSV issues.
+     *
+     * @param o the object to convert
+     * @return the safe string representation
+     */
     private static String safe(Object o) {
         return o == null ? "N/A" : o.toString().replace(",", ";");
     }

@@ -1,8 +1,6 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
- import de.tudresden.sumo.objects.SumoColor;
-
- /**
+/**
   * This class is a static factory that creates a `VehicleType` based on the `VehicleClass` value.
   *
   * <p>The factory is used when creating a new vehicle to specify the parameters of `VehicleType`
