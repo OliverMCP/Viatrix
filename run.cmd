@@ -13,7 +13,7 @@ set MP=target\classes;^
 %FX%\javafx-fxml\17.0.12\javafx-fxml-17.0.12-win.jar;^
 %M2%\org\apache\commons\commons-csv\1.10.0\commons-csv-1.10.0.jar;^
 %M2%\com\itextpdf\itextpdf\5.5.13.3\itextpdf-5.5.13.3.jar;^
-%M2%\io\github\mkpaz\atlantafx-base\2.1.0\atlantafx-base-2.1.0.jar; ^
+%M2%\io\github\mkpaz\atlantafx-base\2.1.0\atlantafx-base-2.1.0.jar;^
 lib\TraaS.jar
 
 java --module-path "%MP%" --add-modules javafx.controls,javafx.fxml ^
