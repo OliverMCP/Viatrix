@@ -6,6 +6,7 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import de.tudresden.sumo.cmd.Simulation;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -13,6 +14,7 @@ import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -33,7 +35,8 @@ public class VehicleInjectionController {
             txtAccel,
             txtDecel,
             txtTau,
-            txtSpeedFactor;
+            txtSpeedFactor,
+            txtAmountOfVehicles;
 
     @FXML
     private ComboBox comboVType,
@@ -70,6 +73,7 @@ public class VehicleInjectionController {
 
         ObservableList<String> routeIds = javafx.collections.FXCollections.observableArrayList();
         routeIds.addAll(wrapper.getRouteIds());
+        routeIds.addFirst("- CREATE RANDOM ROUTE -");
         choiceRouteId.setItems(routeIds);
 
         ObservableList<String> vehicleTypes = javafx.collections.FXCollections.observableArrayList();
@@ -90,7 +94,6 @@ public class VehicleInjectionController {
      */
     private void handleInjectVehicle() {
         // Code to inject vehicle into the simulation
-
         // Check for valid connection to SUMO
         if (handleInvalidConnection()) return;
 
@@ -117,19 +120,44 @@ public class VehicleInjectionController {
         Color vehicleColor = colorPicker.getValue();
 
 
+        String routeId = choiceRouteId.getValue().toString();
+        Boolean createRandomRoute = choiceRouteId.getItems().getFirst().toString().equals(routeId);
 
-        VehicleDTO newVehicle = new VehicleDTO(vehicleId)
+        // If a new random route is created, the route will have the same id as the vehicle
+        if (createRandomRoute) {
+            routeId = vehicleId;
+        }
+
+        VehicleDTO vehicleTemplate = new VehicleDTO(vehicleId)
                 .setColor(vehicleColor)
-                .setRouteId(choiceRouteId.getValue().toString())
+                .setRouteId(routeId)
                 .setDepart(txtDepart.getText())
                 .setVehicleType(vType);
 
-        // Inject vehicle into the simulation
+        int amountOfVehicles = Integer.parseInt(txtAmountOfVehicles.getText());
+
+        // Inject vehicles into the simulation
         try {
-            state.addVehicle(newVehicle);
-            wrapper.injectVehicle(newVehicle);
-            showAlert("Success", "Vehicle Injected", "Vehicle " + vehicleId + " has been successfully injected into the simulation.");
-            txtVehicleId.setText(incrementVehicleId(txtVehicleId.getText()));
+            for (int i = 0; i < amountOfVehicles; i++) {
+
+                // Generate a copy with a new id
+                VehicleDTO newVehicle = vehicleTemplate.setId(vehicleId).copy();
+
+                // Assign a random route if needed and inject the vehicle
+                if (createRandomRoute) {
+                    newVehicle.setRouteId(vehicleId);
+                    wrapper.assignNewRandomRoute(newVehicle);
+
+                }
+                wrapper.injectVehicle(newVehicle);
+                state.addVehicle(newVehicle);
+
+                // Increment vehicle id to avoid redundant ids/errors
+                vehicleId = incrementVehicleId(vehicleId);
+            }
+            txtVehicleId.setText(vehicleId);
+            showAlert("Success!", "Vehicles Injected", amountOfVehicles + "x Vehicles has been successfully injected into the simulation.");
+
         }
         catch (Exception ex) {
             logger.log(Level.SEVERE, "Failed to inject vehicle: " + vehicleId, ex);

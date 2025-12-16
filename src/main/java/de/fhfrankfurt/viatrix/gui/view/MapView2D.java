@@ -34,7 +34,7 @@ public class MapView2D extends Pane {
     // For simulation objects
     private final List<VehicleView> vehicles = new ArrayList<>();
     private final List<LaneView> lanes = new ArrayList<>();
-    private final Group mapGroup = new Group();
+    private Group mapGroup = new Group();
 
 
     // For user controls
@@ -55,8 +55,8 @@ public class MapView2D extends Pane {
     public MapView2D(SimulationState state) {
 
         // CSS Background colors
-        setStyle("-fx-background-color: #31363F;"); // dark gray
-        setStyle("-fx-background-color: #EEEEEE;");
+        //setStyle("-fx-background-color: #31363F;"); // dark gray
+        //setStyle("-fx-background-color: #EEEEEE;");
 
         scale.setY(-1); // invert Y axis for typical map coordinates
         mapGroup.getTransforms().addAll(translate, scale);
@@ -66,6 +66,21 @@ public class MapView2D extends Pane {
         setClip(clip); // apply clipping to the pane so content doesn't overflow
         this.state = state;
         createUserControls(); // set up zoom and pan
+
+        clip.widthProperty().bind(widthProperty());
+        clip.heightProperty().bind(heightProperty());
+
+
+    }
+
+    public void resetMapView() {
+        mapGroup.getChildren().clear();
+        vehicles.clear();
+        lanes.clear();
+        translate.setX(0);
+        translate.setY(0);
+        scale.setX(1);
+        scale.setY(-1);
     }
 
     /**
@@ -74,6 +89,7 @@ public class MapView2D extends Pane {
     private void updateClip() {
         clip.setWidth(getWidth());
         clip.setHeight(getHeight());
+
     }
 
     /**
@@ -84,7 +100,7 @@ public class MapView2D extends Pane {
         logger.fine("Building MapView2D...");
 
         // Ensure the view size and clipping are up to date
-        updateClip();
+        //updateClip();
         // Add lanes only once
         if (lanes.isEmpty()) {
             for (LaneDTO lane : state.getLanes()) {
@@ -116,6 +132,9 @@ public class MapView2D extends Pane {
         // Update existing vehicles and add new ones
         for (VehicleDTO vehicleDTO : state.getVehicles()) {
             VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
+
+            // Removed arrived vehicles from the view
+            if (vehicleDTO.isArrived()) mapGroup.getChildren().remove(vehicleView);
 
             // Update vehicle if it already exists
             if (vehicleView != null) {

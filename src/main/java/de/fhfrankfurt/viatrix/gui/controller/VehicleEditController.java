@@ -61,11 +61,9 @@ public class VehicleEditController {
     public void initialize() {
         // Initialization code here
         manager = SimulationManager.getInstance();
-        vehicleData = javafx.collections.FXCollections.observableArrayList(manager.getSimulationState().getVehicles());
+        vehicleData = manager.getSimulationState().getVehicles();
 
         // TODO: Set up table columns and other UI components
     }
-
-
 
 }

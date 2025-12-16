@@ -8,6 +8,7 @@ import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.tudresden.sumo.objects.SumoPosition2D;
 
 import java.io.FileOutputStream;
 import java.util.List;
@@ -99,13 +100,34 @@ public class PDFExporter {
         addHeader(table, "LaneID");
         addHeader(table, "ShapePoints");
 
-        for (int i = 0; i < lanes.size(); i++) {
-            LaneDTO lane = lanes.get(i);
-            String coords = String.format("%.2f",  lane.getPositions().coords.get(i).x)
-                    + "," + String.format("%.2f", lane.getPositions().coords.get(i).y);
+        for (LaneDTO lane : lanes) {
+            String coordsStr = "N/A";
 
-            addCell(table, lane.getId());
-            addCell(table, safe(coords));
+            if (lane != null && lane.getPositions() != null && lane.getPositions().coords != null
+                    && !lane.getPositions().coords.isEmpty()) {
+
+                // Use first point to avoid long strings and out-of-bounds access.
+                // If more points exist, append an indicator.
+                try {
+                    Object pt = lane.getPositions().coords.get(0); // generic access, original DTO defines fields
+                    // Attempt to extract x/y via reflection-like access if types are known.
+                    // Commonly the point has public fields x and y (used previously). Try cast defensively.
+                    double x = ((SumoPosition2D) pt).x;
+                    double y = ((SumoPosition2D) pt).y;
+                    coordsStr = String.format("%.2f,%.2f", x, y);
+
+                    int n = lane.getPositions().coords.size();
+                    if (n > 1) {
+                        coordsStr += " ... (" + n + " pts)";
+                    }
+                } catch (Exception ex) {
+                    // Fallback: avoid throwing; keep coordsStr as "N/A"
+                    coordsStr = "N/A";
+                }
+            }
+
+            addCell(table, lane != null ? lane.getId() : "N/A");
+            addCell(table, safe(coordsStr));
         }
 
         document.add(new Paragraph("Lanes in Simulation", titleFont));

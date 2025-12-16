@@ -5,14 +5,12 @@ import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.StressTest;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
-import de.tudresden.sumo.objects.SumoGeometry;
-import de.tudresden.sumo.objects.SumoPosition2D;
-import de.tudresden.sumo.objects.SumoStringList;
-import de.tudresden.sumo.objects.SumoTLSProgram;
+import de.tudresden.sumo.objects.*;
 import it.polito.appeal.traci.SumoTraciConnection;
 
 import java.io.File;
@@ -40,7 +38,7 @@ public class TraasWrapper {
     TODO:
     - Add variable subscriptions (Observer)
     - Add methods for getting simulation analytics
-    - Maybe split the wrapper later (VehicleWrapper, AnalyticsWrapper,...)
+    - Maybe split the wrapper later to keep it clean (VehicleWrapper, AnalyticsWrapper,...)
      */
 
     //region --- FIELDS ---
@@ -50,7 +48,7 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength = 0.1; // Default step-length of 1/30 seconds
+    private double stepLength = 0.2; // Default step-length of 1/30 seconds
 
     //endregion
 
@@ -108,28 +106,17 @@ public class TraasWrapper {
      * @param port           the port the server will run on.
      * @throws Exception if the port is invalid or a connection couldn't be established.
      */
-    public void loadSimulation(String sumoConfigFile, String port) throws Exception {
+    public void loadSimulation(File sumoConfigFile, String port) throws Exception {
         logger.info("Loading Simulation: " + sumoConfigFile + ", on port: " + port + ",  step length: " + stepLength);
+        this.sumoConfigFile = sumoConfigFile;
         this.port = port;
         String command = "sumo";
-        this.connection = new SumoTraciConnection(command, sumoConfigFile);
+        this.connection = new SumoTraciConnection(command, sumoConfigFile.getAbsolutePath());
         this.connection.addOption("step-length", stepLength + "");
         // TODO: Deadline should be configurable
         //connection.addOption("end", "100000");
         this.connection.runServer(Integer.parseInt(this.port));
         logger.info("Successfully connected to SUMO");
-    }
-
-    /**
-     * Establishes a connection to SUMO.
-     * This is necessary to load a simulation and get the simulation data.
-     *
-     * @param sumoConfigFile the SUMO Config File to load.
-     * @param port           the port the server will run on.
-     * @throws Exception if the port is invalid or a connection couldn't be established.
-     */
-    public void loadSimulation(File sumoConfigFile, String port) throws Exception {
-        loadSimulation(sumoConfigFile.getAbsolutePath(), port);
     }
 
     /**
@@ -140,6 +127,7 @@ public class TraasWrapper {
      * @throws Exception if the port is invalid or a connection couldn't be established.
      */
     public void loadSimulation(File sumoConfigFile) throws Exception {
+        this.sumoConfigFile = sumoConfigFile;
         loadSimulation(sumoConfigFile, port);
     }
 
@@ -229,6 +217,17 @@ public class TraasWrapper {
         connection.do_timestep();
     }
 
+    /**
+     * This method gets the current simulation time from SUMO.
+     *
+     * @return the current time in seconds.
+     * @throws Exception If there is no connection to SUMO.
+     */
+    public double getTimeInSeconds() throws Exception{
+        handleInvalidConnection();
+        return (double) connection.do_job_get(Simulation.getTime());
+    }
+
     //endregion
 
     //region --- VEHICLES ---
@@ -274,6 +273,10 @@ public class TraasWrapper {
             // Add to List
             vehicles.add(vehicle);
         }
+
+        // Dont forget to update the stats
+        updateVehicleStats(vehicles);
+
         // return List
         return vehicles;
     }
@@ -286,8 +289,8 @@ public class TraasWrapper {
      */
     public void injectVehicle(VehicleDTO vehicle) throws Exception {
         handleInvalidConnection();
-        logger.log(Level.INFO, "Injecting vehicle: " + vehicle.toString());
         String id = vehicle.getId();
+        logger.log(Level.INFO, "Injecting vehicle: " + id);
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
@@ -317,6 +320,8 @@ public class TraasWrapper {
         handleInvalidConnection();
         logger.fine("Getting vehicle " + id);
 
+        Boolean arrived = getArrivedList().contains(id);
+
         // Get the VehicleType params first and create a VehicleType
         VehicleType type = new VehicleType()
                 .setId((String) connection.do_job_get(Vehicle.getTypeID(id)))
@@ -340,10 +345,12 @@ public class TraasWrapper {
                 .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                 .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
 
+
         logger.fine("Successfully retrieved vehicle: " + vehicle.toString());
 
         return vehicle;
     }
+
 
     /**
      * This method gets all route IDs of the current simulation.
@@ -386,6 +393,94 @@ public class TraasWrapper {
         SumoStringList sumoEdgeIds = new SumoStringList(edgeIds);
         connection.do_job_set(Vehicle.setRoute(vehicleId, sumoEdgeIds));
         logger.info("Route of vehicle with ID: " + vehicleId + " changed successfully.");
+
+    }
+
+    public SumoStringList getArrivedList() throws Exception {
+        logger.fine("Getting arrived vehicle ids,");
+        return (SumoStringList) connection.do_job_get(Simulation.getArrivedIDList());
+    }
+
+    public void updateVehicleStats(List<VehicleDTO> vehicles) throws Exception {
+        for (VehicleDTO vehicle : vehicles) {
+            // Make sure VehicleStats is not null
+            if (vehicle.getStats() == null) vehicle.setStats(new VehicleStats());
+            String id = vehicle.getId();
+            VehicleStats stats = vehicle.getStats();
+
+            stats.setAcceleration((double) connection.do_job_get(Vehicle.getAccel(id)));
+            stats.setDecel((double) connection.do_job_get(Vehicle.getDecel(id)));
+            stats.setDistance((double) connection.do_job_get(Vehicle.getDistance(id)));
+            stats.setFuelConsumption((double) connection.do_job_get(Vehicle.getFuelConsumption(id)));
+            stats.setElectricityConsumption((double) connection.do_job_get(Vehicle.getElectricityConsumption((id))));
+            stats.setCO2((double) connection.do_job_get(Vehicle.getCOEmission(id)));
+            stats.setCO((double) connection.do_job_get(Vehicle.getCO2Emission(id)));
+            stats.setHC((double) connection.do_job_get(Vehicle.getHCEmission(id)));
+            stats.setNOx((double) connection.do_job_get(Vehicle.getNOxEmission(id)));
+            stats.setPMx((double) connection.do_job_get(Vehicle.getPMxEmission(id)));
+            stats.setNoise((double) connection.do_job_get(Vehicle.getNoiseEmission(id)));
+
+            /*
+            // For Testing
+            String statsInfo1 = String.format(
+                    "Accel: %.2f, Decel: %.2f, Speed Deviation: %.2f, Distance: %.2f",
+                    stats.getAcceleration(), stats.getDecel(), stats.getSpeedDeviation(), stats.getDistance());
+            String statsInfo2 = String.format(
+                    "FuelConsumption: %.2f, ElectricityConsumption: %.2f",
+                    stats.getFuelConsumption(), stats.getElectricityConsumption());
+            String statsInfo3 = String.format(
+                    "CO2: %.2f, CO: %.2f, HC: %.2f, NOx: %.2f, PMx: %.2f, Noise: %.2f",
+                    stats.getCO2(), stats.getCO(), stats.getHC(), stats.getNOx(), stats.getPMx(), stats.getNoise());
+
+            System.out.println("Stats for " + id + ": ");
+            System.out.println(statsInfo1);
+            System.out.println(statsInfo2);
+            System.out.println(statsInfo3);
+            */
+
+        }
+
+
+    }
+
+    /**
+     * This method creates and assigns a random route to a vehicle.
+     * @param vehicle the vehicle the route should be assigned to.
+     * @throws Exception if there is no connection to SUMO.
+     */
+    public void assignNewRandomRoute(VehicleDTO vehicle) throws Exception {
+        logger.log(Level.INFO, "Creating a new random route for vehicle: " + vehicle.getId());
+
+        // Get all edges
+        List<String> rawEdges = (SumoStringList) connection.do_job_get(Edge.getIDList());
+        List<String> startEdges = new ArrayList<>();
+        List<String> endEdges = new ArrayList<>();
+
+        // Split into start and end-edges
+        for (String edge : rawEdges) {
+            if (edge.startsWith(":")) {
+                startEdges.add(edge);
+                continue;
+            }
+            endEdges.add(edge);
+        }
+
+        // Get random start and end edges
+        Random random = new Random();
+        String start = startEdges.get(random.nextInt(startEdges.size()));
+        String end = endEdges.get(random.nextInt(endEdges.size()));
+
+        // Route parameters
+        double depart = Double.parseDouble(vehicle.getDepart());
+        String vType = vehicle.getVehicleType().getId();
+        int ROUTE_MODE = Constants.ROUTING_MODE_DEFAULT;
+
+        // Find a route
+        SumoStage route = (SumoStage) connection.do_job_get(Simulation.findRoute(start, end, vType, depart, ROUTE_MODE));
+
+        // Assign route to vehicle
+        String vehicleID = vehicle.getId();
+        connection.do_job_set(Route.add(vehicle.getId(), route.edges));
     }
 
     /**
@@ -481,9 +576,8 @@ public class TraasWrapper {
      * This method polls dynamic data for a list of vehicles and updates their attributes.
      *
      * @param vehicles the list of VehicleDTO objects to be updated.
-     * @return the updated list of VehicleDTO objects.
      */
-    public List<VehicleDTO> pollDynamicVehicleData(List<VehicleDTO> vehicles) {
+    public void pollDynamicVehicleData(List<VehicleDTO> vehicles) {
         handleInvalidConnection();
         logger.fine("Polling vehicle data for " + vehicles.size() + " vehicles.");
 
@@ -493,15 +587,21 @@ public class TraasWrapper {
             for (VehicleDTO vehicle : vehicles) {
                 String id = vehicle.getId();
 
+                // If the vehicle is not in the simulation skip polling
                 if (!alive.contains(id)) {
+                    vehicle.setArrived(true);
                     continue;
                 }
+
                 // Update vehicle data
                 vehicle.setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
                         .setPosition((SumoPosition2D) connection.do_job_get(Vehicle.getPosition(id)))
                         .setLaneId((String) connection.do_job_get(Vehicle.getLaneID(id)))
                         .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
-                        .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
+                        .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)))
+                        .setArrived(false);
+
+
             }
 
             logger.fine("Successfully polled vehicle data.");
@@ -510,7 +610,6 @@ public class TraasWrapper {
             logger.log(Level.WARNING, "Could not poll data: ", ex);
         }
 
-        return vehicles;
     }
 
     /**
@@ -617,6 +716,43 @@ public class TraasWrapper {
     }
 
     /**
+     * This method updates the properties of a traffic light in SUMO.
+     *
+     * @param trafficLight the new traffic light to be updated in SUMO.
+     */
+    public void updateTrafficLight(TrafficLightDTO trafficLight) {
+        handleInvalidConnection();
+
+        logger.info("Updating TrafficLight Changes in SUMO.");
+        try {
+            connection.do_job_set(Trafficlight.setProgram(trafficLight.getJunction().getId(), trafficLight.getProgram().subID));
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error updating TrafficLight's. Make sure SUMO is running.", e);
+        }
+    }
+
+    /**
+     * This method skips the current phase of a traffic light in SUMO.
+     *
+     * @param trafficlight the traffic light on which to request a phase skip.
+     */
+    public void skipTLSPhase(TrafficLightDTO trafficlight) {
+        String id = trafficlight.getJunction().getId();
+        logger.info("Skipping TLS-Phase for TrafficLight: " + id);
+        handleInvalidConnection();
+        try {
+            int currentPhase = (int) connection.do_job_get(Trafficlight.getPhase(id));
+            int allPhases = trafficlight.getProgram().phases.size();
+            int nextPhase = (currentPhase + 1) % allPhases;
+            connection.do_job_set(Trafficlight.setPhase(id, nextPhase));
+
+        } catch (Exception e) {
+
+            logger.log(Level.SEVERE, "Unable to skip TLS-Phase. Make sure SUMO is running.", e);
+        }
+    }
+
+    /**
      * Method for setting the traffic light phase : 0-1-2-3 to the corresponding tls using its id.
      * Sumo translates the phase number - into the correct light. traffic light id + phase
      *
@@ -701,7 +837,7 @@ public class TraasWrapper {
      * @return true if a simulation is running, false otherwise.
      */
     public boolean isSimulationRunning() {
-        return connection != null && !connection.isClosed();
+        return connection != null && !connection.isClosed(); // De-Morgan: (!A && !B) <==> !(A || B)
     }
 
     //endregion

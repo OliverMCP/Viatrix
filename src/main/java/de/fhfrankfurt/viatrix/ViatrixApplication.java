@@ -1,17 +1,21 @@
 package de.fhfrankfurt.viatrix;
 
+import atlantafx.base.theme.PrimerDark;
+import atlantafx.base.theme.PrimerLight;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController;
 import de.fhfrankfurt.viatrix.gui.view.MapView2D;
-import de.fhfrankfurt.viatrix.utils.FileController;
+import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.SceneAntialiasing;
+import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
 import java.util.logging.Logger;
@@ -37,6 +41,19 @@ import java.util.logging.Logger;
 public class ViatrixApplication extends Application {
     Logger logger = Logger.getLogger(ViatrixApplication.class.getName());
 
+    /* TODO:
+    - Delete unnecessary vehicles
+    - Render TLs
+    - TL Edit View
+    - Vehicle Edit View
+    - MenuBar
+    - About View
+    - AnalyticsView
+    - Export CSV/PDF Dialog
+    - Optional: 3D Views
+     */
+
+
     /**
      * Starts the Viatrix application.
      * @param stage the primary stage for this application
@@ -46,12 +63,25 @@ public class ViatrixApplication extends Application {
     public void start(Stage stage) throws IOException {
         logger.info("Starting Viatrix Application...");
         // Get simulation manager, state and map view
+
+        // Load Theme
+        //Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
+        //Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
+
         SimulationManager manager = SimulationManager.getInstance();
-        MapView2D mapView = manager.getMapView();
+        //MapView2D mapView = manager.getMapView();
+
 
         logger.info("Loading simulation configuration...");
         // Get the simulation config file
-        String configFile = FileController.openSumoConfigFile().getAbsolutePath();
+        File configFile = DialogUtils.openSumoConfigFile();
+        if (!configFile.exists()) {
+            logger.severe("Error! Couldn't open the SUMO configuration file.");
+            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error opening file.", "Couldn't open the SUMO configuration file. Make sure the file exists");
+            return;
+        }
+
+        // Start SUMO with the selected config
         manager.loadSimulation(configFile);
 
         logger.info("Setting up main UI Window...");
@@ -61,14 +91,16 @@ public class ViatrixApplication extends Application {
 
         // Get controller and main border pane
         ViatrixMainController controller = fxmlLoader.getController();
-        BorderPane borderPane = controller.getMainBorderPane();
 
         // Set up the stage
         stage.getIcons().add(new Image(Objects.requireNonNull(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png"))));
         stage.setTitle("Viatrix");
         stage.setScene(scene);
-        borderPane.setCenter(mapView);
         stage.show();
+
+        stage.setOnCloseRequest(_ -> {
+            manager.stopSimulationThread();
+        });
 
         logger.info("Starting simulation thread...");
 

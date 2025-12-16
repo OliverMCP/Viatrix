@@ -63,6 +63,8 @@ public class VehicleDTO {
 
     private VehicleStats stats;
 
+    private Boolean arrived = false;
+
     /**
      * Create a new VehicleRecord with the given identifier.
      *
@@ -341,6 +343,28 @@ public class VehicleDTO {
     public VehicleStats getStats() {
         return stats;
     }
+
+    public Boolean isArrived() {
+        return arrived;
+    }
+
+    public VehicleDTO setArrived(Boolean arrived) {
+        this.arrived = arrived;
+        return this;
+    }
     //endregion
 
+    /**
+     * Creates a new Copy of the vehicle.
+     *
+     * @return the copy of the vehicle.
+     */
+    public VehicleDTO copy() {
+        VehicleDTO copy = new VehicleDTO(this.id);
+        copy.setColor(this.color);
+        copy.setRouteId(this.routeId);
+        copy.setDepart(this.depart);
+        copy.setVehicleType(this.vehicleType);
+        return copy;
+    }
 }
