@@ -408,8 +408,7 @@ public class TraasWrapper {
             String id = vehicle.getId();
             VehicleStats stats = vehicle.getStats();
 
-            stats.setAcceleration((double) connection.do_job_get(Vehicle.getAccel(id)));
-            stats.setDecel((double) connection.do_job_get(Vehicle.getDecel(id)));
+            vehicle.setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)));
             stats.setDistance((double) connection.do_job_get(Vehicle.getDistance(id)));
             stats.setFuelConsumption((double) connection.do_job_get(Vehicle.getFuelConsumption(id)));
             stats.setElectricityConsumption((double) connection.do_job_get(Vehicle.getElectricityConsumption((id))));
