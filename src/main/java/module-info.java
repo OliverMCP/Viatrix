@@ -10,6 +10,7 @@ module de.fhfrankfurt.viatrix {
 
     requires itextpdf;
     requires org.apache.commons.csv;
+    requires atlantafx.base;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;

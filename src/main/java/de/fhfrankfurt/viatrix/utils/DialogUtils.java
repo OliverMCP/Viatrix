@@ -1,15 +1,17 @@
 package de.fhfrankfurt.viatrix.utils;
 
+import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
 
 import java.io.File;
+import java.util.Collection;
 
 /**
  * Utility class for handling file selection dialogs related to SUMO files.
  */
-public class FileController {
+public class DialogUtils {
 
-    private FileController() {
+    private DialogUtils() {
         // Private constructor to prevent instantiation
     }
 
@@ -54,5 +56,23 @@ public class FileController {
         fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(extensionDescription, extensionPattern));
         return fileChooser.showOpenDialog(null);
+    }
+
+    public static void showAlert(Alert.AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    public static String saveFile(String title, String extensionDescription, String extensionPattern, String defaultFileName) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(title);
+        fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(extensionDescription, extensionPattern));
+        fileChooser.setInitialFileName(defaultFileName);
+        File file = fileChooser.showSaveDialog(null);
+        return file != null ? file.getAbsolutePath() : null;
     }
 }

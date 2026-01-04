@@ -7,31 +7,41 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Added Missing JavaDoc">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/run.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/run.cmd" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
+  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PREVIOUS_COMMIT_AUTHORS">
+      <list>
+        <option value="OliverMCP &lt;o.priewe@gmail.com&gt;" />
+      </list>
+    </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SIGN_OFF_COMMIT" value="true" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -96,7 +106,8 @@
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;extract.method.default.visibility&quot;: &quot;public&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/gui-functionality&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images&quot;,
@@ -108,7 +119,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editing.templates&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.inline.completion&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -117,6 +128,10 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\java\de\fhfrankfurt\viatrix\gui\view" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\redbl\IdeaProjects\Viatrix-MS2\src\main\resources\de\fhfrankfurt\viatrix" />
+      <recent name="C:\Users\redbl\IdeaProjects\Viatrix-MS2\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
     </key>
   </component>
   <component name="RunManager">
@@ -149,6 +164,10 @@
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
+      <workItem from="1765764238346" duration="39735000" />
+      <workItem from="1765833833831" duration="20607000" />
+      <workItem from="1765902432177" duration="45670000" />
+      <workItem from="1767106290943" duration="24466000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -206,11 +225,94 @@
       <option name="project" value="LOCAL" />
       <updated>1765749818599</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Fully functional demo:&#10;feature: Add stress test by adding a textfield for the number of vehicles and auto-increment id method.&#10;fix: Fix polling (poll only necessary params and remove vehicles that are no longer alive).&#10;feat: Implement MenuBar functionality&#10;feat: Implement SimulationControl functionality&#10;feat: Add themes from AtlantaFX library&#10;fix: Solve small bugs and fix some views&#10;fix: reduce redundant calls so improve efficiency">
+      <option name="closed" value="true" />
+      <created>1765915622186</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1765915622186</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Updated Build Script">
+      <option name="closed" value="true" />
+      <created>1765916484987</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1765916484987</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Updated Build Script">
+      <option name="closed" value="true" />
+      <created>1765916929380</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1765916929380</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Fix fit to Content/View function&#10;- fix(MapView2D): solve fitToContent() bug &#10;- feature: add &quot;Fit to View&quot;-Button">
+      <option name="closed" value="true" />
+      <created>1767490236692</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1767490236692</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Add Junctions&#10;feature: Add JunctionView&#10;feature: Render JunctionView">
+      <option name="closed" value="true" />
+      <created>1767490534292</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1767490534292</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Vehicle Edit/Monitoring:&#10;-feature(VehicleDTO): Add Observable-Values to VehicleDTO to read/display dynamic properties.&#10;-feature(VehicleEditController): Display all vehicles and monitor dynamic VehicleDTO-data.&#10;-">
+      <option name="closed" value="true" />
+      <created>1767490915409</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1767490915409</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Small Fixes:&#10;-fix: small fixes">
+      <option name="closed" value="true" />
+      <created>1767490982127</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1767490982127</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug">
+      <option name="closed" value="true" />
+      <created>1767541491275</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1767541491275</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug">
+      <option name="closed" value="true" />
+      <created>1767545522829</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1767545522830</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="-" />
@@ -219,6 +321,19 @@
     <MESSAGE value="refactor" />
     <MESSAGE value="Update Readme" />
     <MESSAGE value="Added Missing JavaDoc" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Missing JavaDoc" />
+    <MESSAGE value="Fully functional demo:&#10;feature: Add stress test by adding a textfield for the number of vehicles and auto-increment id method.&#10;fix: Fix polling (poll only necessary params and remove vehicles that are no longer alive).&#10;feat: Implement MenuBar functionality&#10;feat: Implement SimulationControl functionality&#10;feat: Add themes from AtlantaFX library&#10;fix: Solve small bugs and fix some views&#10;fix: reduce redundant calls so improve efficiency" />
+    <MESSAGE value="Updated Build Script" />
+    <MESSAGE value="Fix fit to Content/View function&#10;- fix(MapView2D): solve fitToContent() bug &#10;- feature: add &quot;Fit to View&quot;-Button" />
+    <MESSAGE value="{&#13;&#10;    &quot;error&quot;: {&#13;&#10;        &quot;message&quot;: &quot;You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY), or as the password field (with blank username) if you're accessing the API from your browser and are prompted for a username and password. You can obtain an API key from https://platform.openai.com/account/api-keys.&quot;,&#13;&#10;        &quot;type&quot;: &quot;invalid_request_error&quot;,&#13;&#10;        &quot;param&quot;: null,&#13;&#10;        &quot;code&quot;: null&#13;&#10;    }&#13;&#10;}" />
+    <MESSAGE value="Fix fit to Content/View function&#10;- fix(MapView2D): solve fitToContent() bug&#10;- feature: add &quot;Fit to View&quot;-Button" />
+    <MESSAGE value="Add Junctions&#10;feature: Add JunctionView&#10;feature: Render JunctionView" />
+    <MESSAGE value="Vehicle Edit/Monitoring:&#10;-feature(VehicleDTO): Add Observable-Values to VehicleDTO to read/display dynamic properties.&#10;-feature(VehicleEditController): Display all vehicles and monitor dynamic VehicleDTO-data.&#10;-" />
+    <MESSAGE value="Small Fixes:&#10;-fix: small fixes" />
+    <MESSAGE value="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

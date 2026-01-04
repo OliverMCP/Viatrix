@@ -2,6 +2,9 @@ package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 import javafx.collections.ObservableList;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Enum representing different classes of vehicles.
  *
@@ -54,6 +57,14 @@ public enum VehicleClass {
         ObservableList<String> list = javafx.collections.FXCollections.observableArrayList();
         for (VehicleClass vc : VehicleClass.values()) {
             list.add(vc.name());
+        }
+        return list;
+    }
+
+    public static List<String> toList() {
+        List<String> list = new ArrayList<>();
+        for (VehicleClass vc : VehicleClass.values()) {
+            list.add(vc.name().toLowerCase());
         }
         return list;
     }

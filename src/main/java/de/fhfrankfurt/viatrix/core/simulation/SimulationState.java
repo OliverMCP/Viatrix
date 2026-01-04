@@ -1,9 +1,13 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
+import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -23,21 +27,22 @@ import java.util.List;
      */
     public class SimulationState {
         /** List of vehicles currently in the simulation. */
-        private final HashMap<String, VehicleDTO> vehicles;
+        private ObservableList<VehicleDTO> vehicles = FXCollections.observableArrayList();
 
         /** List of lanes currently in the simulation. */
-        private final HashMap<String, LaneDTO> lanes;
+        private ObservableList<LaneDTO> lanes = FXCollections.observableArrayList();
 
         /** List of traffic lights currently in the simulation. */
-        private final HashMap<String, TrafficLightDTO> trafficLights;
+        private ObservableList<TrafficLightDTO> trafficLights = FXCollections.observableArrayList();
+
+        /** List of Junctions in the simulation */
+        private ObservableList<JunctionDTO> junctions = FXCollections.observableArrayList();
 
         /**
          * Constructs a new `SimulationState` with empty lists for vehicles, lanes, and traffic lights.
          */
         public SimulationState() {
-            vehicles = new HashMap<>();
-            lanes = new HashMap<>();
-            trafficLights = new HashMap<>();
+
         }
 
         /**
@@ -45,8 +50,8 @@ import java.util.List;
          *
          * @return A list of `VehicleRecord` objects.
          */
-        public List<VehicleDTO> getVehicles() {
-            return vehicles.values().stream().toList();
+        public ObservableList<VehicleDTO> getVehicles() {
+            return vehicles;
         }
 
         /**
@@ -55,9 +60,7 @@ import java.util.List;
          * @param vehicles A list of `VehicleRecord` objects to set.
          */
         public void setVehicles(List<VehicleDTO> vehicles) {
-            for (VehicleDTO vehicle : vehicles) {
-                this.vehicles.put(vehicle.getId(), vehicle);
-            }
+            this.vehicles = FXCollections.observableArrayList(vehicles);
         }
 
         /**
@@ -66,7 +69,7 @@ import java.util.List;
          * @param vehicle The `VehicleRecord` object representing the vehicle to add.
          */
         public void addVehicle(VehicleDTO vehicle) {
-            this.vehicles.put(vehicle.getId(), vehicle);
+            this.vehicles.add(vehicle);
         }
 
         /**
@@ -74,8 +77,8 @@ import java.util.List;
          *
          * @return A list of `LaneRecord` objects.
          */
-        public List<LaneDTO> getLanes() {
-            return lanes.values().stream().toList();
+        public ObservableList<LaneDTO> getLanes() {
+            return lanes;
         }
 
         /**
@@ -84,25 +87,9 @@ import java.util.List;
          * @param lanes A list of `LaneRecord` objects to set.
          */
         public void setLanes(List<LaneDTO> lanes) {
-            for (LaneDTO lane : lanes) {
-                this.lanes.put(lane.getId(), lane);
-            }
+            this.lanes = FXCollections.observableArrayList();
         }
 
-        /**
-         * Adds a lane to the simulation if it does not already exist.
-         *
-         * @param id The unique identifier of the lane.
-         * @param lane The `LaneRecord` object representing the lane.
-         * @return `true` if the lane was added, `false` if it already exists.
-         */
-        public boolean addEdge(String id, LaneDTO lane) {
-            if (lanes.containsKey(id)) {
-                return false;
-            }
-            lanes.put(id, lane);
-            return true;
-        }
 
         /**
          * Retrieves a vehicle by its unique identifier.
@@ -112,10 +99,12 @@ import java.util.List;
          * @throws Exception If the vehicle does not exist.
          */
         public VehicleDTO getVehicle(String id) throws Exception {
-            if (!vehicles.containsKey(id)){
-                throw new Exception("Vehicle does not exist");
+            for (VehicleDTO vehicle : vehicles) {
+                if (vehicle.getId().equals(id)) {
+                    return vehicle;
+                }
             }
-            return vehicles.get(id);
+            throw new Exception("Vehicle does not exist");
         }
 
         /**
@@ -123,8 +112,8 @@ import java.util.List;
          *
          * @return A list of `TrafficLight` objects.
          */
-        public List<TrafficLightDTO> getTrafficLights() {
-            return trafficLights.values().stream().toList();
+        public ObservableList<TrafficLightDTO> getTrafficLights() {
+            return trafficLights;
         }
 
         /**
@@ -133,8 +122,20 @@ import java.util.List;
          * @param trafficLights A list of `TrafficLight` objects to set.
          */
         public void setTrafficLights(List<TrafficLightDTO> trafficLights) {
-            for (TrafficLightDTO trafficLight : trafficLights) {
-                this.trafficLights.put(trafficLight.getJunction().getId(), trafficLight);
-            }
+            this.trafficLights = FXCollections.observableArrayList(trafficLights);
+        }
+
+        public ObservableList<JunctionDTO> getJunctions() {
+            return junctions;
+        }
+
+        public void setJunctions(List<JunctionDTO> junctions) {
+            this.junctions = FXCollections.observableArrayList(junctions);
+        }
+
+        public void resetState() {
+            vehicles = FXCollections.observableArrayList();
+            lanes = FXCollections.observableArrayList();
+            trafficLights = FXCollections.observableArrayList();
         }
     }
