@@ -401,10 +401,18 @@ public class TraasWrapper {
         return (SumoStringList) connection.do_job_get(Simulation.getArrivedIDList());
     }
 
+    public Boolean simulationContainsVehicle(String id) throws Exception {
+        SumoStringList vehiclesIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
+        return vehiclesIds.contains(id);
+    }
+
     public void updateVehicleStats(List<VehicleDTO> vehicles) throws Exception {
         for (VehicleDTO vehicle : vehicles) {
+            // Skip removed vehicles
+            if (!simulationContainsVehicle(vehicle.getId())) continue;
             // Make sure VehicleStats is not null
             if (vehicle.getStats() == null) vehicle.setStats(new VehicleStats());
+
             String id = vehicle.getId();
             VehicleStats stats = vehicle.getStats();
 
@@ -420,7 +428,7 @@ public class TraasWrapper {
             stats.setPMx((double) connection.do_job_get(Vehicle.getPMxEmission(id)));
             stats.setNoise((double) connection.do_job_get(Vehicle.getNoiseEmission(id)));
 
-            /*
+            ///*
             // For Testing
             String statsInfo1 = String.format(
                     "Accel: %.2f, Decel: %.2f, Speed Deviation: %.2f, Distance: %.2f",
@@ -432,11 +440,17 @@ public class TraasWrapper {
                     "CO2: %.2f, CO: %.2f, HC: %.2f, NOx: %.2f, PMx: %.2f, Noise: %.2f",
                     stats.getCO2(), stats.getCO(), stats.getHC(), stats.getNOx(), stats.getPMx(), stats.getNoise());
 
-            System.out.println("Stats for " + id + ": ");
-            System.out.println(statsInfo1);
-            System.out.println(statsInfo2);
-            System.out.println(statsInfo3);
-            */
+            //Runtime.getRuntime().exec("cls");
+
+//            System.out.println("Stats for " + id + ": ");
+//            System.out.println(statsInfo1);
+//            System.out.println(statsInfo2);
+//            System.out.println(statsInfo3);
+//            System.out.flush();
+//            System.out.print("\033[H\033[2J");
+//            System.out.flush();
+
+            //*/
 
         }
 
@@ -458,6 +472,7 @@ public class TraasWrapper {
 
         // Split into start and end-edges
         for (String edge : rawEdges) {
+
             if (edge.startsWith(":")) {
                 startEdges.add(edge);
                 continue;
@@ -600,8 +615,6 @@ public class TraasWrapper {
                         .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                         .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)))
                         .setArrived(false);
-
-
             }
 
             logger.fine("Successfully polled vehicle data.");
@@ -704,8 +717,7 @@ public class TraasWrapper {
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
 
         for (String id : tlIds) {
-            SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
-            JunctionDTO junction = new JunctionDTO(id, position);
+            JunctionDTO junction = getJunction(id);
             //SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
             SumoTLSProgram program = (SumoTLSProgram) connection.do_job_get(Trafficlight.getProgram(id));
             TrafficLightDTO trafficLight = new TrafficLightDTO(junction, program);
@@ -713,6 +725,26 @@ public class TraasWrapper {
         }
 
         return trafficLights;
+    }
+
+    public List<JunctionDTO> getJunctionList() throws Exception {
+        // Get all junctionIDs
+        SumoStringList junctionIds = (SumoStringList) connection.do_job_get(Junction.getIDList());
+        List<JunctionDTO> junctionDTOS = new ArrayList<>();
+
+        // Create a new Object
+        for (String id: junctionIds) {
+            // Get position and shape
+            junctionDTOS.add(getJunction(id));
+        }
+
+        return junctionDTOS;
+    }
+
+    public JunctionDTO getJunction(String id) throws Exception {
+        SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
+        SumoGeometry shape = (SumoGeometry) connection.do_job_get(Junction.getShape(id));
+        return new JunctionDTO(id, position, shape);
     }
 
     /**

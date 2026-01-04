@@ -147,10 +147,14 @@ public class VehicleInjectionController {
                 if (createRandomRoute) {
                     newVehicle.setRouteId(vehicleId);
                     wrapper.assignNewRandomRoute(newVehicle);
-
                 }
-                wrapper.injectVehicle(newVehicle);
+                else {
+                    wrapper.injectVehicle(newVehicle);
+                }
                 state.addVehicle(newVehicle);
+                wrapper.injectVehicle(newVehicle);
+
+
 
                 // Increment vehicle id to avoid redundant ids/errors
                 vehicleId = incrementVehicleId(vehicleId);
