@@ -4,6 +4,7 @@ import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.StressTest;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleClass;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
@@ -49,6 +50,10 @@ public class TraasWrapper {
     private File sumoConfigFile;
     private String port = "8813";
     private double stepLength = 0.2; // Default step-length of 1/30 seconds
+
+    // Cache routable edges for random route generation
+    private Map<String, List<String>> routableEdgesByVClass = new HashMap<>();
+    private boolean cacheInitialized = false;
 
     //endregion
 
@@ -457,6 +462,35 @@ public class TraasWrapper {
 
     }
 
+    private void initRouteCache() throws Exception {
+        if (cacheInitialized) return;
+
+        List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
+
+        for (String laneID : laneIds) {
+            String edgeID = (String) connection.do_job_get(Lane.getEdgeID(laneID));
+            if (edgeID.startsWith(":")) continue;
+
+            SumoStringList allowed = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
+
+            // Alle bekannten vClasses
+            for (String vClass : VehicleClass.toList()) {
+
+                boolean allowedHere =
+                        allowed.isEmpty() || allowed.contains(vClass.toLowerCase());
+
+                if (!allowedHere) continue;
+
+                routableEdgesByVClass
+                        .computeIfAbsent(vClass, k -> new ArrayList<>())
+                        .add(edgeID);
+            }
+        }
+
+        cacheInitialized = true;
+    }
+
+
     /**
      * This method creates and assigns a random route to a vehicle.
      * @param vehicle the vehicle the route should be assigned to.
@@ -464,26 +498,26 @@ public class TraasWrapper {
      */
     public void assignNewRandomRoute(VehicleDTO vehicle) throws Exception {
         logger.log(Level.INFO, "Creating a new random route for vehicle: " + vehicle.getId());
+        // Get all Lanes
+        List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
 
-        // Get all edges
-        List<String> rawEdges = (SumoStringList) connection.do_job_get(Edge.getIDList());
-        List<String> startEdges = new ArrayList<>();
-        List<String> endEdges = new ArrayList<>();
+        // Filter only allowed lanes
+        List<String> allowedLanes = new ArrayList<>();
+        List<String> allowedEdges = new ArrayList<>();
+        for (String laneID : laneIds) {
+            SumoStringList allowedVehicles = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
+            if (!allowedVehicles.isEmpty() && !allowedVehicles.contains(vehicle.getVehicleType().getVClass().toLowerCase())) continue;
+            allowedLanes.add(laneID);
 
-        // Split into start and end-edges
-        for (String edge : rawEdges) {
-
-            if (edge.startsWith(":")) {
-                startEdges.add(edge);
-                continue;
-            }
-            endEdges.add(edge);
+            // get Edges from allowed lanes
+            String edgeID = (String) connection.do_job_get(Lane.getEdgeID(laneID));
+            if (edgeID.startsWith(":")) continue;
+            allowedEdges.add(edgeID);
         }
 
-        // Get random start and end edges
         Random random = new Random();
-        String start = startEdges.get(random.nextInt(startEdges.size()));
-        String end = endEdges.get(random.nextInt(endEdges.size()));
+        String start = allowedEdges.get(random.nextInt(allowedEdges.size()));
+        String end = allowedEdges.get(random.nextInt(allowedEdges.size()));
 
         // Route parameters
         double depart = Double.parseDouble(vehicle.getDepart());
@@ -492,9 +526,19 @@ public class TraasWrapper {
 
         // Find a route
         SumoStage route = (SumoStage) connection.do_job_get(Simulation.findRoute(start, end, vType, depart, ROUTE_MODE));
+        System.out.println("Start=" + start + " End=" + end);
+        System.out.println("Edges found=" + route.edges.size());
+        // Please don't judge this ugly code. It's horrible - I know, but it works.
+        // The Problem is sometimes the start and end is not reachable/connected. Sumo will return an empty List of edges.
+        // We will get an error if we assign an empty route to a vehicle
+        // This is a hack, that checks if its empty. If so, we need to try again.
+        // We could make this non-recursive, but I don't want to make this code uglier than it is ;(
+        if (route.edges.isEmpty()) {
+            assignNewRandomRoute(vehicle);
+            return;
+        }
 
         // Assign route to vehicle
-        String vehicleID = vehicle.getId();
         connection.do_job_set(Route.add(vehicle.getId(), route.edges));
     }
 
@@ -736,6 +780,7 @@ public class TraasWrapper {
         for (String id: junctionIds) {
             // Get position and shape
             junctionDTOS.add(getJunction(id));
+//            System.out.println("Junction: " + id);
         }
 
         return junctionDTOS;
