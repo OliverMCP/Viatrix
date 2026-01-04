@@ -299,7 +299,10 @@ public class TraasWrapper {
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
-        connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, 0, (byte) 0));
+        //Constants.DEPARTFLAG
+        //connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, 0, (byte) 0));
+        connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(),
+                Integer.parseInt(vehicle.getDepart()), Constants.DEPARTFLAG_POS_FREE, 0, (byte) Constants.DEPARTFLAG_LANE_ALLOWED_FREE));
         connection.do_job_set(Vehicle.setLength(id, type.getLength()));
         connection.do_job_set(Vehicle.setMaxSpeed(id, type.getMaxSpeed()));
 
@@ -472,14 +475,15 @@ public class TraasWrapper {
             if (edgeID.startsWith(":")) continue;
 
             SumoStringList allowed = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
+            SumoStringList disallowed = (SumoStringList) connection.do_job_get(Lane.getDisallowed(laneID));
 
             // Alle bekannten vClasses
             for (String vClass : VehicleClass.toList()) {
 
-                boolean allowedHere =
-                        allowed.isEmpty() || allowed.contains(vClass.toLowerCase());
+                boolean allowedHere = allowed.isEmpty() || allowed.contains(vClass.toLowerCase());
+                boolean disallowedHere = disallowed.contains("all") || disallowed.contains(vClass.toLowerCase());
 
-                if (!allowedHere) continue;
+                if (!allowedHere || disallowedHere) continue;
 
                 routableEdgesByVClass
                         .computeIfAbsent(vClass, k -> new ArrayList<>())
@@ -498,48 +502,35 @@ public class TraasWrapper {
      */
     public void assignNewRandomRoute(VehicleDTO vehicle) throws Exception {
         logger.log(Level.INFO, "Creating a new random route for vehicle: " + vehicle.getId());
-        // Get all Lanes
-        List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
+        initRouteCache();
 
-        // Filter only allowed lanes
-        List<String> allowedLanes = new ArrayList<>();
-        List<String> allowedEdges = new ArrayList<>();
-        for (String laneID : laneIds) {
-            SumoStringList allowedVehicles = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
-            if (!allowedVehicles.isEmpty() && !allowedVehicles.contains(vehicle.getVehicleType().getVClass().toLowerCase())) continue;
-            allowedLanes.add(laneID);
+        String vClass = vehicle.getVehicleType().getVClass().toLowerCase();
+        List<String> edges = routableEdgesByVClass.get(vClass);
 
-            // get Edges from allowed lanes
-            String edgeID = (String) connection.do_job_get(Lane.getEdgeID(laneID));
-            if (edgeID.startsWith(":")) continue;
-            allowedEdges.add(edgeID);
+        if (edges == null || edges.isEmpty()) {
+            throw new IllegalStateException("No routable edges for " + vClass);
         }
 
-        Random random = new Random();
-        String start = allowedEdges.get(random.nextInt(allowedEdges.size()));
-        String end = allowedEdges.get(random.nextInt(allowedEdges.size()));
+        Random r = new Random();
 
-        // Route parameters
-        double depart = Double.parseDouble(vehicle.getDepart());
-        String vType = vehicle.getVehicleType().getId();
-        int ROUTE_MODE = Constants.ROUTING_MODE_DEFAULT;
+        for (int i = 0; i < 20; i++) {
+            String start = edges.get(r.nextInt(edges.size()));
+            String end   = edges.get(r.nextInt(edges.size()));
 
-        // Find a route
-        SumoStage route = (SumoStage) connection.do_job_get(Simulation.findRoute(start, end, vType, depart, ROUTE_MODE));
-        System.out.println("Start=" + start + " End=" + end);
-        System.out.println("Edges found=" + route.edges.size());
-        // Please don't judge this ugly code. It's horrible - I know, but it works.
-        // The Problem is sometimes the start and end is not reachable/connected. Sumo will return an empty List of edges.
-        // We will get an error if we assign an empty route to a vehicle
-        // This is a hack, that checks if its empty. If so, we need to try again.
-        // We could make this non-recursive, but I don't want to make this code uglier than it is ;(
-        if (route.edges.isEmpty()) {
-            assignNewRandomRoute(vehicle);
-            return;
+            SumoStage route = (SumoStage) connection.do_job_get(
+                    Simulation.findRoute(start, end,
+                            vehicle.getVehicleType().getId(),
+                            Double.parseDouble(vehicle.getDepart()),
+                            Constants.ROUTING_MODE_DEFAULT)
+            );
+
+            if (!route.edges.isEmpty()) {
+                connection.do_job_set(Route.add(vehicle.getId(), route.edges));
+                return;
+            }
         }
 
-        // Assign route to vehicle
-        connection.do_job_set(Route.add(vehicle.getId(), route.edges));
+        throw new RuntimeException("Could not find valid route after retries");
     }
 
     /**

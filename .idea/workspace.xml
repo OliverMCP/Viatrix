@@ -7,10 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Small Fixes:&#10;-fix: small fixes">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -169,7 +168,7 @@
       <workItem from="1765764238346" duration="39735000" />
       <workItem from="1765833833831" duration="20607000" />
       <workItem from="1765902432177" duration="45670000" />
-      <workItem from="1767106290943" duration="17726000" />
+      <workItem from="1767106290943" duration="21027000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -283,7 +282,15 @@
       <option name="project" value="LOCAL" />
       <updated>1767490982127</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug">
+      <option name="closed" value="true" />
+      <created>1767541491275</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1767541491275</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -304,7 +311,8 @@
     <MESSAGE value="Add Junctions&#10;feature: Add JunctionView&#10;feature: Render JunctionView" />
     <MESSAGE value="Vehicle Edit/Monitoring:&#10;-feature(VehicleDTO): Add Observable-Values to VehicleDTO to read/display dynamic properties.&#10;-feature(VehicleEditController): Display all vehicles and monitor dynamic VehicleDTO-data.&#10;-" />
     <MESSAGE value="Small Fixes:&#10;-fix: small fixes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Small Fixes:&#10;-fix: small fixes" />
+    <MESSAGE value="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix Random Route Generation Bug:&#10;- fix: Ignore Unallowed Lanes/Edges&#10;- fix: Fix empty route-bug" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
