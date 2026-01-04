@@ -1,22 +1,15 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
-import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
 import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.gui.controller.SimulationControlView;
 import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
-import de.fhfrankfurt.viatrix.utils.TimeAdapter;
 import javafx.application.Platform;
 import javafx.beans.property.*;
-import javafx.beans.value.ObservableStringValue;
-import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Alert;
 
 import java.io.File;
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -206,6 +199,7 @@ public class SimulationManager {
             // Poll Data
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
+            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
@@ -267,6 +261,7 @@ public class SimulationManager {
             wrapper.doTimeStep();
             // Initialize lanes in simulation state first
             simulationState.getLanes().setAll(wrapper.getLaneList());
+            simulationState.getJunctions().setAll(wrapper.getJunctionList());
             simulationState.getVehicles().setAll(wrapper.getVehicleList());
 
         }

@@ -1,5 +1,6 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
+import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
@@ -33,6 +34,9 @@ import java.util.List;
 
         /** List of traffic lights currently in the simulation. */
         private ObservableList<TrafficLightDTO> trafficLights = FXCollections.observableArrayList();
+
+        /** List of Junctions in the simulation */
+        private ObservableList<JunctionDTO> junctions = FXCollections.observableArrayList();
 
         /**
          * Constructs a new `SimulationState` with empty lists for vehicles, lanes, and traffic lights.
@@ -119,6 +123,14 @@ import java.util.List;
          */
         public void setTrafficLights(List<TrafficLightDTO> trafficLights) {
             this.trafficLights = FXCollections.observableArrayList(trafficLights);
+        }
+
+        public ObservableList<JunctionDTO> getJunctions() {
+            return junctions;
+        }
+
+        public void setJunctions(List<JunctionDTO> junctions) {
+            this.junctions = FXCollections.observableArrayList(junctions);
         }
 
         public void resetState() {
