@@ -1,72 +1,51 @@
 package de.fhfrankfurt.viatrix.gui.view;
 
-
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import javafx.scene.image.ImageView;
+import javafx.scene.Group;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * This class represents the visual representation of a traffic light in the GUI.
- * It extends ImageView to display the traffic light image based on its current phase.
- *
- * <p>Attributes:</p>
- * <ul>
- *   <li>tl: The TrafficLightDTO representing the traffic light to be visualized.</li>
- * </ul>
- *
- * <p>Methods:</p>
- * <ul>
- *   <li>{@link #update()}: Updates the traffic light view based on the current phase of the traffic light.</li>
- * </ul>
- */
-public class TLView extends ImageView {
-    private final TrafficLightDTO tl;
+public class TLView extends Group {
+    private final TrafficLightDTO trafficLightDTO;
+    private String currentPhase = "";
+    private final List<Circle> circles = new ArrayList<>();
 
-    /**
-     * Constructs a new Traffic Light View at the position of the associated junction.
-     *
-     * @param tl The TrafficLightDTO representing the traffic light to be visualized.
-     */
-    public TLView(TrafficLightDTO tl) {
-        super();
-        this.tl = tl;
-        setX(tl.getJunction().getPosition().x - 5);
-        setY(tl.getJunction().getPosition().y - 5);
-        setFitWidth(10);
-        setFitHeight(10);
+    public TLView(TrafficLightDTO dto) {
+        this.trafficLightDTO = dto;
+
+        // 2 einfache Kreise
+        Circle c1 = new Circle(100, 100, 6, Color.GRAY);
+        c1.setStroke(Color.BLACK);
+
+        Circle c2 = new Circle(120, 100, 6, Color.GRAY);
+        c2.setStroke(Color.BLACK);
+
+        circles.add(c1);
+        circles.add(c2);
+
+        this.getChildren().addAll(c1, c2);
     }
 
-
-    /**
-     * Updates the traffic light view based on the current phase of the traffic light.
-     */
     public void update() {
+        String phase = trafficLightDTO.getCurrentPhase();
 
-        // Get the current phase of the traffic light
-        //String phase = tl.getPhase().toUpperCase();
+        if (!phase.equals(currentPhase)) {
+            Color color = getColor(phase);
 
-        /* Update the traffic light image based on its current phase
-           G = Green, Y = Yellow, R = Red */
-        /*
-        switch (phase) {
-            case "G":
-                setImage(ResourcesLoader.getInstance().getImage("traffic_light_green"));
-                break;
-            case "Y":
-                setImage(ResourcesLoader.getInstance().getImage("traffic_light_yellow"));
-                break;
-            case "R":
-                setImage(ResourcesLoader.getInstance().getImage("traffic_light_red"));
-                break;
-            default:
-                setImage(ResourcesLoader.getInstance().getImage("traffic_light_red"));
-                break;
+            for (Circle c : circles) {
+                c.setFill(color);
+            }
+
+            currentPhase = phase;
         }
-
-         */
     }
 
-
-
-
-
+    private Color getColor(String phase) {
+        if (phase.contains("G")) return Color.GREEN;
+        if (phase.contains("Y")) return Color.YELLOW;
+        if (phase.contains("R")) return Color.RED;
+        return Color.GRAY;
+    }
 }
