@@ -1,9 +1,14 @@
 package de.fhfrankfurt.viatrix.core.models;
 
+import de.tudresden.sumo.objects.SumoTLSPhase;
 import de.tudresden.sumo.objects.SumoTLSProgram;
 import de.tudresden.sumo.objects.SumoPosition2D;
 import java.util.ArrayList;
 import java.util.List;
+
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * This class represents a traffic light, which is associated with a specific junction
  * and a traffic light program.
@@ -102,10 +107,10 @@ public class TrafficLightDTO {
 
     public List<String> getAllPhases() {
         List<String> phases = new ArrayList<>();
-        phases.add("GGGrrr");
-        phases.add("yyyrrr");
-        phases.add("rrrGGG");
+        for (SumoTLSPhase phase : program.phases) {
+            phases.add(phase.phasedef);
+        }
+
         return phases;
     }
-
 }
