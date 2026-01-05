@@ -299,10 +299,6 @@ public class TraasWrapper {
         connection.do_job_set(Vehicle.setMaxSpeed(id, type.getMaxSpeed()));
 
         // Type Info
-        connection.do_job_set(Vehicle.setMinGap(id, type.getMinGap()));
-        connection.do_job_set(Vehicle.setAccel(id, type.getAccel()));
-        connection.do_job_set(Vehicle.setDecel(id, type.getDecel()));
-        connection.do_job_set(Vehicle.setTau(id, type.getTau()));
         connection.do_job_set(Vehicle.setImperfection(id, type.getSigma()));
 
         logger.log(Level.INFO, "Successfully injected vehicle: " + vehicle.getId());

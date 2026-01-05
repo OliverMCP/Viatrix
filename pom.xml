@@ -66,6 +66,12 @@
             <artifactId>atlantafx-base</artifactId>
             <version>2.1.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-swing</artifactId>
+            <version>17.0.12</version>
+            <classifier>win</classifier> <!-- oder linux/mac je nach System -->
+        </dependency>
     </dependencies>
 
     <build>
