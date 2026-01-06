@@ -7,8 +7,6 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
     /**

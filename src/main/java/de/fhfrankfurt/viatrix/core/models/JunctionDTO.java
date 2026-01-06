@@ -1,7 +1,7 @@
 package de.fhfrankfurt.viatrix.core.models;
 
-        import de.tudresden.sumo.objects.SumoGeometry;
-        import de.tudresden.sumo.objects.SumoPosition2D;
+import de.tudresden.sumo.objects.SumoGeometry;
+import de.tudresden.sumo.objects.SumoPosition2D;
 
         /**
          * This class represents a junction record, which contains information about a specific junction.

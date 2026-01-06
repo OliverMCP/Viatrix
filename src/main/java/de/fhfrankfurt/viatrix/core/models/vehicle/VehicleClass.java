@@ -1,5 +1,6 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
@@ -54,7 +55,7 @@ public enum VehicleClass {
      * @return An ObservableList containing the names of all VehicleClass enum values.
      */
     public static ObservableList toObservableList() {
-        ObservableList<String> list = javafx.collections.FXCollections.observableArrayList();
+        ObservableList<String> list = FXCollections.observableArrayList();
         for (VehicleClass vc : VehicleClass.values()) {
             list.add(vc.name());
         }
