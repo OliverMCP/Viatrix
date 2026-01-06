@@ -1,10 +1,8 @@
 package de.fhfrankfurt.viatrix.core.models;
 
+import de.tudresden.sumo.objects.SumoPosition2D;
 import de.tudresden.sumo.objects.SumoTLSPhase;
 import de.tudresden.sumo.objects.SumoTLSProgram;
-import de.tudresden.sumo.objects.SumoPosition2D;
-import java.util.ArrayList;
-import java.util.List;
 
 import java.util.ArrayList;
 import java.util.List;

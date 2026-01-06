@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.gui.view;
+package de.fhfrankfurt.viatrix.gui.view.map;
 
 import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import javafx.scene.paint.Paint;

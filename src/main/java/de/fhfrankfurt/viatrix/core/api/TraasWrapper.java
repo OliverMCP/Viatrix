@@ -312,8 +312,6 @@ public class TraasWrapper {
         connection.do_job_set(Vehicle.setDecel(id, type.getDecel()));
         connection.do_job_set(Vehicle.setTau(id, type.getTau()));
         connection.do_job_set(Vehicle.setImperfection(id, type.getSigma()));
-
-        logger.log(Level.INFO, "Successfully injected vehicle: " + vehicle.getId());
         //connection.do_job_set(Vehicle.addFull(id, vehicle.getRouteId(), type.getId(), "now", "0", "0", "max", "current", "max",)
     }
 
@@ -437,9 +435,6 @@ public class TraasWrapper {
 
             ///*
             // For Testing
-            String statsInfo1 = String.format(
-                    "Accel: %.2f, Decel: %.2f, Speed Deviation: %.2f, Distance: %.2f",
-                    stats.getAcceleration(), stats.getDecel(), stats.getSpeedDeviation(), stats.getDistance());
             String statsInfo2 = String.format(
                     "FuelConsumption: %.2f, ElectricityConsumption: %.2f",
                     stats.getFuelConsumption(), stats.getElectricityConsumption());
