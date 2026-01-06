@@ -288,7 +288,19 @@ public class PDFExporter {
             document.add(Chunk.NEWLINE);
         }
     }
+    /**
+     * Adds multiple chart images to the PDF document.
+     *
+     * @param images List of BufferedImages to add.
+     * @throws Exception If adding an image fails.
+     */
+    public static void addImages(List<java.awt.image.BufferedImage> images) throws Exception {
+        if (images == null || images.isEmpty()) return;
 
+        for (java.awt.image.BufferedImage img : images) {
+            addImage(img);
+        }
+    }
     /**
      * Loads PNG/JPG from a file on disk.
      *

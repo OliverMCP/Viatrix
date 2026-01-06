@@ -158,23 +158,52 @@ public class AnalyticsController {
         );
         consumptionLineChart.getData().add(series);
     }
+    /**
+     * Schritt 5:
+     * Collects all analytics charts and converts them into images.
+     *
+     * This method is used for exporting charts (e.g. to PDF).
+     * It returns a list of BufferedImages created from the current
+     * JavaFX LineCharts.
+     *
+     * @return List of chart images as BufferedImage
+     */
+    public List<BufferedImage> getImages() {
+        return List.of(
+                chartToImage(emissionsLineChart),
+                chartToImage(speedLineChart),
+                chartToImage(consumptionLineChart)
+        );
+    }
 
+    /**
+     * Converts a JavaFX LineChart into a BufferedImage.
+     *
+     * The chart is rendered using a snapshot and then converted
+     * from JavaFX image format to AWT BufferedImage. This is required
+     * for exporting the charts (e.g. via iText in PDFExporter).
+     *
+     * @param chart The LineChart to convert
+     * @return The chart as BufferedImage, or null if chart is null
+     */
+    private BufferedImage chartToImage(LineChart<Number, Number> chart) {
+        if (chart == null) return null;
+
+        WritableImage snapshot = chart.snapshot(new SnapshotParameters(), null);
+        return SwingFXUtils.fromFXImage(snapshot, null);
+    }
     /**
      * Schritt 4: Export Charts → Image → PDF
      */
     public void exportChartsAsPDF(String fileName) {
         try {
-            // Neues PDF öffnen
+            // Create new PDF document
             PDFExporter.newDocument(fileName);
 
-            //  Emissions-Chart → Image
-            WritableImage snapshot = emissionsLineChart.snapshot(new SnapshotParameters(), null);
-            BufferedImage bufferedImage = SwingFXUtils.fromFXImage(snapshot, null);
+            // Add all chart images to the PDF
+            PDFExporter.addImages(getImages());
 
-            // BufferedImage → iText Image → PDF
-            PDFExporter.addImage(bufferedImage);
-
-            // PDF schließen
+            // Close and export PDF
             PDFExporter.exportDocument();
 
         } catch (Exception e) {
