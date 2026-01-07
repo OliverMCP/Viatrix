@@ -144,7 +144,7 @@
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="de.fhfrankfurt.viatrix.gui.view.filter" />
@@ -161,7 +161,7 @@
   <component name="RunManager">
     <configuration name="Viatrix" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="de.fhfrankfurt.viatrix.ViatrixApplication" />
-      <module name="Viatrix" />
+      <module name="JavaProjektaTeam-WS25" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
