@@ -697,7 +697,91 @@ public class TraasWrapper {
      * @return a List of the vehicle as {@link TrafficLightDTO}
      * @throws Exception If there is no connection to SUMO.
      */
+
     public List<TrafficLightDTO> getTrafficLightList() throws Exception {
+        System.out.println(">>> getTrafficLightList START");
+
+        List<TrafficLightDTO> trafficLights = new ArrayList<>();
+
+        List<String> tlIds =
+                (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
+
+        System.out.println(">>> TL IDs = " + tlIds);
+
+        for (String id : tlIds) {
+            System.out.println(">>> Processing TL id = " + id);
+
+            SumoPosition2D position =
+                    (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
+
+            JunctionDTO junction = new JunctionDTO(id, position);
+
+            SumoTLSController controller =
+                    (SumoTLSController) connection.do_job_get(
+                            Trafficlight.getCompleteRedYellowGreenDefinition(id)
+                    );
+
+            if (controller == null || controller.programs.isEmpty()) {
+                System.out.println(">>> No TLS programs for " + id);
+                continue;
+            }
+
+            // ✅ korrektes Programm auswählen
+            SumoTLSProgram program =
+                    controller.programs.values().iterator().next();
+
+            System.out.println(">>> TLS program OK for " + id);
+
+            // 🔥 DAS HAT GEFEHLT 🔥
+            TrafficLightDTO dto = new TrafficLightDTO(junction, program);
+            trafficLights.add(dto);
+        }
+
+        System.out.println(">>> getTrafficLightList END, COUNT = " + trafficLights.size());
+        return trafficLights;
+    }
+
+        //debug version 1.0
+    /*public List<TrafficLightDTO> getTrafficLightList() throws Exception {
+        handleInvalidConnection();
+        System.out.println(">>> getTrafficLightList START");
+
+        List<TrafficLightDTO> trafficLights = new ArrayList<>();
+
+        List<String> tlIds = (SumoStringList)
+                connection.do_job_get(Trafficlight.getIDList());
+
+        System.out.println(">>> TL IDs = " + tlIds);
+
+        for (String id : tlIds) {
+            System.out.println(">>> Processing TL id = " + id);
+
+            System.out.println(">>> getting junction position...");
+            SumoPosition2D position =
+                    (SumoPosition2D) connection.do_job_get(
+                            Junction.getPosition(id)
+                    );
+            System.out.println(">>> position OK");
+
+            System.out.println(">>> getting TLS program...");
+            SumoTLSProgram program =
+                    (SumoTLSProgram) connection.do_job_get(
+                            Trafficlight.getProgram(id)
+                    );
+            System.out.println(">>> program OK");
+
+            JunctionDTO junction = new JunctionDTO(id, position);
+            TrafficLightDTO trafficLight =
+                    new TrafficLightDTO(junction, program);
+
+            trafficLights.add(trafficLight);
+        }
+        System.out.println(">>> getTrafficLightList END");
+        return trafficLights;
+    }*/
+
+    //Forübergehend auf Fehlersuche Deaktiviert
+    /*public List<TrafficLightDTO> getTrafficLightList() throws Exception {
         handleInvalidConnection();
         logger.info("Getting Traffic Light List");
         List<TrafficLightDTO> trafficLights = new ArrayList<>();
@@ -707,12 +791,20 @@ public class TraasWrapper {
             SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
             JunctionDTO junction = new JunctionDTO(id, position);
             //SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
-            SumoTLSProgram program = (SumoTLSProgram) connection.do_job_get(Trafficlight.getProgram(id));
+            List<SumoTLSProgram> programs =
+                    (List<SumoTLSProgram>) connection.do_job_get(
+                            Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            SumoTLSProgram program = programs.get(0);
             TrafficLightDTO trafficLight = new TrafficLightDTO(junction, program);
             trafficLights.add(trafficLight);
         }
 
         return trafficLights;
+    }*/
+
+    public List<String> getTrafficLightIds() throws Exception {
+        List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
+        return tlIds;
     }
 
     /**
@@ -790,6 +882,15 @@ public class TraasWrapper {
 
         logger.info("Traffic light program set successfully.");
     }
+
+    /// debugTrafficLights() Zum Testen eingefügt
+    public void debugTrafficLights() throws Exception {
+        List<String> ids = (SumoStringList) connection.do_job_get(
+                Trafficlight.getIDList()
+        );
+
+        System.out.println(">>> SUMO TrafficLight IDs = " + ids);
+    }/// Zum Testen eingefügt
 
     /**
      * This method gets all lanes of the current simulation.
