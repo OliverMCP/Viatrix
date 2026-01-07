@@ -54,7 +54,7 @@ public enum VehicleClass {
      *
      * @return An ObservableList containing the names of all VehicleClass enum values.
      */
-    public static ObservableList toObservableList() {
+    public static ObservableList<String> toObservableList() {
         ObservableList<String> list = FXCollections.observableArrayList();
         for (VehicleClass vc : VehicleClass.values()) {
             list.add(vc.name());

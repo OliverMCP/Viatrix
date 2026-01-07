@@ -1,47 +1,27 @@
 package de.fhfrankfurt.viatrix.filter.model;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
 import java.util.List;
+import java.util.Set;
+
+import static de.fhfrankfurt.viatrix.filter.model.FilterOperator.*;
 
 public enum FilterType {
-    VTYPE ("vType", List.of("==", "!=")),
-    VCLASS ("vClass", List.of("==", "!=")),
-    SPEED ("Speed", List.of("<=", ">=")),
-    COLOR ("Color", List.of("==", "!="));
+    VTYPE (Set.of(IS, IS_NOT)),
+    VCLASS (Set.of(IS, IS_NOT)),
+    SPEED (Set.of(LESS_EQUAL, MORE_EQUAL)),
+    COLOR (Set.of(IS, IS_NOT));
 
-    private final String value;
-    private final List<String> operators;
+    private final Set<FilterOperator> operators;
 
-    FilterType(String value, List<String> operators) {
-        this.value = value;
+    FilterType(Set<FilterOperator> operators) {
         this.operators = operators;
     }
 
-    public static FilterType getTypeByValue(String value) {
-        return switch (value.toLowerCase()) {
-            case ("vtype") -> VTYPE;
-            case ("vclass") -> VCLASS;
-            case ("speed") -> SPEED;
-            case ("color") -> COLOR;
-            default -> null;
-        };
+    public static List<FilterType> toList() {
+        return List.of(FilterType.values());
     }
 
-    public static ObservableList<String> toObservableList() {
-        ObservableList<String> values = FXCollections.observableArrayList();
-        for (FilterType type : FilterType.values()) {
-            values.add(type.value);
-        }
-        return values;
-    }
-
-    public static ObservableList<String> getOperators(String type) {
-        ObservableList<String> operators = FXCollections.observableArrayList();
-        FilterType selectedType = getTypeByValue(type);
-        if (selectedType == null) return null;
-        operators.addAll(selectedType.operators);
-        return operators;
+    public static Set<FilterOperator> getOperators(FilterType type) {
+        return type.operators;
     }
 }

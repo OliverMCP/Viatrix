@@ -13,12 +13,13 @@ import javafx.scene.layout.HBox;
 
 import java.security.InvalidParameterException;
 
+
 public class FilterRowView extends HBox {
-    private final ChoiceBox<String> typeChoiceBox;
-    private final ChoiceBox<String> operatorChoiceBox;
+    private final ChoiceBox<FilterType> typeChoiceBox;
+    private final ChoiceBox<FilterOperator> operatorChoiceBox;
     private Control valueControl;
 
-    private TraasWrapper wrapper;
+    private final TraasWrapper wrapper;
 
     public FilterRowView() {
         this.wrapper = SimulationManager.getInstance().getTraasWrapper();
@@ -28,52 +29,47 @@ public class FilterRowView extends HBox {
 
         this.getChildren().setAll(typeChoiceBox, operatorChoiceBox);
         this.setSpacing(6);
-        this.typeChoiceBox.setItems(FilterType.toObservableList());
-        this.typeChoiceBox.setOnAction(actionEvent -> onTypeSelection());
-    }
-
-    private void onDelete() {
-        clearConstraints(this);
+        this.typeChoiceBox.getItems().setAll(FilterType.toList());
+        this.typeChoiceBox.setOnAction(_ -> onTypeSelection());
     }
 
     private void onTypeSelection() {
-        String type = typeChoiceBox.getValue();
-        operatorChoiceBox.setItems(FilterType.getOperators(type));
-        switch (type.toLowerCase()) {
-            case ("vtype"): {
+        FilterType type = typeChoiceBox.getValue();
+        operatorChoiceBox.getItems().setAll(FilterType.getOperators(type));
+        switch (type) {
+            case VTYPE: {
                 ObservableList<String> vehicleTypes = javafx.collections.FXCollections.observableArrayList();
                 vehicleTypes.addAll(wrapper.getVehicleTypeIds());
                 valueControl = new ChoiceBox<>(vehicleTypes);
                 break;
             }
-            case ("vclass"): {
-                ObservableList<String> vClass = javafx.collections.FXCollections.observableArrayList();
-                vClass.addAll(VehicleClass.toObservableList());
+            case VCLASS: {
+                ObservableList<String> vClass = VehicleClass.toObservableList();
                 valueControl = new ChoiceBox<>(vClass);
                 break;
             }
-            case ("color"): {
+            case COLOR: {
                 valueControl = new ColorPicker();
                 break;
             }
-            case ("speed"): {
+            case SPEED: {
                 valueControl = new TextField();
                 ((TextField) valueControl).promptTextProperty().set("m/s");
                 break;
             }
         }
         this.getChildren().setAll(typeChoiceBox, operatorChoiceBox, valueControl);
-        operatorChoiceBox.setItems(FilterType.getOperators(type));
+        operatorChoiceBox.getItems().setAll(FilterType.getOperators(type));
     }
 
-    public FilterRequest<?> getFilterRequest() {
+    public FilterRequest getFilterRequest() {
         // Check for invalid params first
-        if (!handleUserInput()) throw new InvalidParameterException();
+        if (!handleUserInput()) return null;
 
         // Prepare FilterRequest params
         Object value; // Can be String, Color, Integer
-        FilterType type = FilterType.getTypeByValue(typeChoiceBox.getValue());
-        FilterOperator operator = FilterOperator.getOperatorByValue(operatorChoiceBox.getValue());
+        FilterType type = typeChoiceBox.getValue();
+        FilterOperator operator = operatorChoiceBox.getValue();
 
         // Cast the value
         if (valueControl instanceof ColorPicker) {
@@ -83,15 +79,15 @@ public class FilterRowView extends HBox {
         }
         else {
             String val = ((TextField) valueControl).getText();
-            value = Integer.parseInt(val);
+            value = Double.parseDouble(val);
         }
 
-        return new FilterRequest<>(type, operator, value);
+        return new FilterRequest(type, operator, value);
     }
 
     private boolean handleUserInput() {
         // Type & Operator Validation
-        if (typeChoiceBox.getValue().isEmpty() || operatorChoiceBox.getValue().isEmpty()) {
+        if (typeChoiceBox.getValue() == null || operatorChoiceBox.getValue() == null) {
             DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error", "Invalid filter type or operator. Make sure all fields are initialized correctly!");
             return false;
         }

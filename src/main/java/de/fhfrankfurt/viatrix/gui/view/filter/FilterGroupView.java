@@ -21,9 +21,9 @@ public class FilterGroupView extends VBox {
 
     public FilterGroupView() {
         this.addFilterButton = new Button("Add Filter");
-        this.deleteFilterButton = new Button("Delete Last");
-        this.addFilterButton.setOnAction(actionEvent -> addFilterRow());
-        this.deleteFilterButton.setOnAction(actionEvent -> deleteFilterRow());
+        this.deleteFilterButton = new Button("Remove Last");
+        this.addFilterButton.setOnAction(_ -> addFilterRow());
+        this.deleteFilterButton.setOnAction(_ -> deleteFilterRow());
         this.buttonContainer.getChildren().setAll(deleteFilterButton, addFilterButton);
         this.buttonContainer.setSpacing(12);
         this.buttonContainer.setPadding(new Insets(0, 0, 6, 0));
@@ -54,6 +54,7 @@ public class FilterGroupView extends VBox {
         FilterGroup group = new FilterGroup();
         for (FilterRowView filterRow : filterRows) {
             FilterRequest request = filterRow.getFilterRequest();
+            if (request == null) continue;
             group.addRequest(request);
         }
         return group;

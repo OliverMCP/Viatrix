@@ -1,11 +1,11 @@
 package de.fhfrankfurt.viatrix.filter.model;
 
-public class FilterRequest<T> {
+public class FilterRequest {
     private FilterType type;
     private FilterOperator operator;
-    private T value;
+    private Object value;
 
-    public FilterRequest(FilterType type, FilterOperator operator, T value) {
+    public FilterRequest(FilterType type, FilterOperator operator, Object value) {
         this.type = type;
         this.operator = operator;
         this.value = value;
@@ -27,11 +27,11 @@ public class FilterRequest<T> {
         this.operator = operator;
     }
 
-    public T getValue() {
+    public Object getValue() {
         return value;
     }
 
-    public void setValue(T value) {
+    public void setValue(Object value) {
         this.value = value;
     }
 }
