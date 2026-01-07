@@ -89,7 +89,7 @@
                     </TitledPane>
                     <TitledPane fx:id="editTrafficLightPane" animated="false" prefHeight="200.0" prefWidth="450.0"
                                 text="Edit Traffic Light">
-                        <Label text="Traffic Light Editor Coming Soon!"/>
+                        <fx:include source="edit-traffic-light-view.fxml" />
                     </TitledPane>
                     <TitledPane fx:id="filterPane" animated="false" prefHeight="200.0" prefWidth="450.0"
                     text="Filter">

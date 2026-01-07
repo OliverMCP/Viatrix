@@ -33,7 +33,7 @@ import java.util.logging.Logger;
  * which will also control the wrapper and call the most methods of this class.</p>
  *
  * @author Oliver
- */
+ * /
 public class TraasWrapper {
     /*
     TODO:
@@ -784,6 +784,11 @@ public class TraasWrapper {
         return trafficLights;
     }
 
+    public List<String> getTrafficLightIds() throws Exception {
+        List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
+        return tlIds;
+    }
+
 
     public List<JunctionDTO> getJunctionList() throws Exception {
         // Get all junctionIDs
@@ -883,6 +888,15 @@ public class TraasWrapper {
 
         logger.info("Traffic light program set successfully.");
     }
+
+    /// debugTrafficLights() Zum Testen eingefügt
+    public void debugTrafficLights() throws Exception {
+        List<String> ids = (SumoStringList) connection.do_job_get(
+                Trafficlight.getIDList()
+        );
+
+        System.out.println(">>> SUMO TrafficLight IDs = " + ids);
+    }/// Zum Testen eingefügt
 
     /**
      * This method gets all lanes of the current simulation.

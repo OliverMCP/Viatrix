@@ -3,6 +3,10 @@ package de.fhfrankfurt.viatrix.core.simulation;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
 import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
+import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.gui.controller.SimulationControlView;
+import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.beans.property.DoubleProperty;
@@ -127,6 +131,7 @@ public class SimulationManager {
     public void loadSimulation(File file) {
         try {
             wrapper.loadSimulation(file, "8813");
+            wrapper.debugTrafficLights();    //Zum Testen hinzugefügt
         }
         catch (Exception ex) {
             Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
@@ -201,7 +206,6 @@ public class SimulationManager {
             // Poll Data
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
-//            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
@@ -261,12 +265,12 @@ public class SimulationManager {
         try {
             // Do TimeStep to enforce vehicle instantiation in SUMO
             wrapper.doTimeStep();
+            
             // Initialize lanes in simulation state first
             simulationState.getLanes().setAll(wrapper.getLaneList());
             simulationState.getJunctions().setAll(wrapper.getJunctionList());
             simulationState.getVehicles().setAll(wrapper.getVehicleList());
             simulationState.setTrafficLights(wrapper.getTrafficLightList());
-
         }
         catch (Exception e) {
             logger.log(Level.SEVERE, e.getMessage());

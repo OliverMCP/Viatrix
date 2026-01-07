@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane fx:id="EditTLSVAnchorPane" prefHeight="400.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.EditTrafficLightController">
+    <children>
+        <GridPane fx:id="EditTLSVGridPane" hgap="6.0" layoutY="62.0" prefHeight="269.0" prefWidth="400.0" vgap="6.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="191.0" minWidth="10.0" prefWidth="117.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="321.00000762939453" minWidth="10.0" prefWidth="277.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="259.40001525878904" minHeight="10.0" prefHeight="121.6" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <ListView fx:id="editTLSVListView" prefHeight="86.0" prefWidth="104.0" />
+                <ListView fx:id="editTLSVListView1" prefHeight="260.0" prefWidth="309.0" GridPane.columnIndex="1" />
+            </children>
+        </GridPane>
+        <ChoiceBox fx:id="editTLSVChoiceBox" layoutX="14.0" layoutY="14.0" prefWidth="150.0" />
+        <Button fx:id="editTLSVButton" layoutX="360.0" layoutY="348.0" mnemonicParsing="false" text="Button" AnchorPane.rightAnchor="12.0" />
+    </children>
+</AnchorPane>
