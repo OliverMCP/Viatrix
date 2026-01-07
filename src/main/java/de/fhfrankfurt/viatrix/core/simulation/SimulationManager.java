@@ -5,7 +5,6 @@ import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
-import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -174,8 +173,8 @@ public class SimulationManager {
                 long sleepTime = (long) finalStepLength - deltaTime;
 
                 // Optional: Log the duration of each time step for performance monitoring
-                // logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
-                // logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
+                logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
+                logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
 
                 if (sleepTime > 0) {
                     try {
@@ -190,6 +189,7 @@ public class SimulationManager {
                 }
             }
         });
+        simulationThread.setPriority(Thread.MAX_PRIORITY);
         simulationThread.start();
     }
 
@@ -201,14 +201,14 @@ public class SimulationManager {
             // Poll Data
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
-            wrapper.updateVehicleStats(simulationState.getVehicles());
+//            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
 
             // Update Time
             double time = wrapper.getTimeInSeconds();
-            Platform.runLater(() -> timeProperty.set(time));
+            javafx.application.Platform.runLater(() -> timeProperty.set(time));
 
         }
         catch (Exception e) {

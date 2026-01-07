@@ -691,11 +691,12 @@ public class TraasWrapper {
         logger.info("Getting vehicle type IDs");
 
         try {
-            return (SumoStringList) connection.do_job_get(Vehicletype.getIDList());
+            List<String> typeIDs = (SumoStringList) connection.do_job_get(Vehicletype.getIDList());
+            return typeIDs.stream().filter(id -> id.contains("@")).toList();
+
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Could not retrieve vehicle type IDs.", ex);
         }
-
         return null;
     }
 
