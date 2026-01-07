@@ -1,9 +1,10 @@
-package de.fhfrankfurt.viatrix.gui.view;
+package de.fhfrankfurt.viatrix.gui.view.map;
 
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+
 import java.util.ArrayList;
 import java.util.List;
 

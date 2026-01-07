@@ -6,7 +6,6 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import de.tudresden.sumo.cmd.Simulation;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -14,7 +13,6 @@ import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -147,10 +145,14 @@ public class VehicleInjectionController {
                 if (createRandomRoute) {
                     newVehicle.setRouteId(vehicleId);
                     wrapper.assignNewRandomRoute(newVehicle);
-
                 }
-                wrapper.injectVehicle(newVehicle);
+                else {
+                    wrapper.injectVehicle(newVehicle);
+                }
                 state.addVehicle(newVehicle);
+                wrapper.injectVehicle(newVehicle);
+
+
 
                 // Increment vehicle id to avoid redundant ids/errors
                 vehicleId = incrementVehicleId(vehicleId);

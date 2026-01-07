@@ -22,7 +22,9 @@ module de.fhfrankfurt.viatrix {
     exports de.fhfrankfurt.viatrix.core.models.vehicle;
     exports de.fhfrankfurt.viatrix.core.simulation;
     exports de.fhfrankfurt.viatrix.gui.controller;
-    exports de.fhfrankfurt.viatrix.gui.view;
+    exports de.fhfrankfurt.viatrix.gui.view.map;
+    exports de.fhfrankfurt.viatrix.gui.view.filter;
     exports de.fhfrankfurt.viatrix.utils;
     opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;
+
 }

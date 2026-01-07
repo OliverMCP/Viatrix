@@ -1,6 +1,11 @@
 package de.fhfrankfurt.viatrix.core.models.vehicle;
 
 import de.tudresden.sumo.objects.SumoPosition2D;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.paint.Color;
 
 /**
@@ -23,11 +28,6 @@ import javafx.scene.paint.Color;
  *     .setSpeed(13.9);
  * </pre>
  *
- * Note: some convenience setters such as {@link #setX(double)} and {@link #setY(double)}
- * operate on the {@link SumoPosition2D} stored in {@link #position} and will throw
- * a {@code NullPointerException} if {@code position} has not been initialized
- * via {@link #setPosition(SumoPosition2D)}.
- *
  * @author Oliver
  */
 public class VehicleDTO {
@@ -44,13 +44,14 @@ public class VehicleDTO {
     private String depart;
 
     /** Current or planned speed for the vehicle (m/s). */
-    private double speed;
+    private DoubleProperty speed = new SimpleDoubleProperty();
 
     /** Current 2D position of the vehicle in the simulation. */
-    private SumoPosition2D position;
+    private DoubleProperty x = new SimpleDoubleProperty();
+    private DoubleProperty y = new SimpleDoubleProperty();
 
     /** Identifier of the lane the vehicle is currently on. */
-    private String laneId;
+    private StringProperty laneId = new SimpleStringProperty();
 
     /** Longitudinal position along the lane (meters). */
     private double lanePos;
@@ -59,7 +60,7 @@ public class VehicleDTO {
     private double angle;
 
     /** Visual color used for rendering the vehicle. */
-    private Color color;
+    private Color color = Color.WHITE;
 
     private VehicleStats stats;
 
@@ -163,7 +164,7 @@ public class VehicleDTO {
      * @return this VehicleRecord (fluent)
      */
     public VehicleDTO setSpeed(double speed) {
-        this.speed = speed;
+        this.speed.set(speed);
         return this;
     }
 
@@ -173,7 +174,11 @@ public class VehicleDTO {
      * @return speed in m/s
      */
     public double getSpeed() {
-        return speed;
+        return speed.getValue();
+    }
+
+    public ObservableValue<String> speedProperty() {
+        return speed.asString();
     }
 
     /**
@@ -183,56 +188,52 @@ public class VehicleDTO {
      * @return this VehicleRecord (fluent)
      */
     public VehicleDTO setPosition(SumoPosition2D position) {
-        this.position = position;
+        x.set(position.x);
+        y.set(position.y);
         return this;
     }
 
     /**
-     * Get the current 2D position object for this vehicle.
-     *
-     * @return position object or {@code null} if not set
-     */
-    public SumoPosition2D getPosition() {
-        return position;
-    }
-
-    /**
-     * Set the X coordinate of the stored {@link #position}.
+     * Set the X coordinate of the vehicle.
      *
      * @param x new X coordinate
      * @return this VehicleRecord (fluent)
      * @throws NullPointerException if {@code position} is {@code null}
      */
     public VehicleDTO setX(double x) {
-        this.position.x = x;
+        this.x.set(x);
         return this;
     }
 
     /**
-     * Get the X coordinate of the stored {@link #position}.
+     * Get the X coordinate of the vehicle.
      *
      * @return X coordinate
      * @throws NullPointerException if {@code position} is {@code null}
      */
     public double getX() {
-        if (this.position == null) return 0;
-        return this.position.x;
+        if (this.x == null) return 0;
+        return x.getValue();
+    }
+
+    public ObservableValue<String> xProperty() {
+        return x.asString();
     }
 
     /**
-     * Set the Y coordinate of the stored {@link #position}.
+     * Set the Y coordinate of the vehicle.
      *
      * @param y new Y coordinate
      * @return this VehicleRecord (fluent)
      * @throws NullPointerException if {@code position} is {@code null}
      */
     public VehicleDTO setY(double y) {
-        this.position.y = y;
+        this.y.set(y);
         return this;
     }
 
     /**
-     * Get the Y coordinate of the stored {@link #position}.
+     * Get the Y coordinate of the vehicle.
      *
      * @return Y coordinate
      * @throws NullPointerException if {@code position} is {@code null}
@@ -240,8 +241,12 @@ public class VehicleDTO {
     public double getY() {
         // Return 0 if position is not set to avoid race conditions,
         // Sometimes vehicles are created without position initially, and the thread wants to read it (e.g. for rendering)
-        if (this.position == null) return 0;
-        return this.position.y;
+        if (this.y == null) return 0;
+        return y.getValue();
+    }
+
+    public ObservableValue<String> yProperty() {
+        return y.asString();
     }
 
     /**
@@ -271,7 +276,7 @@ public class VehicleDTO {
      * @return this VehicleRecord (fluent)
      */
     public VehicleDTO setLaneId(String laneId) {
-        this.laneId = laneId;
+        this.laneId.set(laneId);
         return this;
     }
 
@@ -281,6 +286,10 @@ public class VehicleDTO {
      * @return lane id or {@code null} if not set
      */
     public String getLaneId() {
+        return laneId.getValue();
+    }
+
+    public StringProperty laneProperty() {
         return laneId;
     }
 
