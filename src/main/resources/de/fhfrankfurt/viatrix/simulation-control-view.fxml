@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.effect.*?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-
-<BorderPane prefHeight="70.0" prefWidth="600" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.SimulationControlView">
+<BorderPane prefHeight="70.0" prefWidth="903.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.PlaybackController">
    <left>
        <GridPane hgap="12.0" prefHeight="70.0" prefWidth="600">
            <columnConstraints>
@@ -66,16 +65,21 @@
        </GridPane>
    </left>
    <right>
-       <VBox alignment="TOP_CENTER" spacing="6.0">
+       <VBox alignment="TOP_CENTER">
            <padding>
                <Insets right="12.0" />
            </padding>
-           <Label text="View:">
+           <Label alignment="TOP_CENTER" text="View:">
             <padding>
-                <Insets top="12.0" />
+                <Insets bottom="6.0" top="6.0" />
             </padding>
            </Label>
-           <ComboBox fx:id="viewCombo" onAction="#changeView" prefWidth="150.0" promptText="2D" visibleRowCount="2" />
+         <HBox spacing="1.0">
+            <children>
+                 <ComboBox fx:id="viewCombo" onAction="#changeView" prefHeight="30.0" promptText="2D" style="-fx-background-radius: 30 0 0 30;" visibleRowCount="2" />
+               <Button mnemonicParsing="false" onAction="#fitToView" prefHeight="30.0" style="-fx-background-radius: 0 30 30 0;" text="Fit to View" />
+            </children>
+         </HBox>
        </VBox>
    </right>
    <bottom>

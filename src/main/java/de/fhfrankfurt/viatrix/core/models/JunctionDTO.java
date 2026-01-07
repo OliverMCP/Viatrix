@@ -1,6 +1,7 @@
 package de.fhfrankfurt.viatrix.core.models;
 
-        import de.tudresden.sumo.objects.SumoPosition2D;
+import de.tudresden.sumo.objects.SumoGeometry;
+import de.tudresden.sumo.objects.SumoPosition2D;
 
         /**
          * This class represents a junction record, which contains information about a specific junction.
@@ -29,15 +30,20 @@ package de.fhfrankfurt.viatrix.core.models;
             /** The position of the junction. */
             private SumoPosition2D position;
 
+            /** The shape of the junction**/
+            private SumoGeometry shape;
+
             /**
              * Constructs a new JunctionRecord with the specified identifier and position.
              *
-             * @param id The unique identifier for the junction.
+             * @param id       The unique identifier for the junction.
              * @param position The position of the junction.
+             * @param shape    The shape of the junction
              */
-            public JunctionDTO(String id, SumoPosition2D position) {
+            public JunctionDTO(String id, SumoPosition2D position, SumoGeometry shape) {
                 this.id = id;
                 this.position = position;
+                this.shape = shape;
             }
 
             /**
@@ -74,5 +80,22 @@ package de.fhfrankfurt.viatrix.core.models;
              */
             public void setPosition(SumoPosition2D position) {
                 this.position = position;
+            }
+
+            /**
+             * Get the shape of the junction as an array of type double.
+             * The double stores x and y coordinates repeatedly and can be
+             * used to render a Polygon in JavaFX.
+             * @return the shape of the junction as double-array storing x and y coordinates.
+             */
+            public double[] getShape() {
+                int size = shape.coords.size();
+                double[] result = new double[size * 2]; // // For each cord we need to store x and y
+                for (int i = 0; i < size; i++) {
+                    SumoPosition2D pos = shape.coords.get(i);
+                    result[i*2] = pos.x;
+                    result[i*2+1] = pos.y;
+                }
+                return result;
             }
         }
