@@ -6,48 +6,31 @@ import de.fhfrankfurt.viatrix.filter.model.FilterRequest;
 import de.fhfrankfurt.viatrix.filter.model.FilterType;
 import de.fhfrankfurt.viatrix.filter.strategy.*;
 
-import java.security.InvalidParameterException;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
 public class FilterPredicateFactory {
+    private static final Map<FilterType, FilterStrategy> strategies = Map.of(
+            FilterType.VTYPE, new VTypeFilter(),
+            FilterType.VCLASS, new VClassFilter(),
+            FilterType.COLOR, new ColorFilter(),
+            FilterType.SPEED, new SpeedFilter()
+    );
 
     public static Predicate<VehicleDTO> createPredicate(List<FilterGroup> filterGroups) {
-        Predicate<VehicleDTO> combinedGroups = vehicleDTO -> true;
 
+        Predicate<VehicleDTO> combinedGroups = vehicleDTO -> false;
         for (FilterGroup group : filterGroups) {
+
             Predicate<VehicleDTO> combinedRequests = vehicleDTO -> true;
+            for (FilterRequest request : group.getRequestList()) {
 
-            for (FilterRequest<?> request : group.getRequestList()) {
-                Predicate<VehicleDTO> newPredicate;
-                FilterStrategy filterStrategy;
-
-                switch (request.getType()) {
-                    case FilterType.COLOR: {
-                        filterStrategy = new ColorFilter();
-                        newPredicate = filterStrategy.buildFilter(request.getOperator(), request.getValue());
-                        break;
-                    }
-                    case FilterType.SPEED: {
-                        filterStrategy = new SpeedFilter();
-                        newPredicate = filterStrategy.buildFilter(request.getOperator(), request.getValue());
-                        break;
-                    }
-                    case FilterType.VCLASS: {
-                        filterStrategy = new VClassFilter();
-                        newPredicate = filterStrategy.buildFilter(request.getOperator(), request.getValue());
-                        break;
-                    }
-                    case FilterType.VTYPE: {
-                        filterStrategy = new VTypeFilter();
-                        newPredicate = filterStrategy.buildFilter(request.getOperator(), request.getValue());
-                        break;
-                    }
-                    default: throw new InvalidParameterException("Invalid Parameter. Make sure FilterType is never null");
-                }
-
+                FilterStrategy filterStrategy = strategies.get(request.getType());
+                Predicate<VehicleDTO> newPredicate = filterStrategy.buildFilter(request.getOperator(), request.getValue());
                 combinedRequests = combinedRequests.and(newPredicate);
             }
+
             combinedGroups = combinedGroups.or(combinedRequests);
         }
 

@@ -44,8 +44,7 @@ public class FilterRowView extends HBox {
                 break;
             }
             case VCLASS: {
-                ObservableList<String> vClass = javafx.collections.FXCollections.observableArrayList();
-                vClass.addAll(VehicleClass.toStringList());
+                ObservableList<String> vClass = VehicleClass.toObservableList();
                 valueControl = new ChoiceBox<>(vClass);
                 break;
             }
@@ -63,9 +62,9 @@ public class FilterRowView extends HBox {
         operatorChoiceBox.getItems().setAll(FilterType.getOperators(type));
     }
 
-    public FilterRequest<?> getFilterRequest() {
+    public FilterRequest getFilterRequest() {
         // Check for invalid params first
-        if (!handleUserInput()) throw new InvalidParameterException();
+        if (!handleUserInput()) return null;
 
         // Prepare FilterRequest params
         Object value; // Can be String, Color, Integer
@@ -80,10 +79,10 @@ public class FilterRowView extends HBox {
         }
         else {
             String val = ((TextField) valueControl).getText();
-            value = Integer.parseInt(val);
+            value = Double.parseDouble(val);
         }
 
-        return new FilterRequest<>(type, operator, value);
+        return new FilterRequest(type, operator, value);
     }
 
     private boolean handleUserInput() {

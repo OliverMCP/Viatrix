@@ -1,5 +1,9 @@
 package de.fhfrankfurt.viatrix.gui.view.filter;
 
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
+import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
+import de.fhfrankfurt.viatrix.filter.factory.FilterPredicateFactory;
+import de.fhfrankfurt.viatrix.filter.model.FilterGroup;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -8,31 +12,48 @@ import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.logging.Logger;
 
 public class FilterView extends VBox {
+    private final Logger logger = Logger.getLogger(this.getClass().getName());
+
     private final List<FilterGroupView> filterGroupViews = new ArrayList<>();
 
     private final HBox buttonContainer;
-    private final Button addFilterGroupButton, removeFilterGroupButton, applyFiltersButton;
 
     public FilterView() {
-        this.addFilterGroupButton = new Button("Add Group");
-        this.removeFilterGroupButton = new Button("Remove Last");
-        this.applyFiltersButton = new Button("Apply");
+        // Create Buttons
+        Button addFilterGroupButton = new Button("Add Group");
+        Button removeFilterGroupButton = new Button("Remove Last");
+        Button applyFiltersButton = new Button("Apply");
+
+        // Style button-container
         this.buttonContainer = new HBox(addFilterGroupButton, removeFilterGroupButton, applyFiltersButton);
-        this.buttonContainer.setSpacing(12.0);
-        this.buttonContainer.setPadding(new Insets(6,0,0,0));
-        this.setPadding(new Insets(6));
-        this.buttonContainer.setPrefWidth(getBoundsInParent().getWidth());
         this.buttonContainer.setAlignment(Pos.TOP_RIGHT);
+        this.buttonContainer.setPrefWidth(getBoundsInParent().getWidth());
+        this.buttonContainer.setPadding(new Insets(6,0,0,0));
+        this.buttonContainer.setSpacing(12.0);
+
+        // Add buttons and set padding
         this.getChildren().addAll(buttonContainer);
-        addFilterGroupButton.setOnAction(actionEvent -> addFilterGroup());
-        removeFilterGroupButton.setOnAction(actionEvent -> removeFilterGroup());
-        applyFiltersButton.setOnAction(actionEvent -> applyFilters());
+        this.setPadding(new Insets(6));
+
+        // Define ActionEvents for buttons
+        addFilterGroupButton.setOnAction(_ -> addFilterGroup());
+        removeFilterGroupButton.setOnAction(_ -> removeFilterGroup());
+        applyFiltersButton.setOnAction(_ -> applyFilters());
     }
 
     private void applyFilters() {
-        // TODO
+        logger.info("Applying filters...");
+
+        List<FilterGroup> allFilterGroups = new ArrayList<>();
+        for (FilterGroupView groupView : filterGroupViews) {
+            allFilterGroups.add(groupView.getFilterGroup());
+        }
+        Predicate<VehicleDTO> combinedFilter = FilterPredicateFactory.createPredicate(allFilterGroups);
+        SimulationManager.getInstance().getMapView().setVehicleFilterPredicate(combinedFilter);
     }
 
     private void removeFilterGroup() {

@@ -54,6 +54,7 @@ public class FilterGroupView extends VBox {
         FilterGroup group = new FilterGroup();
         for (FilterRowView filterRow : filterRows) {
             FilterRequest request = filterRow.getFilterRequest();
+            if (request == null) continue;
             group.addRequest(request);
         }
         return group;

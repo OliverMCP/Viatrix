@@ -60,7 +60,7 @@ public class VehicleDTO {
     private double angle;
 
     /** Visual color used for rendering the vehicle. */
-    private Color color;
+    private Color color = Color.WHITE;
 
     private VehicleStats stats;
 

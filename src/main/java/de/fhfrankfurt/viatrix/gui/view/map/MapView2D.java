@@ -20,6 +20,7 @@ import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
@@ -38,6 +39,7 @@ public class MapView2D extends Pane {
     private final List<JunctionView> junctionViews = new ArrayList<>();
     private final Group mapGroup = new Group();
 
+    private Predicate<VehicleDTO> vehicleFilterPredicate = _ -> true;
 
     // For user controls
     private final Translate translate = new Translate();
@@ -55,10 +57,6 @@ public class MapView2D extends Pane {
      * @param state the current simulation state containing laneViews and vehicleViews
      */
     public MapView2D(SimulationState state) {
-
-        // CSS Background colors
-        //setStyle("-fx-background-color: #31363F;"); // dark gray
-        //setStyle("-fx-background-color: #EEEEEE;");
 
         scale.setY(-1); // invert Y axis for typical map coordinates
         mapGroup.getTransforms().addAll(translate, scale);
@@ -115,19 +113,25 @@ public class MapView2D extends Pane {
             fitToContent();
         }
 
-        if (vehicleViews.isEmpty()) {
-            for (VehicleDTO vehicleDTO : allVehicles) {
-                VehicleView vehicleView = new VehicleView(vehicleDTO);
-                vehicleViews.add(vehicleView);
-                mapGroup.getChildren().add(vehicleView);
-            }
-            return;
-        }
+//        if (vehicleViews.isEmpty()) {
+//            for (VehicleDTO vehicleDTO : allVehicles) {
+//                VehicleView vehicleView = new VehicleView(vehicleDTO);
+//                vehicleViews.add(vehicleView);
+//                mapGroup.getChildren().add(vehicleView);
+//            }
+//            return;
+//        }
+
+
+        // Get filtered vehicles
+        List<VehicleDTO> filteredVehicles = state.getVehicles().stream().filter(vehicleFilterPredicate).toList();
+
 
         // Remove vehicleViews that are no longer present in the simulation state
         vehicleViews.removeIf(v -> {
             boolean remove = state.getVehicles().stream()
-                    .noneMatch(rec -> rec.getId().equals(v.getVehicle().getId()));
+                    .noneMatch(dto -> dto.getId().equals(v.getVehicle().getId()))
+                    || !vehicleFilterPredicate.test(v.getVehicle());;
             if (remove) {
                 mapGroup.getChildren().remove(v);
             }
@@ -139,26 +143,28 @@ public class MapView2D extends Pane {
                 .collect(Collectors.toMap(v -> v.getVehicle().getId(), v -> v));
 
         // Update existing vehicleViews and add new ones
-        for (VehicleDTO vehicleDTO : state.getVehicles()) {
-            VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
+        for (VehicleDTO vehicleDTO : filteredVehicles) {
+
 
             // Removed arrived vehicleViews from the view
-            if (vehicleDTO.isArrived()) {
-                mapGroup.getChildren().remove(vehicleView);
-                vehicleViews.remove(vehicleView);
-                continue;
-            }
+            if (vehicleDTO.isArrived()) continue;
+            VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
+//            if (vehicleDTO.isArrived()) {
+//                mapGroup.getChildren().remove(vehicleView);
+//                vehicleViews.remove(vehicleView);
+//                continue;
+//            }
 
             // Update vehicle if it already exists
             if (vehicleView != null) {
                 vehicleView.update(vehicleDTO);
                 continue;
+            } else {
+                // Else add new vehicle
+                VehicleView newVehicle = new VehicleView(vehicleDTO);
+                vehicleViews.add(newVehicle);
+                mapGroup.getChildren().add(newVehicle);
             }
-
-            // Else add new vehicle
-            VehicleView newVehicle = new VehicleView(vehicleDTO);
-            vehicleViews.add(newVehicle);
-            mapGroup.getChildren().add(newVehicle);
         }
     }
 
@@ -268,4 +274,14 @@ public class MapView2D extends Pane {
         });
     }
 
+    /**
+     * Sets the predicate to filter the vehicles and forces a rebuild to update the map.
+     * This Method is called by the FilterView after applying filters.
+     *
+     * @param vehicleFilter the predicate containing the filter logic.
+     */
+    public void setVehicleFilterPredicate(Predicate<VehicleDTO> vehicleFilter) {
+        this.vehicleFilterPredicate = vehicleFilter;
+        buildView();
+    }
 }

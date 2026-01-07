@@ -11,7 +11,7 @@ public class ColorFilter implements FilterStrategy {
     @Override
     public Predicate<VehicleDTO> buildFilter(FilterOperator operator, Object color) {
         return operator.getValue().equals("==")
-                ? vehicleDTO -> vehicleDTO.getColor() == color
-                : vehicleDTO -> vehicleDTO.getColor() != color;
+                ? vehicleDTO -> vehicleDTO.getColor().equals(color)
+                : vehicleDTO -> !vehicleDTO.getColor().equals(color);
     }
 }
