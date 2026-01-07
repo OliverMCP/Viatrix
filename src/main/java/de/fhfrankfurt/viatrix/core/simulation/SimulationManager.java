@@ -265,6 +265,7 @@ public class SimulationManager {
             simulationState.getLanes().setAll(wrapper.getLaneList());
             simulationState.getJunctions().setAll(wrapper.getJunctionList());
             simulationState.getVehicles().setAll(wrapper.getVehicleList());
+            simulationState.setTrafficLights(wrapper.getTrafficLightList());
 
         }
         catch (Exception e) {
