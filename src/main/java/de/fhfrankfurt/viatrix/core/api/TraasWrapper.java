@@ -33,7 +33,7 @@ import java.util.logging.Logger;
  * which will also control the wrapper and call the most methods of this class.</p>
  *
  * @author Oliver
- * /
+ */
 public class TraasWrapper {
     /*
     TODO:

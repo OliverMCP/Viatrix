@@ -108,7 +108,7 @@ public class AnalyticsController {
      */
     private void updateCharts() {
         try {
-            List<VehicleDTO> vehicles = wrapper.getVehicleList();
+            List<VehicleDTO> vehicles = manager.getSimulationState().getVehicles();
             if (vehicles.isEmpty()) return;
 
             AnalyticsResult result = analyticsService.calculateAnalytics(vehicles);
@@ -154,7 +154,7 @@ public class AnalyticsController {
         int height = (int) chart.getHeight();
 
         // Debug – sehr wichtig
-        System.out.println(chart.getId() + " size = " + width + "x" + height);
+//        System.out.println(chart.getId() + " size = " + width + "x" + height);
 
         if (width <= 0 || height <= 0) {
             System.err.println("Chart has no size yet, snapshot aborted");
@@ -170,7 +170,7 @@ public class AnalyticsController {
     public void exportChartsAsPDF(String fileName) {
         Platform.runLater(() -> {
 
-            // ✅ BONUS: Nur exportieren, wenn mindestens ein Chart Daten hat
+            // Nur exportieren, wenn mindestens ein Chart Daten hat
             if (emissionsSeries.getData().isEmpty()
                     && speedSeries.getData().isEmpty()
                     && consumptionSeries.getData().isEmpty()) {

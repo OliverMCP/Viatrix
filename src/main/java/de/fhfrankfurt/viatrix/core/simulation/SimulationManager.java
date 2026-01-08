@@ -3,10 +3,6 @@ package de.fhfrankfurt.viatrix.core.simulation;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
 import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
-import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.gui.controller.SimulationControlView;
-import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.beans.property.DoubleProperty;
@@ -206,6 +202,7 @@ public class SimulationManager {
             // Poll Data
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
+            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
