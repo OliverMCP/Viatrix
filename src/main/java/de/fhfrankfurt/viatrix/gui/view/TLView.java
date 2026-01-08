@@ -43,13 +43,7 @@ public class TLView extends Group {  // Group, not ImageView!
         // 2. Create a circle for each lane position
         // Each circle represents one controlled lane
         for (SumoPosition2D position : lanePositions) {
-            Circle circle = new Circle();  // Create new circle for this lane
-            circle.setCenterX(position.getX());  // Set X coordinate from position
-            circle.setCenterY(position.getY());  // Set Y coordinate from position
-            circle.setRadius(3.0);  // Small radius for lane indicators
-            circle.setStroke(Color.BLACK);  // Black border around circle
-            circle.setStrokeWidth(0.5);  // Thin border width
-            circle.setFill(Color.GRAY);  // Initial color (before phase is known)
+            Circle circle = getCircle(position);
 
             // Store reference for later updates and add to visual group
             laneCircles.add(circle);
@@ -63,8 +57,8 @@ public class TLView extends Group {  // Group, not ImageView!
 
             Circle trafficLightCircle = new Circle();  // Circle for traffic light itself
             SumoPosition2D junctionPos = trafficLightDTO.getJunction().getPosition();
-            trafficLightCircle.setCenterX(junctionPos.getX());  // Junction X position
-            trafficLightCircle.setCenterY(junctionPos.getY());  // Junction Y position
+            trafficLightCircle.setCenterX(junctionPos.x);  // Junction X position
+            trafficLightCircle.setCenterY(junctionPos.y);  // Junction Y position
             trafficLightCircle.setRadius(5.0);  // Larger radius for traffic light
             trafficLightCircle.setStroke(Color.BLACK);  // Black border
             trafficLightCircle.setStrokeWidth(1.0);  // Thicker border than lane circles
@@ -76,6 +70,17 @@ public class TLView extends Group {  // Group, not ImageView!
 
         // 4. Set initial colors based on current phase
         update();  // Apply current phase colors
+    }
+
+    private static Circle getCircle(SumoPosition2D position) {
+        Circle circle = new Circle();  // Create new circle for this lane
+        circle.setCenterX(position.x);  // Set X coordinate from position
+        circle.setCenterY(position.y);  // Set Y coordinate from position
+        circle.setRadius(3.0);  // Small radius for lane indicators
+        circle.setStroke(Color.BLACK);  // Black border around circle
+        circle.setStrokeWidth(0.5);  // Thin border width
+        circle.setFill(Color.GRAY);  // Initial color (before phase is known)
+        return circle;
     }
 
     /**
