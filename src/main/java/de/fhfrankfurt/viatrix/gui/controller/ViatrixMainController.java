@@ -11,11 +11,15 @@ import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import de.fhfrankfurt.viatrix.gui.view.filter.FilterView;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.Accordion;
+import javafx.scene.control.Alert;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.TitledPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
@@ -33,7 +37,7 @@ public class ViatrixMainController {
     private final Logger logger = Logger.getLogger(ViatrixMainController.class.getName());
 
     @FXML
-    public TitledPane filterPane;
+    private AnalyticsController analyticsController;
 
     @FXML
     private BorderPane mainBorderPane;
@@ -85,10 +89,31 @@ public class ViatrixMainController {
     public void initialize() throws IOException {
         // Initialization code here
         mainBorderPane.setCenter(manager.getMapView());
-        ScrollPane scrollPane = new ScrollPane();
-        scrollPane.setContent(new FilterView());
-        scrollPane.setFitToWidth(true);
-        this.filterPane.setContent(scrollPane);
+
+        // WICHTIG: AnalyticsController laden
+        try {
+            // Lade die Analytics-FXML
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(getClass().getResource("/de/fhfrankfurt/viatrix/analytics-view.fxml"));
+            Node analyticsContent = loader.load(); // FXML laden
+
+            // Controller holen
+            analyticsController = loader.getController();
+
+            // TitledPane setzen
+            analyticsPane.setContent(analyticsContent);
+
+            // Debug
+            if (analyticsController != null) {
+                System.out.println("AnalyticsController erfolgreich geladen!");
+            } else {
+                System.err.println("AnalyticsController ist NULL!");
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.err.println("Fehler beim Laden der Analytics-FXML: " + e.getMessage());
+        }
     }
 
     public void openSumoConfig() {
@@ -116,17 +141,23 @@ public class ViatrixMainController {
         );
 
         try {
-
             PDFExporter.newDocument(fileName);
             PDFExporter.addVehicles(vehicles);
             //PDFExporter.addLanes(lanes);
             PDFExporter.addTrafficLights(trafficLights);
             PDFExporter.addAnalytics(analyticsResult);
+
+            // WICHTIG: Charts nur exportieren wenn analyticsController existiert
+            if (analyticsController != null) {
+                PDFExporter.addImages(analyticsController.getImages());
+            } else {
+                logger.warning("AnalyticsController is null - cannot export charts");
+            }
+
             PDFExporter.exportDocument();
             logger.info("Analytics report successfully exported as PDF.");
 
         } catch (Exception e) {
-
             logger.log(Level.SEVERE, "Error exporting PDF: " + e.getMessage(), e);
             DialogUtils.showAlert(
                     Alert.AlertType.ERROR,
@@ -138,7 +169,6 @@ public class ViatrixMainController {
     }
 
     public void exportAsCSV() {
-
         List<VehicleDTO> vehicles = state.getVehicles();
         List<LaneDTO> lanes = state.getLanes();
         List<TrafficLightDTO> trafficLights = state.getTrafficLights();
@@ -167,7 +197,6 @@ public class ViatrixMainController {
             logger.info("Analytics data successfully exported as CSV.");
 
         } catch (Exception e) {
-
             logger.log(Level.SEVERE, "Error exporting CSV: " + e.getMessage(), e);
             DialogUtils.showAlert(
                     Alert.AlertType.ERROR,
@@ -177,6 +206,9 @@ public class ViatrixMainController {
             );
         }
     }
+
+    // Rest des Codes bleibt gleich...
+    // showSettings(), playPauseSimulation(), etc.
 
     public void showSettings() {
         DialogUtils.showAlert(Alert.AlertType.NONE, "Settings", null, "Settings dialog is not yet implemented.");
@@ -247,9 +279,11 @@ public class ViatrixMainController {
     public void setThemeNordLight() {
         Application.setUserAgentStylesheet(new NordLight().getUserAgentStylesheet());
     }
+
     public void setThemeNordDark() {
         Application.setUserAgentStylesheet(new NordDark().getUserAgentStylesheet());
     }
+
     public void setThemeDracula() {
         Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
     }
