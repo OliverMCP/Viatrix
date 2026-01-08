@@ -1,10 +1,12 @@
 package de.fhfrankfurt.viatrix.core.models;
 
+import de.tudresden.sumo.objects.SumoPosition2D;
+import de.tudresden.sumo.objects.SumoTLSPhase;
 import de.tudresden.sumo.objects.SumoTLSProgram;
 
-import de.tudresden.sumo.objects.SumoPosition2D;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  * This class represents a traffic light, which is associated with a specific junction
  * and a traffic light program.
@@ -18,9 +20,7 @@ import java.util.List;
  * <p>Methods:</p>
  * <ul>
  *   <li>{@link #getProgram()}: Retrieves the traffic light program.</li>
- *   <li>{@link #setProgram(SumoTLSProgram)}: Updates the traffic light program.</li>
  *   <li>{@link #getJunction()}: Retrieves the junction associated with the traffic light.</li>
- *   <li>{@link #setJunction(JunctionDTO)}: Updates the junction associated with the traffic light.</li>
  * </ul>
  *
  * @author Oliver Priewe
@@ -28,10 +28,14 @@ import java.util.List;
 public class TrafficLightDTO {
 
     /** The junction where the traffic light is located. */
-    private JunctionDTO junction;
+    private final JunctionDTO junction;
 
     /** The traffic light program controlling the light's behavior. */
     private SumoTLSProgram program;
+
+    /** The positions of all lanes that are controlled by the traffic light. */
+    private final List<SumoPosition2D> positions;
+
 
     /**
      * Constructs a new TrafficLight with the specified junction and program.
@@ -39,9 +43,10 @@ public class TrafficLightDTO {
      * @param junction The junction where the traffic light is located.
      * @param program The traffic light program controlling the light's behavior.
      */
-    public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program) {
+    public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program, List<SumoPosition2D> positions) {
         this.junction = junction;
         this.program = program;
+        this.positions = positions;
     }
 
     /**
@@ -63,15 +68,6 @@ public class TrafficLightDTO {
     }
 
     /**
-     * Updates the traffic light program.
-     *
-     * @param program The new traffic light program.
-     */
-    public void setController(SumoTLSProgram program) {
-        this.program = program;
-    }
-
-    /**
      * Retrieves the junction associated with the traffic light.
      *
      * @return The junction as a JunctionRecord object.
@@ -81,32 +77,37 @@ public class TrafficLightDTO {
     }
 
     /**
-     * Updates the junction associated with the traffic light.
+     * Retrieves the current Phase of the SumoTLSProgram.
      *
-     * @param junction The new junction for the traffic light.
+     * @return a String representing the phase of the traffic light.
      */
-    public void setJunction(JunctionDTO junction) {
-        this.junction = junction;
-    }
-
-
     public String getCurrentPhase() {
         int phaseIndex = program.currentPhaseIndex;
         return program.phases.get(phaseIndex).phasedef;
     }
 
-    public List<SumoPosition2D> getControlledLanesPositions() {
-        List<SumoPosition2D> positions = new ArrayList<>();
-        positions.add(new SumoPosition2D(100, 100));
-        positions.add(new SumoPosition2D(120, 100));
+    /**
+     * Retrieves the position of the controlled traffic light lanes.
+     * This method is called by {@link de.fhfrankfurt.viatrix.gui.view.map.TLView} to display
+     * the signal-colors as circle for each controlled lane.
+     *
+     * @return a List of coordinates.
+     */
+    public List<SumoPosition2D> getControlledLanePositions() {
         return positions;
     }
 
+    /**
+     * Retrieves the phases of the current program by the traffic light.
+     *
+     * @return a List of Strings with all phases.
+     */
     public List<String> getAllPhases() {
         List<String> phases = new ArrayList<>();
-        phases.add("GGGrrr");
-        phases.add("yyyrrr");
-        phases.add("rrrGGG");
+        for (SumoTLSPhase phase : program.phases) {
+            phases.add(phase.phasedef);
+        }
+
         return phases;
     }
 }

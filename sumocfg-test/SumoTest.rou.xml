@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<!-- generated on 2025-11-04 13:32:51 by Eclipse SUMO netedit Version 1.24.0
--->
-
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <!-- VTypes -->
-    <vType id="DEFAULT_VEHTYPE" vClass="delivery" color="white"/>
-    <vType id="t_0" color="red"/>
-    <vType id="test"/>
+
+    <!-- VTypes MIT Emissionsklassen -->
+    <vType id="DEFAULT_VEHTYPE" vClass="delivery" color="white" emissionClass="HBEFA3/HDV_D_EU6"/>
+    <vType id="t_0" color="red" emissionClass="HBEFA3/HDV_D_EU6"/>
+    <vType id="test" emissionClass="HBEFA3/PC_G_EU4"/>
+
     <!-- Routes -->
     <route id="r_0" edges="B8C8 C8C9 C9B9 B9B8 B8C8"/>
-    <!-- Vehicles, persons and containers (sorted by depart) -->
-    <trip id="t_0" depart="0.00" from="B8C8" to="B8B9" via="A8B8 B7B8 B8B7"/>
+
+    <!-- Vehicles -->
+    <trip id="t_0" depart="0.00" from="B8C8" to="B8B9" via="A8B8 B7B8 B8B7" type="DEFAULT_VEHTYPE"/>
+
 </routes>

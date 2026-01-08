@@ -330,4 +330,24 @@ public class VehicleType {
     public double getSpeedFactor() {
         return speedFactor;
     }
+
+    /**
+     * Creates a copy of a VehicleType. (Might as well be removed to avoid redundant objects)
+     *
+     * @return the copy of the VehicleType
+     */
+    public VehicleType copy() {
+        VehicleType copy = new VehicleType();
+        copy.setId(this.getId());
+        copy.setVClass(this.getVClass());
+        copy.setLength(this.getLength());
+        copy.setMinGap(this.getMinGap());
+        copy.setMaxSpeed(this.getMaxSpeed());
+        copy.setAccel(this.getAccel());
+        copy.setDecel(this.getDecel());
+        copy.setTau(this.getTau());
+        copy.setSigma(this.getSigma());
+        copy.setSpeedFactor(this.getSpeedFactor());
+        return copy;
+    }
 }

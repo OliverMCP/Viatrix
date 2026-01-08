@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.gui.view;
+package de.fhfrankfurt.viatrix.gui.view.map;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
@@ -19,7 +19,7 @@ import java.util.Objects;
  */
 public class VehicleView extends Circle {
     private final VehicleDTO vehicle;
-
+    private final double stepLength;
     /**
      * Constructs a VehicleView for the given VehicleDTO.
      *
@@ -29,6 +29,7 @@ public class VehicleView extends Circle {
         //super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
         super(vehicle.getX(), vehicle.getY(), 6); // radius 1.6 meters approx
         this.vehicle = vehicle;
+        this.stepLength = SimulationManager.getInstance().getTraasWrapper().getStepLength();
 
         Color color = vehicle.getColor();
         // Set color based on vehicle's color or default to red
@@ -42,10 +43,13 @@ public class VehicleView extends Circle {
      * @param vehicle the VehicleDTO containing the new position and angle
      */
     public void update(VehicleDTO vehicle) {
+        //this.setCenterX(vehicle.getX());
+        //this.setCenterY(vehicle.getY());
+
         // Update position and rotation
         setRotate(-vehicle.getAngle());
         SimulationManager manager = SimulationManager.getInstance();
-        double stepLength = manager.getTraasWrapper().getStepLength();
+
         double playbackSpeed = manager.getPlaybackSpeed();
         int animationDuration = (int) (stepLength / playbackSpeed * 1000);
 
@@ -63,6 +67,8 @@ public class VehicleView extends Circle {
                 )
         );
         timeline.play();
+
+
     }
 
     /**

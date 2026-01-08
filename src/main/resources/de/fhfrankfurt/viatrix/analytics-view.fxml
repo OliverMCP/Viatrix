@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane hbarPolicy="NEVER" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="de.fhfrankfurt.viatrix.gui.controller.AnalyticsController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+    <VBox prefWidth="400" spacing="15">
+        <children>
+            <!-- Emissions LineChart -->
+            <LineChart fx:id="emissionsLineChart" title="Emissions">
+                <xAxis>
+                    <NumberAxis fx:id="emissionsXAxis" label="Time [s]"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="emissionsYAxis" label="Emissions [g]"/>
+                </yAxis>
+            </LineChart>
+
+            <!-- Speed LineChart -->
+            <LineChart fx:id="speedLineChart" title="Vehicle Speed">
+                <xAxis>
+                    <NumberAxis fx:id="speedXAxis" label="Time [s]"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="speedYAxis" label="Speed [m/s]"/>
+                </yAxis>
+            </LineChart>
+
+            <!-- Energy Consumption LineChart -->
+            <LineChart fx:id="consumptionLineChart" title="Energy Consumption">
+                <xAxis>
+                    <NumberAxis fx:id="consumptionXAxis" label="Time [s]"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="consumptionYAxis" label="Consumption"/>
+                </yAxis>
+            </LineChart>
+
+        </children>
+    </VBox>
+</ScrollPane>

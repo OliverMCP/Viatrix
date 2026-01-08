@@ -23,5 +23,9 @@
 hs_err_pid*
 replay_pid*
 /.idea/
+/.idea/workspace.xml
+/.idea/*
+.idea/
+.idea/workspace.xml
+.idea/*
 /target/
-/JavaDoc/

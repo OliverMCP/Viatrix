@@ -7,9 +7,11 @@ module de.fhfrankfurt.viatrix {
     requires TraaS;
     requires java.desktop;
     requires java.logging;
+    requires javafx.swing; // <-- Hier für SwingFXUtils
 
     requires itextpdf;
     requires org.apache.commons.csv;
+    requires atlantafx.base;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;
@@ -20,7 +22,9 @@ module de.fhfrankfurt.viatrix {
     exports de.fhfrankfurt.viatrix.core.models.vehicle;
     exports de.fhfrankfurt.viatrix.core.simulation;
     exports de.fhfrankfurt.viatrix.gui.controller;
-    exports de.fhfrankfurt.viatrix.gui.view;
+    exports de.fhfrankfurt.viatrix.gui.view.map;
+    exports de.fhfrankfurt.viatrix.gui.view.filter;
     exports de.fhfrankfurt.viatrix.utils;
     opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;
+
 }

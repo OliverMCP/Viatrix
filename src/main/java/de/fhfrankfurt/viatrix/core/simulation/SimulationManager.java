@@ -1,8 +1,14 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
+import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
+import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
-import de.fhfrankfurt.viatrix.gui.view.MapView2D;
-import de.fhfrankfurt.viatrix.utils.FileController;
+import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
+import de.fhfrankfurt.viatrix.utils.DialogUtils;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.ReadOnlyDoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.scene.control.Alert;
 
 import java.io.File;
 import java.util.logging.Level;
@@ -33,6 +39,8 @@ import java.util.logging.Logger;
  * @author Oliver
  */
 public class SimulationManager {
+
+    //region FIELDS
     /** Logger instance for logging simulation-related messages. */
     private final Logger logger = Logger.getLogger(SimulationManager.class.getName());
 
@@ -48,15 +56,23 @@ public class SimulationManager {
     /** Wrapper for interacting with the SUMO simulation. */
     private final TraasWrapper wrapper;
 
+    private final AnalyticsService analyticsService;
+    private final StatisticsCalculator calculator;
+
     /** Playback speed of the simulation. */
     private double playbackSpeed = 1.0;
 
     /** Indicates whether the simulation is paused. */
-    // TODO: Implement pause/play/reload functionality
-    private Boolean paused = false;
+    private Boolean paused = true;
 
+    /** The MapView for the Simulation. (Might be replaced with an abstract MapView to switch between 2D and 3D) **/
     private final MapView2D mapView;
 
+    private final DoubleProperty timeProperty = new SimpleDoubleProperty();
+
+    //endregion
+
+    //region CONSTRUCTOR
     /**
      * Private constructor to enforce the singleton pattern.
      */
@@ -64,18 +80,14 @@ public class SimulationManager {
         wrapper = new TraasWrapper();
         simulationState = new SimulationState();
         mapView = new MapView2D(simulationState);
+        analyticsService = new AnalyticsService();
+        calculator = new StatisticsCalculator();
         logger.fine("SimulationManager initialized.");
     }
 
-    /**
-     * Retrieves the `MapView2D` instance for visualizing the simulation.
-     *
-     * @return The `MapView2D` instance.
-     */
-    public MapView2D getMapView() {
-        return mapView;
-    }
+    //endregion
 
+    //region SETUP
     /**
      * Loads the simulation configuration file and initializes the SUMO simulation.
      *
@@ -86,7 +98,13 @@ public class SimulationManager {
      * or if SUMO is not installed.</p>
      */
     public void loadSimulation() {
-        File configFile = FileController.openSumoConfigFile();
+        File configFile = DialogUtils.openSumoConfigFile();
+
+        if (configFile == null) {
+            logger.warning("No SUMO configuration file selected.");
+            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Could not open SUMO configuration file", "Please select a valid SUMO configuration file.");
+            return;
+        }
         try {
             wrapper.loadSimulation(configFile);
         }
@@ -106,14 +124,159 @@ public class SimulationManager {
      *
      * @param file The path to the SUMO configuration file.
      */
-    public void loadSimulation(String file) {
+    public void loadSimulation(File file) {
         try {
             wrapper.loadSimulation(file, "8813");
+            wrapper.debugTrafficLights();    //Zum Testen hinzugefügt
         }
         catch (Exception ex) {
             Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
         }
     }
+
+    //endregion
+
+    //region THREAD
+
+    /**
+     * Starts the simulation thread and updates the simulation state.
+     *
+     * <p>This method initializes the simulation thread, which performs a time step
+     * in the SUMO simulation and updates the vehicle list in the simulation state.</p>
+     *
+     * <p>The thread is set as a daemon thread and started immediately.</p>
+     */
+    public void runSimulationThread() {
+        // Get vehicles, lanes, traffic lights
+        initSimulationState();
+
+        // Build Map View
+        mapView.buildView();
+
+        // Start the simulation thread
+        simulationThread = new Thread(() -> {
+            logger.log(Level.INFO, "Simulation thread started.");
+            double stepLengthMs = wrapper.getStepLength() * 1000; // step length in seconds
+
+            // Run as long as the thread is not interrupted
+            while (!Thread.currentThread().isInterrupted()) {
+
+                if (isPaused()) continue;
+
+                long startTime = System.currentTimeMillis();
+                double finalStepLength = stepLengthMs / playbackSpeed; // step length in milliseconds adjusted for playback speed
+
+                doTimeStep();
+
+                // Calculate the time taken for fetching and updating
+                long deltaTime = System.currentTimeMillis() - startTime;
+                // Calculate sleep time to match playback speed
+                long sleepTime = (long) finalStepLength - deltaTime;
+
+                // Optional: Log the duration of each time step for performance monitoring
+                logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
+                logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
+
+                if (sleepTime > 0) {
+                    try {
+                        // Sleep to control the simulation speed
+                        //noinspection BusyWait
+                        Thread.sleep(sleepTime);
+                    } catch (InterruptedException e) {
+                        // Restore the interrupted status
+                        Thread.currentThread().interrupt();
+                        break; // Exit the loop if interrupted
+                    }
+                }
+            }
+        });
+        simulationThread.setPriority(Thread.MAX_PRIORITY);
+        simulationThread.start();
+    }
+
+    public void doTimeStep() {
+        // Make sure a simulation is running
+        if (!wrapper.isSimulationRunning()) return;
+
+        try {
+            // Poll Data
+            wrapper.doTimeStep();
+            wrapper.pollDynamicVehicleData(simulationState.getVehicles());
+            wrapper.updateVehicleStats(simulationState.getVehicles());
+
+            // Update View
+            javafx.application.Platform.runLater(mapView::buildView);
+
+            // Update Time
+            double time = wrapper.getTimeInSeconds();
+            javafx.application.Platform.runLater(() -> timeProperty.set(time));
+
+        }
+        catch (Exception e) {
+            logger.log(Level.SEVERE, "Error getting Simulation Data.", e);
+        }
+    }
+
+    /**
+     * Interrupts the simulation thread if it is running.
+     *
+     * <p>This method interrupts the simulation thread to stop its execution.</p>
+     */
+    public void stopSimulationThread() {
+        if (simulationThread == null || simulationThread.isInterrupted()) {
+            return;
+        }
+        simulationThread.interrupt();
+        logger.info("Simulation thread stopped.");
+    }
+
+    /**
+     * Reloads the current loaded simulation.
+     */
+    public void reloadCurrentSimulation() {
+        paused = true;
+        mapView.resetMapView();
+        simulationState.resetState();
+        //initSimulationState();
+
+        try {
+            wrapper.reloadCurrentSimulation();
+            logger.info("Simulation reloaded successfully.");
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error reloading simulation: " + e.getMessage(), e);
+            DialogUtils.showAlert(
+                    Alert.AlertType.ERROR,
+                    "Error reloading simulation",
+                    "An error occurred while reloading the simulation.",
+                    e.getMessage()
+            );
+        }
+        simulationThread.interrupt();
+        runSimulationThread();
+    }
+
+    /**
+     * Initializes the {@link SimulationState} after (re-)loading a SUMO config file.
+     */
+    private void initSimulationState() {
+        try {
+            // Do TimeStep to enforce vehicle instantiation in SUMO
+            wrapper.doTimeStep();
+            
+            // Initialize lanes in simulation state first
+            simulationState.getLanes().setAll(wrapper.getLaneList());
+            simulationState.getJunctions().setAll(wrapper.getJunctionList());
+            simulationState.getVehicles().setAll(wrapper.getVehicleList());
+            simulationState.setTrafficLights(wrapper.getTrafficLightList());
+        }
+        catch (Exception e) {
+            logger.log(Level.SEVERE, e.getMessage());
+        }
+    }
+
+    //endregion
+
+    //region GET-/SET-METHODS
 
     /**
      * Returns the singleton instance of the `SimulationManager`.
@@ -143,6 +306,15 @@ public class SimulationManager {
     }
 
     /**
+     * Retrieves the `MapView2D` instance for visualizing the simulation.
+     *
+     * @return The `MapView2D` instance.
+     */
+    public MapView2D getMapView() {
+        return mapView;
+    }
+
+    /**
      * Gets the current playback speed of the simulation.
      *
      * @return The playback speed.
@@ -161,87 +333,31 @@ public class SimulationManager {
     }
 
     /**
-     * Starts the simulation thread and updates the simulation state.
+     * Toggle the pause condition to play/pause a simulation.
      *
-     * <p>This method initializes the simulation thread, which performs a time step
-     * in the SUMO simulation and updates the vehicle list in the simulation state.</p>
-     *
-     * <p>The thread is set as a daemon thread and started immediately.</p>
      */
-    public void runSimulationThread() {
-        // Initialize lanes in simulation state first
-        //simulationState.setLanes(simulationState.getLanes());
-
-
-        try {
-            simulationState.setLanes(wrapper.getLaneList());
-        }
-        catch (Exception e) {
-            logger.log(Level.SEVERE, e.getMessage());
-        }
-
-        // Start the simulation thread
-        simulationThread = new Thread(() -> {
-            logger.log(Level.INFO, "Simulation thread started.");
-            double stepLength = wrapper.getStepLength(); // step length in seconds
-            // Run as long as the thread is not interrupted
-            while(!Thread.currentThread().isInterrupted()) {
-                double stepLengthMs = stepLength / playbackSpeed * 1000; // step length in milliseconds adjusted for playback speed
-                // Measure the time taken for each step
-                long startTime = System.currentTimeMillis();
-                // Update interval in milliseconds
-
-                try {
-                    wrapper.doTimeStep();
-                    // Update the simulation state with the latest vehicle data
-                    if (simulationState.getVehicles().isEmpty()) {
-                        simulationState.setVehicles(wrapper.getVehicleList());
-                    }
-
-                    TraasWrapper wrapper = SimulationManager.getInstance().getTraasWrapper();
-                    simulationState.setVehicles(wrapper.pollDynamicVehicleData(simulationState.getVehicles()));
-
-                    // Update the map view on the JavaFX Application Thread
-                    javafx.application.Platform.runLater(mapView::buildView);
-                }
-                catch (Exception e) {
-                    logger.log(Level.SEVERE, e.getMessage());
-                }
-
-                // Calculate the time taken for fetching and updating
-                long deltaTime = System.currentTimeMillis() - startTime;
-                // Calculate sleep time to match playback speed
-                long sleepTime = (long) stepLengthMs - deltaTime;
-
-                // Optional: Log the duration of each time step for performance monitoring
-                // logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
-                // logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
-
-                if (sleepTime > 0) {
-                    try {
-                        // Sleep to control the simulation speed
-                        Thread.sleep(sleepTime);
-                    } catch (InterruptedException e) {
-                        // Restore the interrupted status
-                        Thread.currentThread().interrupt();
-                        break; // Exit the loop if interrupted
-                    }
-                }
-            }
-        });
-        simulationThread.start();
+    public void switchPause() {
+        paused = !paused;
     }
 
     /**
-     * Interrupts the simulation thread if it is running.
+     * Check's if the Simulation is paused
      *
-     * <p>This method interrupts the simulation thread to stop its execution.</p>
+     * @return true if paused
      */
-    public void stopSimulationThread() {
-        if (simulationThread == null || simulationThread.isInterrupted()) {
-            return;
-        }
-        simulationThread.interrupt();
-        logger.info("Simulation thread stopped.");
+    public Boolean isPaused() {
+        return paused;
     }
+
+    /**
+     * Property of the current simulation time in seconds. This property can be used/is used
+     * to automatically display the time by binding the property to a label.
+     *
+     * @return the simulation time in seconds as Property
+     */
+    public ReadOnlyDoubleProperty timeProperty() {
+        return timeProperty;
+    }
+
+    //endregion
 }
