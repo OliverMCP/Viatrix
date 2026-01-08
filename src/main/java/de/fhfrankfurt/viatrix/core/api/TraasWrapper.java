@@ -775,13 +775,30 @@ public class TraasWrapper {
                 // The traffic light affects vehicles at the END of the lane
                 SumoPosition2D laneEndPosition = lanePoints.coords.getLast();
                 lanePositions.add(laneEndPosition);
-
+                System.out.println(laneEndPosition);
             }
-
-            trafficLights.add(new TrafficLightDTO(junction, program, lanePositions));
+            TrafficLightDTO dto = new TrafficLightDTO(junction, program, lanePositions);
+            System.out.println(dto.getJunction().getId());
+            System.out.println(dto.getCurrentPhase());
+            trafficLights.add(dto);
         }
 
         return trafficLights;
+    }
+
+    // TODO: FINISH
+    public void pollTLSProgram(List<TrafficLightDTO> trafficLight) throws Exception {
+        logger.fine("Polling TLS Programs...");
+        for (TrafficLightDTO dto : trafficLight) {
+            String id = dto.getJunction().getId();
+
+            SumoTLSController controller = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            String activeProgramId = (String) connection.do_job_get(Trafficlight.getProgram(id));
+
+            // Get the active traffic light program (phases, logic, etc.)
+            SumoTLSProgram program = controller.get(activeProgramId);
+            dto.getProgram().currentPhaseIndex = program.currentPhaseIndex;
+        }
     }
 
     public List<String> getTrafficLightIds() throws Exception {

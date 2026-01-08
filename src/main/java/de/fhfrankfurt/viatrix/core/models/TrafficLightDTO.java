@@ -93,7 +93,7 @@ public class TrafficLightDTO {
      *
      * @return a List of coordinates.
      */
-    public List<SumoPosition2D> getControlledLanePositions() {
+    public List<SumoPosition2D> getControlledLanesPositions() {
         return positions;
     }
 

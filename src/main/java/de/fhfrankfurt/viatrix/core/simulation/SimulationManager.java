@@ -202,6 +202,7 @@ public class SimulationManager {
             // Poll Data
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
+            wrapper.pollTLSProgram(simulationState.getTrafficLights());
             wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View

@@ -2,6 +2,7 @@ package de.fhfrankfurt.viatrix.gui.view.map;
 
 import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
+import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
 import javafx.animation.Interpolator;
@@ -37,6 +38,7 @@ public class MapView2D extends Pane {
     private final List<VehicleView> vehicleViews = new ArrayList<>();
     private final List<LaneView> laneViews = new ArrayList<>();
     private final List<JunctionView> junctionViews = new ArrayList<>();
+    private final List<TLView> tlViews = new ArrayList<>();
     private final Group mapGroup = new Group();
 
     private Predicate<VehicleDTO> vehicleFilterPredicate = _ -> true;
@@ -76,6 +78,7 @@ public class MapView2D extends Pane {
         vehicleViews.clear();
         laneViews.clear();
         junctionViews.clear();
+        tlViews.clear();
         translate.setX(0);
         translate.setY(0);
         scale.setX(1);
@@ -91,7 +94,8 @@ public class MapView2D extends Pane {
 
         List<LaneDTO> laneDTOS = state.getLanes();
         List<JunctionDTO> junctionDTOS = state.getJunctions();
-        List<VehicleDTO> allVehicles = state.getVehicles();
+//        List<VehicleDTO> allVehicles = state.getVehicles();
+        List<TrafficLightDTO> tlDTOs = state.getTrafficLights();
 
         // Add laneViews only once
         if (laneViews.isEmpty()) {
@@ -111,6 +115,15 @@ public class MapView2D extends Pane {
             }
             // Fit the view to content after adding laneViews and junctionViews
             fitToContent();
+        }
+
+        if (tlViews.isEmpty()) {
+            for (TrafficLightDTO trafficLightDTO : tlDTOs) {
+                TLView tlView = new TLView(trafficLightDTO);
+                tlViews.add(tlView);
+                tlView.toFront();
+                mapGroup.getChildren().add(tlView);
+            }
         }
 
 //        if (vehicleViews.isEmpty()) {
@@ -145,19 +158,18 @@ public class MapView2D extends Pane {
         // Update existing vehicleViews and add new ones
         for (VehicleDTO vehicleDTO : filteredVehicles) {
 
-
             // Removed arrived vehicleViews from the view
             if (vehicleDTO.isArrived()) continue;
             VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
-//            if (vehicleDTO.isArrived()) {
-//                mapGroup.getChildren().remove(vehicleView);
-//                vehicleViews.remove(vehicleView);
-//                continue;
-//            }
+            if (vehicleDTO.isArrived()) {
+                mapGroup.getChildren().remove(vehicleView);
+                vehicleViews.remove(vehicleView);
+                continue;
+            }
 
             // Update vehicle if it already exists
             if (vehicleView != null) {
-                vehicleView.update(vehicleDTO);
+                vehicleView.update();
                 continue;
             } else {
                 // Else add new vehicle
@@ -165,6 +177,11 @@ public class MapView2D extends Pane {
                 vehicleViews.add(newVehicle);
                 mapGroup.getChildren().add(newVehicle);
             }
+        }
+
+        for (TLView tlView : tlViews) {
+            tlView.update();
+            tlView.toFront();
         }
     }
 

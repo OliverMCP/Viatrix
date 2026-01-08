@@ -39,10 +39,8 @@ public class VehicleView extends Circle {
 
     /**
      * Updates the VehicleView's position and rotation based on the provided VehicleDTO.
-     *
-     * @param vehicle the VehicleDTO containing the new position and angle
      */
-    public void update(VehicleDTO vehicle) {
+    public void update() {
         //this.setCenterX(vehicle.getX());
         //this.setCenterY(vehicle.getY());
 
