@@ -26,36 +26,31 @@ public class AnalyticsController {
 
     private static final Logger logger = Logger.getLogger(AnalyticsController.class.getName());
 
-    // LineCharts
+    // --- FXML Charts ---
     @FXML
     private LineChart<Number, Number> emissionsLineChart;
-
     @FXML
     private LineChart<Number, Number> speedLineChart;
-
     @FXML
     private LineChart<Number, Number> consumptionLineChart;
 
-    // Achsen (aus FXML)
     @FXML
-    private NumberAxis emissionsXAxis;
+    private NumberAxis emissionsXAxis, emissionsYAxis;
     @FXML
-    private NumberAxis emissionsYAxis;
-
+    private NumberAxis speedXAxis, speedYAxis;
     @FXML
-    private NumberAxis speedXAxis;
-    @FXML
-    private NumberAxis speedYAxis;
-
-    @FXML
-    private NumberAxis consumptionXAxis;
-    @FXML
-    private NumberAxis consumptionYAxis;
+    private NumberAxis consumptionXAxis, consumptionYAxis;
 
     private final SimulationManager manager = SimulationManager.getInstance();
     private final TraasWrapper wrapper = manager.getTraasWrapper();
-
     private Timeline chartUpdater;
+
+    // --- Series für Charts ---
+    private final XYChart.Series<Number, Number> emissionsSeries = new XYChart.Series<>();
+    private final XYChart.Series<Number, Number> speedSeries = new XYChart.Series<>();
+    private final XYChart.Series<Number, Number> consumptionSeries = new XYChart.Series<>();
+
+    private final AnalyticsService analyticsService = new AnalyticsService();
 
     @FXML
     public void initialize() {
@@ -64,60 +59,75 @@ public class AnalyticsController {
     }
 
     /**
-     * Schritt 1: Charts einrichten
+     * Konfiguriert die Charts: keine Symbole, Liniennamen, Achsenlabels,
+     * automatische Y-Achsen Skalierung für sichtbare Linien
      */
     private void setupCharts() {
-        // Emissions Chart
+        // --- Emissions Chart ---
         emissionsLineChart.setAnimated(false);
         emissionsLineChart.setCreateSymbols(false);
-        emissionsLineChart.setTitle("Emissions over Time");
-        emissionsLineChart.setLegendVisible(true);
+        emissionsSeries.setName("Avg CO2 per vehicle");
+        emissionsLineChart.getData().add(emissionsSeries);
         emissionsXAxis.setLabel("Time [s]");
-        emissionsYAxis.setLabel("Emissions [g]");
+        emissionsYAxis.setLabel("CO2 [g/veh]");
+        emissionsYAxis.setAutoRanging(true); // wichtig: Y-Achse skaliert automatisch
 
-        // Speed Chart
+        // --- Speed Chart ---
         speedLineChart.setAnimated(false);
         speedLineChart.setCreateSymbols(false);
-        speedLineChart.setTitle("Speed over Time");
-        speedLineChart.setLegendVisible(true);
+        speedSeries.setName("Avg Speed per vehicle");
+        speedLineChart.getData().add(speedSeries);
         speedXAxis.setLabel("Time [s]");
         speedYAxis.setLabel("Speed [m/s]");
+        speedYAxis.setAutoRanging(true);
 
-        // Consum chart
+        // --- Consumption Chart ---
         consumptionLineChart.setAnimated(false);
         consumptionLineChart.setCreateSymbols(false);
-        consumptionLineChart.setTitle("Energy Consumption");
-        consumptionLineChart.setLegendVisible(true);
+        consumptionSeries.setName("Avg Energy per vehicle");
+        consumptionLineChart.getData().add(consumptionSeries);
         consumptionXAxis.setLabel("Time [s]");
         consumptionYAxis.setLabel("Consumption");
+        consumptionYAxis.setAutoRanging(true);
     }
 
     /**
-     * Schritt 2: Periodisches Update nur wenn Simulation läuft
+     * Startet den Timeline-Updater, der jede Sekunde die Charts aktualisiert
      */
     private void startChartUpdater() {
         chartUpdater = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            if (!manager.isPaused()) {
-                updateCharts();
-            }
+            if (!manager.isPaused()) updateCharts();
         }));
         chartUpdater.setCycleCount(Timeline.INDEFINITE);
         chartUpdater.play();
     }
 
     /**
-     * Schritt 3: Zugriff auf Stats und Chart-Daten setzen
+     * Holt aktuelle Fahrzeugdaten aus der Simulation,
+     * berechnet Analytics und fügt neue Punkte zu den Charts hinzu
      */
     private void updateCharts() {
         try {
             List<VehicleDTO> vehicles = wrapper.getVehicleList();
-            AnalyticsService service = new AnalyticsService();
-            AnalyticsResult result = service.calculateAnalytics(vehicles);
+            if (vehicles.isEmpty()) return;
+
+            AnalyticsResult result = analyticsService.calculateAnalytics(vehicles);
+
+            // aktuelle Simulationszeit
+            double currentTime = wrapper.getTimeInSeconds();
 
             Platform.runLater(() -> {
-                updateEmissionsChart(result);
-                updateSpeedChart(result);
-                updateConsumptionChart(result);
+                // --- Emissions ---
+                double avgCO2 = result.getAvgCO2(); // Direkt aus AnalyticsResult
+                emissionsSeries.getData().add(new XYChart.Data<>(currentTime, avgCO2));
+
+                // --- Speed ---
+                double avgSpeed = result.getAvgSpeed();
+                speedSeries.getData().add(new XYChart.Data<>(currentTime, avgSpeed));
+
+                // --- Consumption ---
+                double avgConsumption = result.getAvgFuelConsumption(); // oder avgElectricityConsumption
+                consumptionSeries.getData().add(new XYChart.Data<>(currentTime, avgConsumption));
             });
 
         } catch (Exception e) {
@@ -125,49 +135,8 @@ public class AnalyticsController {
         }
     }
 
-    private void updateEmissionsChart(AnalyticsResult result) {
-        emissionsLineChart.getData().clear();
-        XYChart.Series<Number, Number> series = new XYChart.Series<>();
-        series.setName("CO2");
+    // ---------------- PDF Export ----------------
 
-        result.getTimeEmissionsMap().forEach((time, value) ->
-                series.getData().add(new XYChart.Data<>(time, value))
-        );
-
-        emissionsLineChart.getData().add(series);
-    }
-
-    private void updateSpeedChart(AnalyticsResult result) {
-        speedLineChart.getData().clear();
-        XYChart.Series<Number, Number> series = new XYChart.Series<>();
-        series.setName("Avg Speed");
-
-        result.getTimeSpeedMap().forEach((time, value) ->
-                series.getData().add(new XYChart.Data<>(time, value))
-        );
-
-        speedLineChart.getData().add(series);
-    }
-
-    private void updateConsumptionChart(AnalyticsResult result) {
-        consumptionLineChart.getData().clear();
-        XYChart.Series<Number, Number> series = new XYChart.Series<>();
-        series.setName("Energy");
-        result.getTimeConsumptionMap().forEach((time, value) ->
-                series.getData().add(new XYChart.Data<>(time, value))
-        );
-        consumptionLineChart.getData().add(series);
-    }
-    /**
-     * Schritt 5:
-     * Collects all analytics charts and converts them into images.
-     *
-     * This method is used for exporting charts (e.g. to PDF).
-     * It returns a list of BufferedImages created from the current
-     * JavaFX LineCharts.
-     *
-     * @return List of chart images as BufferedImage
-     */
     public List<BufferedImage> getImages() {
         return List.of(
                 chartToImage(emissionsLineChart),
@@ -176,38 +145,58 @@ public class AnalyticsController {
         );
     }
 
-    /**
-     * Converts a JavaFX LineChart into a BufferedImage.
-     *
-     * The chart is rendered using a snapshot and then converted
-     * from JavaFX image format to AWT BufferedImage. This is required
-     * for exporting the charts (e.g. via iText in PDFExporter).
-     *
-     * @param chart The LineChart to convert
-     * @return The chart as BufferedImage, or null if chart is null
-     */
     private BufferedImage chartToImage(LineChart<Number, Number> chart) {
-        if (chart == null) return null;
+        //  ZWINGEND notwendig
+        chart.applyCss();
+        chart.layout();
 
-        WritableImage snapshot = chart.snapshot(new SnapshotParameters(), null);
-        return SwingFXUtils.fromFXImage(snapshot, null);
-    }
-    /**
-     * Schritt 4: Export Charts → Image → PDF
-     */
-    public void exportChartsAsPDF(String fileName) {
-        try {
-            // Create new PDF document
-            PDFExporter.newDocument(fileName);
+        int width = (int) chart.getWidth();
+        int height = (int) chart.getHeight();
 
-            // Add all chart images to the PDF
-            PDFExporter.addImages(getImages());
+        // Debug – sehr wichtig
+        System.out.println(chart.getId() + " size = " + width + "x" + height);
 
-            // Close and export PDF
-            PDFExporter.exportDocument();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+        if (width <= 0 || height <= 0) {
+            System.err.println("Chart has no size yet, snapshot aborted");
+            return null;
         }
+
+        WritableImage fxImage = new WritableImage(width, height);
+        chart.snapshot(null, fxImage);
+
+        return SwingFXUtils.fromFXImage(fxImage, null);
+    }
+
+    public void exportChartsAsPDF(String fileName) {
+        Platform.runLater(() -> {
+
+            // ✅ BONUS: Nur exportieren, wenn mindestens ein Chart Daten hat
+            if (emissionsSeries.getData().isEmpty()
+                    && speedSeries.getData().isEmpty()
+                    && consumptionSeries.getData().isEmpty()) {
+
+                System.err.println("No chart data available – PDF export aborted");
+                return;
+            }
+
+            try {
+                // kleine Verzögerung, damit Charts sicher gerendert sind
+                Timeline delay = new Timeline(
+                        new KeyFrame(Duration.millis(200), e -> {
+                            try {
+                                PDFExporter.newDocument(fileName);
+                                PDFExporter.addImages(getImages());
+                                PDFExporter.exportDocument();
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                            }
+                        })
+                );
+                delay.play();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 }
