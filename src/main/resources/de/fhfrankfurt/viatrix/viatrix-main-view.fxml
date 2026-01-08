@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
@@ -90,10 +91,6 @@
                     <TitledPane fx:id="editTrafficLightPane" animated="false" prefHeight="200.0" prefWidth="450.0"
                                 text="Edit Traffic Light">
                         <Label text="Traffic Light Editor Coming Soon!"/>
-                    </TitledPane>
-                    <TitledPane fx:id="filterPane" animated="false" prefHeight="200.0" prefWidth="450.0"
-                    text="Filter">
-
                     </TitledPane>
                     <TitledPane fx:id="analyticsPane" animated="false" prefHeight="200.0" prefWidth="450.0"
                                 text="Analytics">

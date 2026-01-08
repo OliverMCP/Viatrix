@@ -2,6 +2,7 @@ package de.fhfrankfurt.viatrix.core.analytics.service;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
+import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 
 import java.util.List;
 
@@ -96,6 +97,21 @@ public class StatisticsCalculator {
         result.setAvgPMx(totalPMx / n);
 
         result.setAvgNoise(totalNoise / n);
+
+        // ---- FILL TIME-RESOLVED DATA FOR CHARTS ----
+        // This ensures the live charts in AnalyticsController display correctly.
+        double currentTime = 0;
+        try {
+            currentTime = SimulationManager.getInstance().getTraasWrapper().getTimeInSeconds();
+        } catch (Exception e) {
+            e.printStackTrace(); // oder Logger nutzen
+            currentTime = 0;      // fallback auf 0, wenn nicht abrufbar
+        }
+
+        // Average per vehicle for the current time
+        result.addEmissionData(currentTime, totalCO2 / n);
+        result.addSpeedData(currentTime, totalSpeed / n);
+        result.addConsumptionData(currentTime, totalFuel / n + totalElectricity / n);
 
         return result;
     }
