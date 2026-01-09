@@ -2,6 +2,7 @@ package de.fhfrankfurt.viatrix.gui.controller;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -51,6 +52,7 @@ public class VehicleEditController {
             btnDeleteVehicle;
 
     private ObservableList<VehicleDTO> vehicleData;
+    private VehicleDTO selectedVehicle;
     private SimulationManager manager;
 
     /**
@@ -60,7 +62,15 @@ public class VehicleEditController {
      */
     @FXML
     public void initialize() {
-        // Initialization code here
+
+        vehicleTableView.setOnMouseClicked(event -> {
+            VehicleDTO selectedVehicle = (VehicleDTO) vehicleTableView.getSelectionModel().getSelectedItem();
+            if (selectedVehicle != null) {
+                fillUI(selectedVehicle);
+            }
+        });
+
+
         manager = SimulationManager.getInstance();
         vehicleData = manager.getSimulationState().getVehicles();
 
@@ -73,6 +83,46 @@ public class VehicleEditController {
 
         vehicleTableView.setItems(vehicleData);
 
+
     }
+
+    /**
+     * fills all UI fields with data from the selected vehicle
+     *
+     * @param vehicle selected VehicleDTO
+     */
+    private void fillUI(VehicleDTO vehicle) {
+        txtVehicleId.setText(vehicle.getId());
+        txtRouteId.setText(vehicle.getRouteId());
+        txtDepart.setText(vehicle.getDepart());
+        txtLength.setText(String.valueOf(vehicle.getVehicleType().getLength()));
+        txtMinGap.setText(String.valueOf(vehicle.getVehicleType().getMinGap()));
+        txtMaxSpeed.setText(String.valueOf(vehicle.getVehicleType().getMaxSpeed()));
+        txtAccel.setText(String.valueOf(vehicle.getVehicleType()
+                sliderImperfection.setValue(vehicle.getVehicleType().getSigma());
+        colorPicker.setValue(vehicle.getColor());
+    }
+
+
+
+    @FXML
+    private void onUpdateVehicleClicked() {
+        if (selectedVehicle == null) {
+            return;
+        }
+
+        // Get VehicleType from selected vehicle
+        VehicleType type = selectedVehicle.getVehicleType();
+
+        // Synchronize ONLY SUMO-relevant values
+        SimulationManager.getInstance()
+                .getTraasWrapper()
+                .updateVehicleType(type);
+    }
+
+    // Delete button will write it soon i still dont understand it
+
+
+
 
 }
