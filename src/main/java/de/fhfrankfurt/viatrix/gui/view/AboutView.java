@@ -1,4 +1,65 @@
 package de.fhfrankfurt.viatrix.gui.view;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.TextArea;
+
+import java.awt.*;
+import java.net.URI;
+
+
 public class AboutView {
+
+    @FXML
+    private TextArea aVTFDescription;
+
+    @FXML
+    private TextArea aVTFAuthors;
+
+    @FXML
+    private TextArea aVTFLibraries;
+
+    @FXML
+    private Hyperlink githubLink;
+
+    @FXML
+    private Hyperlink sumoLink;
+
+    @FXML
+    private void initialize(){
+        aVTFDescription.setText("Viatrix is a graphical simulation and analysis application for traffic flows based on SUMO.\n" +
+                "The application allows loading SUMO simulations, analyzing vehicle, lane, and traffic light data, and interactively editing traffic light programs in real time.");
+
+        aVTFAuthors.setText("Oliver Martin Cavalcanti Priewe\n"+"Farah Bougine\n"+"Sarah Kuhweide\n"+"Adama Ndiaye\n"+"Awa Ndiaye\n");
+
+        aVTFLibraries.setText("- JavaFX\n"+"- SUMO / TraCI\n"+"TraaS\n"+"\n"); //Atlantafx???
+
+        aVTFDescription.setEditable(false);
+        aVTFAuthors.setEditable(false);
+        aVTFLibraries.setEditable(false);
+
+
+    }
+
+
+    @FXML
+    private void openGitHub() {
+        openLink("https://github.com/adndiaye/JavaProjektaTeam-WS25");
+    }
+
+    @FXML
+    private void openSumo() {
+        openLink("https://sumo.dlr.de");
+    }
+
+    private void openLink(String url) {
+        try {
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().browse(new URI(url));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
 }
