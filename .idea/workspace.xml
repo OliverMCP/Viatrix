@@ -225,6 +225,17 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="-" />
     <MESSAGE value="Bug Fixes:&#10;fix(MapView2D): minimize polling data from SUMO for visualization.&#10;fix(SimulationManager): fix de" />

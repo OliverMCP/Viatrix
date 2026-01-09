@@ -98,7 +98,7 @@ public class VehicleEditController {
         txtLength.setText(String.valueOf(vehicle.getVehicleType().getLength()));
         txtMinGap.setText(String.valueOf(vehicle.getVehicleType().getMinGap()));
         txtMaxSpeed.setText(String.valueOf(vehicle.getVehicleType().getMaxSpeed()));
-        txtAccel.setText(String.valueOf(vehicle.getVehicleType()
+        txtAccel.setText(String.valueOf(vehicle.getVehicleType();
                 sliderImperfection.setValue(vehicle.getVehicleType().getSigma());
         colorPicker.setValue(vehicle.getColor());
     }
