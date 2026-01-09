@@ -8,9 +8,7 @@ import de.tudresden.sumo.objects.SumoTLSPhase;
 import de.tudresden.sumo.objects.SumoTLSProgram;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.ListView;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,9 +20,17 @@ public class EditTrafficLightController {
     @FXML
     private ChoiceBox<String> editTLSVChoiceBox;
     @FXML
-    private ListView<String> editTLSVListView;
+    private ListView<SumoTLSPhase> editTLSVListView;
+  //  private ListView<String> editTLSVListView;  Wir brauchen die Objekte, deswegen keine Strings
+
     @FXML
-    private Button editTLSVButton;
+    private TextField editTLSVTFDuration;
+
+    @FXML
+    private TextField editTLSVTFPhase;
+
+    @FXML
+    private Button editTLSVButtonUpdate;
 
     private final TraasWrapper wrapper =
             SimulationManager.getInstance().getTraasWrapper(); //Controller
@@ -34,44 +40,16 @@ public class EditTrafficLightController {
     private final SimulationState simulationState =
             SimulationManager.getInstance().getSimulationState();
 
+    private int activePhaseIndex = -1;
+
     public EditTrafficLightController() {  }
-
-
-    /*public void setTraasWrapper(TraasWrapper wrapper){  ////Entfernen
-        System.out.println(">>> setTraasWrapper CALLED");
-        this.wrapper = wrapper;
-        loadTrafficLights();
-    }*/
-
-    /*private void loadTrafficLights() { >>>> Ersetzt durch lindTrafficLights
-
-        System.out.println(">>> loadTrafficLights called");
-
-        editTLSVChoiceBox.getItems().clear(); //ChoiceBox leeren
-        // ChoiceBox
-        try { // Try and Catch, Error Handling während das Programm läuft ohne das es zusammenbricht
-            //List<String> tlIDs = new ArrayList<>();
-
-            List<TrafficLightDTO> trafficLightDTOs = wrapper.getTrafficLightList(); // <-soll gelöscht werden
-            System.out.println(">>> TL COUNT = " + trafficLightDTOs.size()); // Test Beweis
-
-            for (TrafficLightDTO dto : trafficLightDTOs) {
-                trafficLightMap.put(dto.getJunction().getId(), dto);
-                System.out.println(dto.getJunction().getId());
-            }
-
-//            editTLSVChoiceBox.getItems().addAll(trafficLightMap.keySet());//Methoden Chaining, Methoden von ChoiceBox
-            editTLSVChoiceBox.getItems().addAll(trafficLightMap.keySet());
-        } catch (Exception e) {
-            e.printStackTrace(); // Später einen Alert anzeigen
-        }
-    }*/
 
     @FXML
     public void initialize() { //Nimm alle TrafficLightDTOs und zeige sie ind er ChoiceBox an
         System.out.println(">>> EditTrafficLightController initialize");
         setupListeners();
         bindTrafficLights();
+        setupPhaseListView();
     }
 
     private void bindTrafficLights() {
@@ -112,30 +90,105 @@ public class EditTrafficLightController {
                 .addListener((obs, oldValure, newValue) -> { //Lambda-Funktion obs = die Property selbst, oldValue = Vorherige Ampel, new = neue Ampel
                     showPhases(newValue);
                 });
+        editTLSVListView.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, oldPhase, selectedPhase) -> {
+
+                    if (selectedPhase == null) {
+                        editTLSVTFDuration.clear();
+                        editTLSVTFPhase.clear();
+                        return;}
+
+                    editTLSVTFDuration.setText(
+                            String.valueOf(selectedPhase.duration)
+                    );
+                    editTLSVTFPhase.setText(
+                            selectedPhase.phasedef
+                    );
+                });
+    }
+
+    private void setupPhaseListView() {
+        editTLSVListView.setCellFactory(lv -> new ListCell<SumoTLSPhase>() {
+            @Override
+            protected void updateItem(SumoTLSPhase phase, boolean empty) {
+                super.updateItem(phase, empty);
+
+                if (empty || phase == null) {
+                    setText(null);
+                    setStyle("");
+                    return;}
+                int index = getIndex();
+
+                setText("[" + index + "]  Duration: " + phase.duration +
+                        " | Phase: " + phase.phasedef);
+
+                if (index == activePhaseIndex) {
+                    setStyle("-fx-font-weight: bold; -fx-background-color: #cce5ff;");
+                } else {
+                    setStyle("");}
+            }
+        });
     }
 
     private void showPhases(String id) {
         editTLSVListView.getItems().clear();
 
-        if (id == null) {
-            return;
-        }
+        if (id == null) return;
 
-        SumoTLSProgram program = trafficLightMap.get(id).getProgram();
+        TrafficLightDTO tls = trafficLightMap.get(id);
+        SumoTLSProgram program = tls.getProgram();
 
-        for (SumoTLSPhase phase : program.phases) {
-            editTLSVListView.getItems().add(
-                    "Dauer: " + phase.duration + " | Zustand: " + phase.phasedef
-            );
-        }
+        activePhaseIndex = wrapper.getActivePhaseIndex(id);
+
+        editTLSVListView.getItems().addAll(program.phases);
 
     }
 
+    @FXML
+    private void onUpdatePhaseClicked() {
+        //System.out.println(">>> UPDATE BUTTON CLICKED");
+        System.out.println(">>> Update clicked");
 
-    // Was das? Ein Listener -> Reagiert auf änderungen, Benutzer wählt eine andere Ampel aus
-    /* EditTLSVChoiceBox.getSelectionModel() // weiß was gerade ausgewählt wurde
-            .selectedItemProperty() //Eine Property, beobachtbar, ändert sich bei Auswahl wechsel
-    .addListener((obs, old, selected) -> { //Rufe diesen Code auf wenn sich etwas ändert -> Lambda Funktion, old= Vorherige auswahl, selected = neue Auswahl
-        showPhases(selected); //
-    });    */
+        String tlId = editTLSVChoiceBox.getValue();
+        SumoTLSPhase selectedPhase =
+                editTLSVListView.getSelectionModel().getSelectedItem();
+
+        if (tlId == null || selectedPhase == null) {
+            System.out.println(">>> No traffic light or phase selected");
+            return;
+        }
+
+        try {
+            double newDuration =
+                    Double.parseDouble(editTLSVTFDuration.getText());
+
+            String newPhaseDef =
+                    editTLSVTFPhase.getText();
+
+            System.out.println(">>> Old duration = " + selectedPhase.duration);
+            System.out.println(">>> Old phasedef = " + selectedPhase.phasedef);
+
+            selectedPhase.duration = newDuration;
+            selectedPhase.phasedef = newPhaseDef;
+
+            System.out.println(">>> New duration = " + selectedPhase.duration);
+            System.out.println(">>> New phasedef = " + selectedPhase.phasedef);
+
+            TrafficLightDTO trafficLight =
+                    trafficLightMap.get(tlId);
+
+            SimulationManager.getInstance()
+                    .getTraasWrapper()
+                    .updateTrafficLightProgram(trafficLight);
+
+            System.out.println(">>> Phase update sent to SUMO");
+
+            editTLSVListView.refresh();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
 }

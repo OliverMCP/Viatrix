@@ -3,103 +3,72 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
-    <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0"
-                AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                AnchorPane.topAnchor="0.0">
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
+    <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <top>
             <VBox>
-                <MenuBar fx:id="menuBarMain" maxWidth="1.7976931348623157E308" prefHeight="17.0" prefWidth="1280.0"
-                         BorderPane.alignment="CENTER">
+                <MenuBar fx:id="menuBarMain" maxWidth="1.7976931348623157E308" prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
                     <Menu fx:id="menuFile" mnemonicParsing="false" text="File">
-                        <MenuItem fx:id="menuItemOpenSUMOConfig" mnemonicParsing="false" onAction="#openSumoConfig"
-                                  text="Open SUMO Config"/>
-                        <MenuItem fx:id="menuItemReloadSimulation" mnemonicParsing="false" onAction="#reloadSimulation"
-                                  text="Reload Simulation"/>
+                        <MenuItem fx:id="menuItemOpenSUMOConfig" mnemonicParsing="false" onAction="#openSumoConfig" text="Open SUMO Config" />
+                        <MenuItem fx:id="menuItemReloadSimulation" mnemonicParsing="false" onAction="#reloadSimulation" text="Reload Simulation" />
                         <Menu fx:id="menuExportAs" mnemonicParsing="false" text="Export as">
-                            <MenuItem fx:id="menuItemExportAsPDF" mnemonicParsing="false" onAction="#exportAsPDF"
-                                      text="Export as PDF"/>
-                            <MenuItem fx:id="menuItemExportAsCSV" mnemonicParsing="false" onAction="#exportAsCSV"
-                                      text="Export as CSV"/>
+                            <MenuItem fx:id="menuItemExportAsPDF" mnemonicParsing="false" onAction="#exportAsPDF" text="Export as PDF" />
+                            <MenuItem fx:id="menuItemExportAsCSV" mnemonicParsing="false" onAction="#exportAsCSV" text="Export as CSV" />
                         </Menu>
                     </Menu>
                     <Menu fx:id="MenuSimulation" mnemonicParsing="false" text="Simulation">
-                        <MenuItem fx:id="menuItemSettings" mnemonicParsing="false" onAction="#showSettings"
-                                  text="Settings"/>
-                        <MenuItem fx:id="menuItemStart" mnemonicParsing="false" onAction="#playPauseSimulation"
-                                  text="Play / Pause"/>
-                        <MenuItem fx:id="menuItemDoATimeStep" mnemonicParsing="false" onAction="#doTimeStep"
-                                  text="Do a time step"/>
-                        <MenuItem fx:id="menuItemReload" mnemonicParsing="false" onAction="#reloadSimulation"
-                                  text="Reload"/>
+                        <MenuItem fx:id="menuItemSettings" mnemonicParsing="false" onAction="#showSettings" text="Settings" />
+                        <MenuItem fx:id="menuItemStart" mnemonicParsing="false" onAction="#playPauseSimulation" text="Play / Pause" />
+                        <MenuItem fx:id="menuItemDoATimeStep" mnemonicParsing="false" onAction="#doTimeStep" text="Do a time step" />
+                        <MenuItem fx:id="menuItemReload" mnemonicParsing="false" onAction="#reloadSimulation" text="Reload" />
                     </Menu>
                     <Menu fx:id="menuView" mnemonicParsing="false" text="View">
-                        <CheckMenuItem fx:id="menuItemViewControls" mnemonicParsing="false"
-                                       onAction="#switchControlView" selected="true" text="Control View"/>
-                        <CheckMenuItem fx:id="menuItemViewAnalytics" mnemonicParsing="false"
-                                       onAction="#switchAnalyticsView" selected="true" text="Analytics View"/>
+                        <CheckMenuItem fx:id="menuItemViewControls" mnemonicParsing="false" onAction="#switchControlView" selected="true" text="Control View" />
+                        <CheckMenuItem fx:id="menuItemViewAnalytics" mnemonicParsing="false" onAction="#switchAnalyticsView" selected="true" text="Analytics View" />
                         <Menu fx:id="menuThemes" mnemonicParsing="false" text="Themes">
-                            <MenuItem fx:id="menuItemDefaultTheme" mnemonicParsing="false" onAction="#setThemeDefault"
-                                      text="Default JavaFX"/>
-                            <MenuItem fx:id="menuItemPrimerLight" mnemonicParsing="false" onAction="#setThemePrimerLight"
-                                      text="Primer Light"/>
-                            <MenuItem fx:id="menuItemPrimerDark" mnemonicParsing="false" onAction="#setThemePrimerDark"
-                                      text="Primer Dark"/>
-                            <MenuItem fx:id="menuItemCupertinoLight" mnemonicParsing="false" onAction="#setThemeCupertinoLight"
-                                      text="Cupertino Light"/>
-                            <MenuItem fx:id="menuItemCupertinoDark" mnemonicParsing="false" onAction="#setThemeCupertinoDark"
-                                      text="Cupertino Dark"/>
-                            <MenuItem fx:id="menuItemNordLight" mnemonicParsing="false" onAction="#setThemeNordLight"
-                                      text="Nord Light"/>
-                            <MenuItem fx:id="menuItemNordDark" mnemonicParsing="false" onAction="#setThemeNordDark"
-                                      text="Nord Dark"/>
-                            <MenuItem fx:id="menuItemDracula" mnemonicParsing="false" onAction="#setThemeDracula"
-                                      text="Dracula"/>
+                            <MenuItem fx:id="menuItemDefaultTheme" mnemonicParsing="false" onAction="#setThemeDefault" text="Default JavaFX" />
+                            <MenuItem fx:id="menuItemPrimerLight" mnemonicParsing="false" onAction="#setThemePrimerLight" text="Primer Light" />
+                            <MenuItem fx:id="menuItemPrimerDark" mnemonicParsing="false" onAction="#setThemePrimerDark" text="Primer Dark" />
+                            <MenuItem fx:id="menuItemCupertinoLight" mnemonicParsing="false" onAction="#setThemeCupertinoLight" text="Cupertino Light" />
+                            <MenuItem fx:id="menuItemCupertinoDark" mnemonicParsing="false" onAction="#setThemeCupertinoDark" text="Cupertino Dark" />
+                            <MenuItem fx:id="menuItemNordLight" mnemonicParsing="false" onAction="#setThemeNordLight" text="Nord Light" />
+                            <MenuItem fx:id="menuItemNordDark" mnemonicParsing="false" onAction="#setThemeNordDark" text="Nord Dark" />
+                            <MenuItem fx:id="menuItemDracula" mnemonicParsing="false" onAction="#setThemeDracula" text="Dracula" />
                         </Menu>
                         <Menu fx:id="menuSimulationView" mnemonicParsing="false" text="Simulation View">
-                            <MenuItem fx:id="menuItemSimulationView2D" mnemonicParsing="false" onAction="#setView2D"
-                                      text="2D"/>
-                            <MenuItem fx:id="menuItemSimulationView3D" mnemonicParsing="false" onAction="#setView3D"
-                                      text="3D"/>
+                            <MenuItem fx:id="menuItemSimulationView2D" mnemonicParsing="false" onAction="#setView2D" text="2D" />
+                            <MenuItem fx:id="menuItemSimulationView3D" mnemonicParsing="false" onAction="#setView3D" text="3D" />
                         </Menu>
                     </Menu>
                     <Menu fx:id="menuHelp" mnemonicParsing="false" text="Help">
-                        <MenuItem fx:id="menuItemUserDocumentation" mnemonicParsing="false"
-                                  onAction="#openUserDocumentation" text="User Documentation"/>
-                        <MenuItem fx:id="menuItemTechnicalDocumentation" mnemonicParsing="false"
-                                  onAction="#openTechnicalDocumentation" text="Technical Documentation"/>
-                        <MenuItem fx:id="menuItemAboutViatrix" mnemonicParsing="false" onAction="#openAboutView"
-                                  text="About Viatrix"/>
+                        <MenuItem fx:id="menuItemUserDocumentation" mnemonicParsing="false" onAction="#openUserDocumentation" text="User Documentation" />
+                        <MenuItem fx:id="menuItemTechnicalDocumentation" mnemonicParsing="false" onAction="#openTechnicalDocumentation" text="Technical Documentation" />
+                        <MenuItem fx:id="menuItemAboutViatrix" mnemonicParsing="false" onAction="#openAboutView" text="About Viatrix" />
                     </Menu>
                 </MenuBar>
-                <fx:include source="simulation-control-view.fxml"/>
+                <fx:include source="simulation-control-view.fxml" />
             </VBox>
         </top>
         <left>
             <Accordion fx:id="guiViewAccordion">
                 <panes>
-                    <TitledPane fx:id="injectVehiclePane" animated="false" prefHeight="600.0" prefWidth="450.0"
-                                text="Inject Vehicle">
-                        <fx:include source="vehicle-injection-view.fxml"/>
+                    <TitledPane fx:id="injectVehiclePane" animated="false" prefHeight="600.0" prefWidth="450.0" text="Inject Vehicle">
+                        <fx:include source="vehicle-injection-view.fxml" />
                     </TitledPane>
-                    <TitledPane fx:id="editVehiclePane" animated="false" prefHeight="850.0" prefWidth="450.0"
-                                text="Edit Vehicle">
-                        <fx:include source="vehicle-edit-view.fxml"/>
+                    <TitledPane fx:id="editVehiclePane" animated="false" prefHeight="850.0" prefWidth="450.0" text="Edit Vehicle">
+                        <fx:include source="vehicle-edit-view.fxml" />
                     </TitledPane>
-                    <TitledPane fx:id="editTrafficLightPane" animated="false" prefHeight="200.0" prefWidth="450.0"
-                                text="Edit Traffic Light">
+                    <TitledPane fx:id="editTrafficLightPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Edit Traffic Light">
                         <fx:include source="edit-traffic-light-view.fxml" />
                     </TitledPane>
-                    <TitledPane fx:id="analyticsPane" animated="false" prefHeight="200.0" prefWidth="450.0"
-                                text="Analytics">
+                    <TitledPane fx:id="analyticsPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Analytics">
                         <fx:include source="analytics-view.fxml" />
                     </TitledPane>
-                    <TitledPane fx:id="exportPane" animated="false" prefHeight="200.0" prefWidth="450.0"
-                                text="Export Data">
-                        <Label text="Data Export Coming Soon!"/>
+                    <TitledPane fx:id="exportPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Export Data">
+                        <Label text="Data Export Coming Soon!" />
                     </TitledPane>
+               <TitledPane fx:id="AboutViewPane" prefHeight="200.0" prefWidth="200.0" text="About View" >
+                    <fx:include source="about-view.fxml" />
                 </panes>
             </Accordion>
         </left>

@@ -863,6 +863,37 @@ public class TraasWrapper {
         logger.info("Traffic light phase set successfully.");
     }
 
+    //sendet alle Ampel Phasen, mit geänderter Duration und PhaseDef an SUMO
+    public void updateTrafficLightProgram(TrafficLightDTO trafficLight) {
+        handleInvalidConnection();
+        try {
+            String tlsId = trafficLight.getJunction().getId();
+            SumoTLSProgram program = trafficLight.getProgram();
+
+            connection.do_job_set(
+                    Trafficlight.setCompleteRedYellowGreenDefinition(
+                            tlsId,
+                            program
+                    )
+            );
+            logger.info("TrafficLight program updated in SUMO: " + tlsId);
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Failed to update traffic light program", e);
+        }
+    }
+
+    //Git den Index der Aktiven Phase zurück in int
+    public int getActivePhaseIndex(String tlsId) {
+        handleInvalidConnection();
+        try {
+            return (int) connection.do_job_get(
+                    Trafficlight.getPhase(tlsId));
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Failed to get active phase for " + tlsId, e);
+            return -1;
+        }
+    }
+
     /**
      * Setting which program the tls should follow.
      * The program is a pattern of phases the tls follows.
