@@ -56,8 +56,8 @@ public class VehicleEditController {
     private SimulationManager manager;
 
     /**
-     * Initializes the controller class.
-     * This method is automatically called after the fxml file has been loaded.
+     * initializes the controller class.
+     * Tthis method is automatically called after the fxml file has been loaded.
      *
      */
     @FXML
@@ -111,18 +111,16 @@ public class VehicleEditController {
             return;
         }
 
-        // Get VehicleType from selected vehicle
+        // get VehicleType from selected vehicle
         VehicleType type = selectedVehicle.getVehicleType();
 
-        // Synchronize ONLY SUMO-relevant values
+        // synchronize only sumo relevant values
         SimulationManager.getInstance()
                 .getTraasWrapper()
                 .updateVehicleType(type);
     }
 
     // Delete button will write it soon i still dont understand it
-
-
 
 
 }
