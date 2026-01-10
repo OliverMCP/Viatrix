@@ -1,10 +1,8 @@
 package de.fhfrankfurt.viatrix;
 
-import atlantafx.base.theme.PrimerDark;
-import atlantafx.base.theme.PrimerLight;
+import atlantafx.base.theme.Dracula;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController;
-import de.fhfrankfurt.viatrix.gui.view.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +10,6 @@ import javafx.scene.Scene;
 import javafx.scene.SceneAntialiasing;
 import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -65,12 +62,10 @@ public class ViatrixApplication extends Application {
         // Get simulation manager, state and map view
 
         // Load Theme
-        //Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
-        //Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
+        Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
+
 
         SimulationManager manager = SimulationManager.getInstance();
-        //MapView2D mapView = manager.getMapView();
-
 
         logger.info("Loading simulation configuration...");
         // Get the simulation config file

@@ -2,9 +2,18 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<<<<<<< HEAD
 
 <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
     <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+=======
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController">
+    <BorderPane fx:id="mainBorderPane" layoutX="540.0" layoutY="260.0" prefHeight="720.0" prefWidth="1282.0"
+                AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                AnchorPane.topAnchor="0.0">
+>>>>>>> 98f0354b036fe80e392545731f89529fe27dbe27
         <top>
             <VBox>
                 <MenuBar fx:id="menuBarMain" maxWidth="1.7976931348623157E308" prefHeight="17.0" prefWidth="1280.0" BorderPane.alignment="CENTER">
@@ -61,7 +70,16 @@
                     <TitledPane fx:id="editTrafficLightPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Edit Traffic Light">
                         <fx:include source="edit-traffic-light-view.fxml" />
                     </TitledPane>
+<<<<<<< HEAD
                     <TitledPane fx:id="analyticsPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Analytics">
+=======
+                    <TitledPane fx:id="filterPane" animated="false" prefHeight="200.0" prefWidth="450.0"
+                    text="Filter">
+
+                    </TitledPane>
+                    <TitledPane fx:id="analyticsPane" animated="false" prefHeight="200.0" prefWidth="450.0"
+                                text="Analytics">
+>>>>>>> 98f0354b036fe80e392545731f89529fe27dbe27
                         <fx:include source="analytics-view.fxml" />
                     </TitledPane>
                     <TitledPane fx:id="exportPane" animated="false" prefHeight="200.0" prefWidth="450.0" text="Export Data">
