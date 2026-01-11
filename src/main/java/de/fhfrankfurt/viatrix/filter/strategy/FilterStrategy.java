@@ -2,6 +2,7 @@ package de.fhfrankfurt.viatrix.filter.strategy;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.filter.model.FilterOperator;
+
 import java.util.function.Predicate;
 
 /**

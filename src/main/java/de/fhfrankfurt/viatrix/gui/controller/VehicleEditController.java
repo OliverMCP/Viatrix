@@ -1,8 +1,8 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
+import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

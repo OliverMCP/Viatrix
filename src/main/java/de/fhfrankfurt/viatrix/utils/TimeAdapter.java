@@ -1,5 +1,8 @@
 package de.fhfrankfurt.viatrix.utils;
 
+/**
+ * Utility class for the Viatrix-application containing static util-methods.
+ */
 public class TimeAdapter {
 
     /**

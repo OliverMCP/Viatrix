@@ -113,6 +113,10 @@ public enum VehicleClass {
         return list;
     }
 
+    /**
+     * Get a List of Strings containing all VehicleClasses in lowercase.
+     * @return the List of VehicleClasses.
+     */
     public static List<String> toList() {
         List<String> list = new ArrayList<>();
         for (VehicleClass vc : VehicleClass.values()) {

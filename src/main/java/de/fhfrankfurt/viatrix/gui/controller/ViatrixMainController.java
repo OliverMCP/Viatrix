@@ -6,7 +6,6 @@ import de.fhfrankfurt.viatrix.core.analytics.export.PDFExporter;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
-import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
@@ -61,6 +60,9 @@ public class ViatrixMainController {
     private final SimulationState state;
     private final TraasWrapper wrapper;
 
+    /**
+     * Constructs the ViatrixMainController and initializes simulation components.
+     */
     public ViatrixMainController() {
         this.manager = SimulationManager.getInstance();
         this.wrapper = manager.getTraasWrapper();
@@ -92,17 +94,17 @@ public class ViatrixMainController {
         scrollPane.setFitToWidth(true);
         this.filterPane.setContent(scrollPane);
 
-        // WICHTIG: AnalyticsController laden
+        // IMPORTANT: Load AnalyticsController
         try {
             // Lade die Analytics-FXML
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(getClass().getResource("/de/fhfrankfurt/viatrix/analytics-view.fxml"));
-            Node analyticsContent = loader.load(); // FXML laden
+            Node analyticsContent = loader.load(); // Load FXML
 
-            // Controller holen
+            // Get Controller
             analyticsController = loader.getController();
 
-            // TitledPane setzen
+            // Set TitledPane
             analyticsPane.setContent(analyticsContent);
 
             // Debug
@@ -118,19 +120,28 @@ public class ViatrixMainController {
         }
     }
 
+    /**
+     * Opens and loads a SUMO configuration file into the simulation manager.
+     */
     public void openSumoConfig() {
         manager.reloadCurrentSimulation();
         manager.loadSimulation();
         logger.info("SUMO configuration file loaded successfully.");
     }
 
+    /**
+     * Triggers a reload of the currently active simulation.
+     */
     public void reloadSimulation() {
         manager.reloadCurrentSimulation();
     }
 
+    /**
+     * Exports the current simulation data and charts as a PDF document.
+     * @throws Exception if data retrieval or export fails
+     */
     public void exportAsPDF() throws Exception {
         List<VehicleDTO> vehicles = wrapper.getVehicleList();
-        List<LaneDTO> lanes = state.getLanes();
         List<TrafficLightDTO> trafficLights = state.getTrafficLights();
         AnalyticsService analyticsService = new AnalyticsService();
         AnalyticsResult analyticsResult = analyticsService.calculateAnalytics(vehicles);
@@ -145,11 +156,10 @@ public class ViatrixMainController {
         try {
             PDFExporter.newDocument(fileName);
             PDFExporter.addVehicles(vehicles);
-            //PDFExporter.addLanes(lanes);
             PDFExporter.addTrafficLights(trafficLights);
             PDFExporter.addAnalytics(analyticsResult);
 
-            // WICHTIG: Charts nur exportieren wenn analyticsController existiert
+            // IMPORTANT: Only export charts if analyticsController exists
             if (analyticsController != null) {
                 PDFExporter.addImages(analyticsController.getImages());
             } else {
@@ -170,9 +180,11 @@ public class ViatrixMainController {
         }
     }
 
+    /**
+     * Exports simulation data to multiple CSV files.
+     */
     public void exportAsCSV() {
         List<VehicleDTO> vehicles = state.getVehicles();
-        List<LaneDTO> lanes = state.getLanes();
         List<TrafficLightDTO> trafficLights = state.getTrafficLights();
 
         AnalyticsService analyticsService = new AnalyticsService();
@@ -187,13 +199,11 @@ public class ViatrixMainController {
 
         String[] fileParts = initialFileName.split("\\.csv");
         String vehicleFileName = fileParts[0] + "_vehicles.csv";
-        String laneFileName = fileParts[0] + "_lanes.csv";
         String trafficLightFileName = fileParts[0] + "_traffic_lights.csv";
         String analyticsFileName = fileParts[0] + "_analytics.csv";
 
         try {
             CSVExporter.exportVehicles(vehicles, vehicleFileName);
-            //CSVExporter.exportLanes(lanes, laneFileName);
             CSVExporter.exportTrafficLights(trafficLights, trafficLightFileName);
             CSVExporter.exportAnalytics(analyticsResult, analyticsFileName);
             logger.info("Analytics data successfully exported as CSV.");
@@ -209,21 +219,30 @@ public class ViatrixMainController {
         }
     }
 
-    // Rest des Codes bleibt gleich...
-    // showSettings(), playPauseSimulation(), etc.
-
+    /**
+     * Displays the settings dialog.
+     */
     public void showSettings() {
         DialogUtils.showAlert(Alert.AlertType.NONE, "Settings", null, "Settings dialog is not yet implemented.");
     }
 
+    /**
+     * Toggles the play/pause state of the simulation.
+     */
     public void playPauseSimulation() {
         manager.switchPause();
     }
 
+    /**
+     * Triggers a single time step in the simulation.
+     */
     public void doTimeStep() {
         manager.doTimeStep();
     }
 
+    /**
+     * Toggles the visibility of the control views based on menu item selection.
+     */
     public void switchControlView() {
         if (menuItemViewControls.isSelected()) {
             showControlViews();
@@ -232,6 +251,9 @@ public class ViatrixMainController {
         hideControlViews();
     }
 
+    /**
+     * Toggles the visibility of the analytics view based on menu item selection.
+     */
     public void switchAnalyticsView() {
         if (menuItemViewAnalytics.isSelected()) {
             showAnalyticsView();
@@ -240,72 +262,123 @@ public class ViatrixMainController {
         hideAnalyticsView();
     }
 
+    /**
+     * Adds the simulation control panes to the side accordion.
+     */
     private void showControlViews() {
         if (guiViewAccordion.getPanes().contains(injectVehiclePane)) return;
         guiViewAccordion.getPanes().addAll(0, List.of(injectVehiclePane, editVehiclePane, editTrafficLightPane));
     }
 
+    /**
+     * Removes the simulation control panes from the side accordion.
+     */
     private void hideControlViews() {
         guiViewAccordion.getPanes().removeAll(injectVehiclePane, editVehiclePane, editTrafficLightPane);
     }
 
+    /**
+     * Adds the analytics and filter panes to the side accordion.
+     */
     private void showAnalyticsView() {
         if (guiViewAccordion.getPanes().contains(analyticsPane)) return;
         guiViewAccordion.getPanes().addAll(analyticsPane, filterPane);
     }
 
+    /**
+     * Removes the analytics and filter panes from the side accordion.
+     */
     private void hideAnalyticsView() {
         guiViewAccordion.getPanes().removeAll(analyticsPane, filterPane);
     }
 
+    /**
+     * Sets the application theme to the system default.
+     */
     public void setThemeDefault() {
         Application.setUserAgentStylesheet(null);
     }
 
+    /**
+     * Sets the application theme to Primer Light.
+     */
     public void setThemePrimerLight() {
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Primer Dark.
+     */
     public void setThemePrimerDark() {
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Cupertino Light.
+     */
     public void setThemeCupertinoLight() {
         Application.setUserAgentStylesheet(new CupertinoLight().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Cupertino Dark.
+     */
     public void setThemeCupertinoDark() {
         Application.setUserAgentStylesheet(new CupertinoDark().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Nord Light.
+     */
     public void setThemeNordLight() {
         Application.setUserAgentStylesheet(new NordLight().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Nord Dark.
+     */
     public void setThemeNordDark() {
         Application.setUserAgentStylesheet(new NordDark().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the application theme to Dracula.
+     */
     public void setThemeDracula() {
         Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
     }
 
+    /**
+     * Sets the viewport to 2D mode.
+     */
     public void setView2D() {
 
     }
 
+    /**
+     * Sets the viewport to 3D mode.
+     */
     public void setView3D() {
 
     }
 
+    /**
+     * Opens the user documentation.
+     */
     public void openUserDocumentation() {
 
     }
 
+    /**
+     * Opens the technical documentation.
+     */
     public void openTechnicalDocumentation() {
 
     }
 
+    /**
+     * Opens the "About" view of the application.
+     */
     public void openAboutView() {
 
     }

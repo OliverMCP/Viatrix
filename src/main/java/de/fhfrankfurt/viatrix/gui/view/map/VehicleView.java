@@ -65,8 +65,6 @@ public class VehicleView extends Circle {
                 )
         );
         timeline.play();
-
-
     }
 
     /**

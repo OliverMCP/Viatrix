@@ -6,10 +6,21 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
 
+/**
+ * Graphical representation of a road junction in the simulation map.
+ * * <p>This class extends {@link Polygon} to render the shape of a junction
+ * based on the coordinates provided by a {@link JunctionDTO}.</p>
+ */
 public class JunctionView extends Polygon {
 
-    private JunctionDTO junction;
+    /** The data transfer object containing the junction's model data. */
+    private final JunctionDTO junction;
 
+    /**
+     * Constructs a new JunctionView based on the provided JunctionDTO.
+     *
+     * @param junction The {@link JunctionDTO} containing the shape coordinates and data.
+     */
     public JunctionView(JunctionDTO junction) {
         super(junction.getShape());
         this.junction = junction;
