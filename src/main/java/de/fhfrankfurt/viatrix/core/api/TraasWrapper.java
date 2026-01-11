@@ -316,6 +316,18 @@ public class TraasWrapper {
     }
 
     /**
+     * Removes a vehicle from the current simulation.
+     * @param vehicle the vehicle to be removed
+     * @throws Exception if the connection to SUMO or the vehicle doesn't exist.
+     */
+    public void removeVehicle(VehicleDTO vehicle) throws Exception {
+        logger.log(Level.INFO, "Removing vehicle: " + vehicle.getId());
+        String id = vehicle.getId();
+        byte reason = Constants.REMOVE_TELEPORT;
+        connection.do_job_set(Vehicle.remove(id, reason));
+    }
+
+    /**
      * This method requests a running SUMO-Simulation for a vehicle and converts it into a {@link VehicleDTO}.
      *
      * @param id the ID of the vehicle.
@@ -470,7 +482,6 @@ public class TraasWrapper {
 
             SumoStringList allowed = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
             SumoStringList disallowed = (SumoStringList) connection.do_job_get(Lane.getDisallowed(laneID));
-
             // Alle bekannten vClasses
             for (String vClass : VehicleClass.toList()) {
 
