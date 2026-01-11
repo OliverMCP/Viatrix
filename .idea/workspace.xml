@@ -7,8 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method">
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -224,7 +223,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768139149832</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method">
+      <option name="closed" value="true" />
+      <created>1768142698852</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1768142698852</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -249,6 +256,7 @@
     <MESSAGE value="Update Readme" />
     <MESSAGE value="Added Missing JavaDoc" />
     <MESSAGE value="Fixes:&#10;- Fix merging issues&#10;- Add documentation to filter classes&#10;- Fix small styling issues for filters&#10;- Add VehicleEmissionParams.java&#10;- Modify VehicleClass.java (each vClass stores the corresponding EmissionParams) &#10;- Update README.md" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixes:&#10;- Fix merging issues&#10;- Add documentation to filter classes&#10;- Fix small styling issues for filters&#10;- Add VehicleEmissionParams.java&#10;- Modify VehicleClass.java (each vClass stores the corresponding EmissionParams) &#10;- Update README.md" />
+    <MESSAGE value="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method" />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method" />
   </component>
 </project>

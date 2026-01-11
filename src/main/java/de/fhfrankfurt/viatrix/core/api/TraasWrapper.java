@@ -317,12 +317,11 @@ public class TraasWrapper {
 
     /**
      * Removes a vehicle from the current simulation.
-     * @param vehicle the vehicle to be removed
+     * @param id the ID of the vehicle to be removed.
      * @throws Exception if the connection to SUMO or the vehicle doesn't exist.
      */
-    public void removeVehicle(VehicleDTO vehicle) throws Exception {
+    public void removeVehicle(String id) throws Exception {
         logger.log(Level.INFO, "Removing vehicle: " + vehicle.getId());
-        String id = vehicle.getId();
         byte reason = Constants.REMOVE_TELEPORT;
         connection.do_job_set(Vehicle.remove(id, reason));
     }
