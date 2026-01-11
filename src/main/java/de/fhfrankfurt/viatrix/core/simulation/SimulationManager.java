@@ -203,7 +203,6 @@ public class SimulationManager {
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
             wrapper.pollTLSProgram(simulationState.getTrafficLights());
-//            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
@@ -238,7 +237,7 @@ public class SimulationManager {
         paused = true;
         mapView.resetMapView();
         simulationState.resetState();
-        //initSimulationState();
+        initSimulationState();
 
         try {
             wrapper.reloadCurrentSimulation();

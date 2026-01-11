@@ -396,7 +396,6 @@ public class PDFExporter {
 
         addMetricRow(table, "Total CO2", r.getTotalCO2(), "g", false);
         addMetricRow(table, "Avg CO2", r.getAvgCO2(), "g", true);
-        addMetricRow(table, "Avg CO2", r.getAvgCO2(), "g", true);
 
         document.add(table);
         document.add(Chunk.NEWLINE);
@@ -478,10 +477,7 @@ public class PDFExporter {
             img.setSpacingAfter(10);
 
             document.add(Chunk.NEWLINE);
-            document.add(new Paragraph("Visual Analytics Chart",
-                    new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD, BaseColor.DARK_GRAY)));
             document.add(img);
-            document.add(Chunk.NEWLINE);
         }
     }
 
@@ -494,6 +490,9 @@ public class PDFExporter {
      */
     public static void addImages(List<BufferedImage> images) throws Exception {
         if (images == null || images.isEmpty()) return;
+
+        document.add(new Paragraph("Visual Analytics Chart",
+                new Font(Font.FontFamily.HELVETICA, 12, Font.BOLD, BaseColor.DARK_GRAY)));
 
         for (BufferedImage img : images) {
             addImage(img);

@@ -14,7 +14,7 @@
     <VBox prefWidth="400" spacing="15">
         <children>
             <!-- Emissions LineChart -->
-            <LineChart fx:id="emissionsLineChart" title="Emissions">
+            <LineChart fx:id="emissionsLineChart" title="CO2 Emissions">
                 <xAxis>
                     <NumberAxis fx:id="emissionsXAxis" label="Time [s]"/>
                 </xAxis>
@@ -34,7 +34,7 @@
             </LineChart>
 
             <!-- Energy Consumption LineChart -->
-            <LineChart fx:id="consumptionLineChart" title="Energy Consumption">
+            <LineChart fx:id="consumptionLineChart" title="Fuel Consumption">
                 <xAxis>
                     <NumberAxis fx:id="consumptionXAxis" label="Time [s]"/>
                 </xAxis>
