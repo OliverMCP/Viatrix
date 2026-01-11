@@ -5,7 +5,6 @@ import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * Controller class for editing vehicle properties in the simulation.
@@ -13,11 +12,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class VehicleEditController {
 
     @FXML
-    private TableView vehicleTableView;
-
-    @FXML
-    private TableColumn<VehicleDTO, String> tableColumnID,
+    private TableColumn tableColumnID,
+            tableColumnVType,
+            tableColumnRoute,
             tableColumnLane,
+            tableColumnLanePos,
             tableColumnPosX,
             tableColumnPosY,
             tableColumnSpeed;
@@ -65,14 +64,6 @@ public class VehicleEditController {
         vehicleData = manager.getSimulationState().getVehicles();
 
         // TODO: Set up table columns and other UI components
-        tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
-        tableColumnLane.setCellValueFactory(cell -> cell.getValue().laneProperty());
-        tableColumnPosX.setCellValueFactory(cell -> cell.getValue().xProperty());
-        tableColumnPosY.setCellValueFactory(cell -> cell.getValue().yProperty());
-        tableColumnSpeed.setCellValueFactory(cell -> cell.getValue().speedProperty());
-
-        vehicleTableView.setItems(vehicleData);
-
     }
 
 }

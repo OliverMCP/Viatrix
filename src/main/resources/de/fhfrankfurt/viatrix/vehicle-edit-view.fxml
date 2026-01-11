@@ -3,7 +3,8 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.*?>
+
 <ScrollPane hbarPolicy="NEVER" hvalue="0.5" prefHeight="920.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.VehicleEditController">
     <padding>
         <Insets top="12.0" />
@@ -12,9 +13,10 @@
         <padding>
             <Insets left="12.0" right="12.0" />
         </padding>
-        <TableView fx:id="vehicleTableView" prefHeight="176.0" prefWidth="372.0">
+        <TableView prefHeight="176.0" prefWidth="372.0">
             <columns>
-                <TableColumn fx:id="tableColumnID" editable="false" prefWidth="64.0" sortable="false" text="ID" />
+                <TableColumn fx:id="tableColumnID" prefWidth="64.0" text="ID" />
+                <TableColumn fx:id="tableColumnVType" prefWidth="64.0" text="vType" />
                 <TableColumn fx:id="tableColumnLane" prefWidth="64.0" text="LaneID" />
                 <TableColumn fx:id="tableColumnPosX" prefWidth="60.0" text="X" />
                 <TableColumn fx:id="tableColumnPosY" prefWidth="60.0" text="Y" />
@@ -81,9 +83,6 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints />
-            <RowConstraints />
-            <RowConstraints />
             </rowConstraints>
             <padding>
                 <Insets bottom="12.0" left="12.0" right="12.0" />
@@ -102,7 +101,7 @@
             <ComboBox fx:id="comboVClass" prefHeight="25.0" prefWidth="191.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField fx:id="txtLength" alignment="CENTER_RIGHT" promptText="Vehicle Length" text="4.4" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <TextField fx:id="txtMinGap" alignment="CENTER_RIGHT" promptText="Minimum Gap" text="2.5" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <TextField fx:id="txtMaxSpeed" alignment="CENTER_RIGHT" promptText="Max Speed in m/s" text="55.56" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <TextField fx:id="txtMaxSpeed" alignment="CENTER_RIGHT" promptText="Maxi Speed in m/s" text="55.56" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             <TextField fx:id="txtAccel" alignment="CENTER_RIGHT" promptText="Acceleration" text="2.6" GridPane.columnIndex="1" GridPane.rowIndex="5" />
             <TextField fx:id="txtDecel" alignment="CENTER_RIGHT" promptText="Deceleration" text="4.5" GridPane.columnIndex="1" GridPane.rowIndex="6" />
             <Slider fx:id="sliderImperfection" blockIncrement="0.1" max="1.0" value="0.5" GridPane.columnIndex="1" GridPane.rowIndex="7" />

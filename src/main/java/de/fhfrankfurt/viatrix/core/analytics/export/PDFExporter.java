@@ -187,6 +187,11 @@ public class PDFExporter {
 
         addMetric(table, "Average Speed", r.getAvgSpeed());
 
+        addMetric(table, "Average Acceleration", r.getAvgAcceleration());
+        addMetric(table, "Average Deceleration", r.getAvgDeceleration());
+
+        addMetric(table, "Speed Deviation", r.getAvgSpeedDeviation());
+
         addMetric(table, "Stopped Count", r.getStoppedCount());
 
         addMetric(table, "Total Fuel Consumption", r.getTotalFuelConsumption());
@@ -269,38 +274,26 @@ public class PDFExporter {
     // ------------------------ IMAGE SUPPORT -----------------------------
 
     /**
-     * Adds a single chart image to the PDF document.
+     * Adds a list of images to the document (fully optional).
      *
-     * @param bImg The BufferedImage (e.g. JavaFX chart snapshot) to add.
-     * @throws Exception If adding the image fails.
+     * @throws Exception If adding images fails.
+     * @param images The list of images to add.
      */
-    public static void addImage(java.awt.image.BufferedImage bImg) throws Exception {
-        if (bImg == null) return; // nichts tun, wenn null
-
-        // Konvertiere BufferedImage zu iText Image
-        Image img = fromBufferedImage(bImg);
-
-        if (img != null) {
-            img.scaleToFit(500, 350);                 // Größe anpassen
-            img.setAlignment(Element.ALIGN_CENTER);   // zentrieren
-            document.add(Chunk.NEWLINE);
-            document.add(img);                        // Bild ins PDF einfügen
-            document.add(Chunk.NEWLINE);
-        }
-    }
-    /**
-     * Adds multiple chart images to the PDF document.
-     *
-     * @param images List of BufferedImages to add.
-     * @throws Exception If adding an image fails.
-     */
-    public static void addImages(List<java.awt.image.BufferedImage> images) throws Exception {
+    public static void addImages(List<Image> images) throws Exception {
         if (images == null || images.isEmpty()) return;
 
-        for (java.awt.image.BufferedImage img : images) {
-            addImage(img);
+        document.add(Chunk.NEWLINE);
+        document.add(new Paragraph("Attached Images:", titleFont));
+        document.add(Chunk.NEWLINE);
+
+        for (Image img : images) {
+            img.scaleToFit(500, 350);
+            img.setAlignment(Element.ALIGN_CENTER);
+            document.add(img);
+            document.add(Chunk.NEWLINE);
         }
     }
+
     /**
      * Loads PNG/JPG from a file on disk.
      *

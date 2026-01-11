@@ -11,11 +11,13 @@ import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import de.fhfrankfurt.viatrix.gui.view.filter.FilterView;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Accordion;
+import javafx.scene.control.Alert;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.TitledPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
@@ -31,9 +33,6 @@ import java.util.logging.Logger;
  */
 public class ViatrixMainController {
     private final Logger logger = Logger.getLogger(ViatrixMainController.class.getName());
-
-    @FXML
-    public TitledPane filterPane;
 
     @FXML
     private BorderPane mainBorderPane;
@@ -63,6 +62,7 @@ public class ViatrixMainController {
         this.manager = SimulationManager.getInstance();
         this.wrapper = manager.getTraasWrapper();
         this.state = manager.getSimulationState();
+
     }
 
     /**
@@ -85,10 +85,6 @@ public class ViatrixMainController {
     public void initialize() throws IOException {
         // Initialization code here
         mainBorderPane.setCenter(manager.getMapView());
-        ScrollPane scrollPane = new ScrollPane();
-        scrollPane.setContent(new FilterView());
-        scrollPane.setFitToWidth(true);
-        this.filterPane.setContent(scrollPane);
     }
 
     public void openSumoConfig() {

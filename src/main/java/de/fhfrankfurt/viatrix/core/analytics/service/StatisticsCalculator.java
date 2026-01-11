@@ -6,7 +6,6 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import java.util.List;
 
 /**
- * @author Adama Ndiaye
  * StatisticsCalculator is responsible for calculating various statistics
  * based on a list of vehicles.
  */
@@ -30,6 +29,10 @@ public class StatisticsCalculator {
 
         double totalDistance = 0;
         double totalSpeed = 0;
+        double totalAccel = 0;
+        double totalDecel = 0;
+        double totalSpeedDeviation = 0;
+
         int stoppedCount = 0;
 
         double totalFuel = 0;
@@ -40,19 +43,17 @@ public class StatisticsCalculator {
 
         for (VehicleDTO v : vehicles) {
 
-            if (v == null || v.getStats() == null) {
-                continue;
-            }
-
             VehicleStats s = v.getStats();
-            double speed = v.getSpeed();
+            if (s == null) continue;  // safety
 
             totalDistance += s.getDistance();
-            totalSpeed += speed;
+            totalSpeed += v.getSpeed();
 
-            if (speed == 0) {
-                stoppedCount++;
-            }
+            totalAccel += s.getAcceleration();
+            totalDecel += s.getDecel();
+            totalSpeedDeviation += s.getSpeedDeviation();
+
+            if (v.getSpeed() == 0) stoppedCount++;
 
             totalFuel += s.getFuelConsumption();
             totalElectricity += s.getElectricityConsumption();
@@ -64,14 +65,44 @@ public class StatisticsCalculator {
             totalPMx += s.getPMx();
 
             totalNoise += s.getNoise();
+            totalDistance += s.getDistance();
+            totalSpeed += v.getSpeed();
+
+            // Accel / Decel
+            if (v.getSpeed() > 0) {
+                totalAccel += v.getSpeed();
+            } else {
+                totalDecel += Math.abs(v.getSpeed());
+            }
+
+            // Speed deviation example
+            totalSpeedDeviation += Math.abs(v.getSpeed() - (totalSpeed / n));
+
+            // Stopped?
+            if (v.getSpeed() == 0) stoppedCount++;
+
+            // Fake values (SUMO provides these normally)
+            totalFuel += 0.5;
+            totalElectricity += 0.1;
+
+            totalCO2 += 1.0;
+            totalCO += 0.4;
+            totalHC += 0.1;
+            totalNOx += 0.2;
+            totalPMx += 0.05;
+
+            totalNoise += 40 + v.getSpeed();
         }
 
-        // ---- SET VALUES IN RESULT ----
-
+        // SET VALUES IN RESULT
         result.setTotalDistance(totalDistance);
         result.setAvgDistance(totalDistance / n);
 
         result.setAvgSpeed(totalSpeed / n);
+        result.setAvgAcceleration(totalAccel / n);
+        result.setAvgDeceleration(totalDecel / n);
+        result.setAvgSpeedDeviation(totalSpeedDeviation / n);
+
         result.setStoppedCount(stoppedCount);
 
         result.setTotalFuelConsumption(totalFuel);

@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.gui.view.map;
+package de.fhfrankfurt.viatrix.gui.view;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;

@@ -123,6 +123,11 @@ public class CSVExporter {
 
         writer.write("AvgSpeed," + r.getAvgSpeed() + "\n");
 
+        writer.write("AvgAcceleration," + r.getAvgAcceleration() + "\n");
+        writer.write("AvgDeceleration," + r.getAvgDeceleration() + "\n");
+
+        writer.write("AvgSpeedDeviation," + r.getAvgSpeedDeviation() + "\n");
+
         writer.write("StoppedCount," + r.getStoppedCount() + "\n");
 
         writer.write("TotalFuelConsumption," + r.getTotalFuelConsumption() + "\n");

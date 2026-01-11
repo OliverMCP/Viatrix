@@ -4,7 +4,6 @@ import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.StressTest;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleClass;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
@@ -33,7 +32,7 @@ import java.util.logging.Logger;
  * which will also control the wrapper and call the most methods of this class.</p>
  *
  * @author Oliver
- * /
+ */
 public class TraasWrapper {
     /*
     TODO:
@@ -50,10 +49,6 @@ public class TraasWrapper {
     private File sumoConfigFile;
     private String port = "8813";
     private double stepLength = 0.2; // Default step-length of 1/30 seconds
-
-    // Cache routable edges for random route generation
-    private Map<String, List<String>> routableEdgesByVClass = new HashMap<>();
-    private boolean cacheInitialized = false;
 
     //endregion
 
@@ -299,10 +294,7 @@ public class TraasWrapper {
         VehicleType type = vehicle.getVehicleType();
 
         // Vehicle Info
-        //Constants.DEPARTFLAG
-        //connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, 0, (byte) 0));
-        connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(),
-                Integer.parseInt(vehicle.getDepart()), Constants.DEPARTFLAG_POS_FREE, 0, (byte) Constants.DEPARTFLAG_LANE_ALLOWED_FREE));
+        connection.do_job_set(Vehicle.add(id, type.getId(), vehicle.getRouteId(), Integer.parseInt(vehicle.getDepart()), 0, 0, (byte) 0));
         connection.do_job_set(Vehicle.setLength(id, type.getLength()));
         connection.do_job_set(Vehicle.setMaxSpeed(id, type.getMaxSpeed()));
 
@@ -312,6 +304,8 @@ public class TraasWrapper {
         connection.do_job_set(Vehicle.setDecel(id, type.getDecel()));
         connection.do_job_set(Vehicle.setTau(id, type.getTau()));
         connection.do_job_set(Vehicle.setImperfection(id, type.getSigma()));
+
+        logger.log(Level.INFO, "Successfully injected vehicle: " + vehicle.getId());
         //connection.do_job_set(Vehicle.addFull(id, vehicle.getRouteId(), type.getId(), "now", "0", "0", "max", "current", "max",)
     }
 
@@ -407,22 +401,15 @@ public class TraasWrapper {
         return (SumoStringList) connection.do_job_get(Simulation.getArrivedIDList());
     }
 
-    public Boolean simulationContainsVehicle(String id) throws Exception {
-        SumoStringList vehiclesIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
-        return vehiclesIds.contains(id);
-    }
-
     public void updateVehicleStats(List<VehicleDTO> vehicles) throws Exception {
         for (VehicleDTO vehicle : vehicles) {
-            // Skip removed vehicles
-            if (!simulationContainsVehicle(vehicle.getId())) continue;
             // Make sure VehicleStats is not null
             if (vehicle.getStats() == null) vehicle.setStats(new VehicleStats());
-
             String id = vehicle.getId();
             VehicleStats stats = vehicle.getStats();
 
-            vehicle.setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)));
+            stats.setAcceleration((double) connection.do_job_get(Vehicle.getAccel(id)));
+            stats.setDecel((double) connection.do_job_get(Vehicle.getDecel(id)));
             stats.setDistance((double) connection.do_job_get(Vehicle.getDistance(id)));
             stats.setFuelConsumption((double) connection.do_job_get(Vehicle.getFuelConsumption(id)));
             stats.setElectricityConsumption((double) connection.do_job_get(Vehicle.getElectricityConsumption((id))));
@@ -433,8 +420,11 @@ public class TraasWrapper {
             stats.setPMx((double) connection.do_job_get(Vehicle.getPMxEmission(id)));
             stats.setNoise((double) connection.do_job_get(Vehicle.getNoiseEmission(id)));
 
-            ///*
+            /*
             // For Testing
+            String statsInfo1 = String.format(
+                    "Accel: %.2f, Decel: %.2f, Speed Deviation: %.2f, Distance: %.2f",
+                    stats.getAcceleration(), stats.getDecel(), stats.getSpeedDeviation(), stats.getDistance());
             String statsInfo2 = String.format(
                     "FuelConsumption: %.2f, ElectricityConsumption: %.2f",
                     stats.getFuelConsumption(), stats.getElectricityConsumption());
@@ -442,52 +432,16 @@ public class TraasWrapper {
                     "CO2: %.2f, CO: %.2f, HC: %.2f, NOx: %.2f, PMx: %.2f, Noise: %.2f",
                     stats.getCO2(), stats.getCO(), stats.getHC(), stats.getNOx(), stats.getPMx(), stats.getNoise());
 
-            //Runtime.getRuntime().exec("cls");
-
-//            System.out.println("Stats for " + id + ": ");
-//            System.out.println(statsInfo1);
-//            System.out.println(statsInfo2);
-//            System.out.println(statsInfo3);
-//            System.out.flush();
-//            System.out.print("\033[H\033[2J");
-//            System.out.flush();
-
-            //*/
+            System.out.println("Stats for " + id + ": ");
+            System.out.println(statsInfo1);
+            System.out.println(statsInfo2);
+            System.out.println(statsInfo3);
+            */
 
         }
 
 
     }
-
-    private void initRouteCache() throws Exception {
-        if (cacheInitialized) return;
-
-        List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
-
-        for (String laneID : laneIds) {
-            String edgeID = (String) connection.do_job_get(Lane.getEdgeID(laneID));
-            if (edgeID.startsWith(":")) continue;
-
-            SumoStringList allowed = (SumoStringList) connection.do_job_get(Lane.getAllowed(laneID));
-            SumoStringList disallowed = (SumoStringList) connection.do_job_get(Lane.getDisallowed(laneID));
-
-            // Alle bekannten vClasses
-            for (String vClass : VehicleClass.toList()) {
-
-                boolean allowedHere = allowed.isEmpty() || allowed.contains(vClass.toLowerCase());
-                boolean disallowedHere = disallowed.contains("all") || disallowed.contains(vClass.toLowerCase());
-
-                if (!allowedHere || disallowedHere) continue;
-
-                routableEdgesByVClass
-                        .computeIfAbsent(vClass, k -> new ArrayList<>())
-                        .add(edgeID);
-            }
-        }
-
-        cacheInitialized = true;
-    }
-
 
     /**
      * This method creates and assigns a random route to a vehicle.
@@ -496,35 +450,37 @@ public class TraasWrapper {
      */
     public void assignNewRandomRoute(VehicleDTO vehicle) throws Exception {
         logger.log(Level.INFO, "Creating a new random route for vehicle: " + vehicle.getId());
-        initRouteCache();
 
-        String vClass = vehicle.getVehicleType().getVClass().toLowerCase();
-        List<String> edges = routableEdgesByVClass.get(vClass);
+        // Get all edges
+        List<String> rawEdges = (SumoStringList) connection.do_job_get(Edge.getIDList());
+        List<String> startEdges = new ArrayList<>();
+        List<String> endEdges = new ArrayList<>();
 
-        if (edges == null || edges.isEmpty()) {
-            throw new IllegalStateException("No routable edges for " + vClass);
-        }
-
-        Random r = new Random();
-
-        for (int i = 0; i < 20; i++) {
-            String start = edges.get(r.nextInt(edges.size()));
-            String end   = edges.get(r.nextInt(edges.size()));
-
-            SumoStage route = (SumoStage) connection.do_job_get(
-                    Simulation.findRoute(start, end,
-                            vehicle.getVehicleType().getId(),
-                            Double.parseDouble(vehicle.getDepart()),
-                            Constants.ROUTING_MODE_DEFAULT)
-            );
-
-            if (!route.edges.isEmpty()) {
-                connection.do_job_set(Route.add(vehicle.getId(), route.edges));
-                return;
+        // Split into start and end-edges
+        for (String edge : rawEdges) {
+            if (edge.startsWith(":")) {
+                startEdges.add(edge);
+                continue;
             }
+            endEdges.add(edge);
         }
 
-        throw new RuntimeException("Could not find valid route after retries");
+        // Get random start and end edges
+        Random random = new Random();
+        String start = startEdges.get(random.nextInt(startEdges.size()));
+        String end = endEdges.get(random.nextInt(endEdges.size()));
+
+        // Route parameters
+        double depart = Double.parseDouble(vehicle.getDepart());
+        String vType = vehicle.getVehicleType().getId();
+        int ROUTE_MODE = Constants.ROUTING_MODE_DEFAULT;
+
+        // Find a route
+        SumoStage route = (SumoStage) connection.do_job_get(Simulation.findRoute(start, end, vType, depart, ROUTE_MODE));
+
+        // Assign route to vehicle
+        String vehicleID = vehicle.getId();
+        connection.do_job_set(Route.add(vehicle.getId(), route.edges));
     }
 
     /**
@@ -644,6 +600,8 @@ public class TraasWrapper {
                         .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                         .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)))
                         .setArrived(false);
+
+
             }
 
             logger.fine("Successfully polled vehicle data.");
@@ -691,12 +649,11 @@ public class TraasWrapper {
         logger.info("Getting vehicle type IDs");
 
         try {
-            List<String> typeIDs = (SumoStringList) connection.do_job_get(Vehicletype.getIDList());
-            return typeIDs.stream().filter(id -> id.contains("@")).toList();
-
+            return (SumoStringList) connection.do_job_get(Vehicletype.getIDList());
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Could not retrieve vehicle type IDs.", ex);
         }
+
         return null;
     }
 
@@ -737,78 +694,117 @@ public class TraasWrapper {
     /**
      * This method gets all traffic lights of the current simulation.
      *
-     * @return a list of traffic lights as {@link TrafficLightDTO}
-     * @throws Exception if there is no connection to SUMO
+     * @return a List of the vehicle as {@link TrafficLightDTO}
+     * @throws Exception If there is no connection to SUMO.
      */
+
     public List<TrafficLightDTO> getTrafficLightList() throws Exception {
-        handleInvalidConnection();
-        logger.info("Getting Traffic Light List");
+        System.out.println(">>> getTrafficLightList START");
 
         List<TrafficLightDTO> trafficLights = new ArrayList<>();
 
-        // Get all traffic light IDs from SUMO
+        List<String> tlIds =
+                (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
+
+        System.out.println(">>> TL IDs = " + tlIds);
+
+        for (String id : tlIds) {
+            System.out.println(">>> Processing TL id = " + id);
+
+            SumoPosition2D position =
+                    (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
+
+            JunctionDTO junction = new JunctionDTO(id, position);
+
+            SumoTLSController controller =
+                    (SumoTLSController) connection.do_job_get(
+                            Trafficlight.getCompleteRedYellowGreenDefinition(id)
+                    );
+
+            if (controller == null || controller.programs.isEmpty()) {
+                System.out.println(">>> No TLS programs for " + id);
+                continue;
+            }
+
+            // ✅ korrektes Programm auswählen
+            SumoTLSProgram program =
+                    controller.programs.values().iterator().next();
+
+            System.out.println(">>> TLS program OK for " + id);
+
+            // 🔥 DAS HAT GEFEHLT 🔥
+            TrafficLightDTO dto = new TrafficLightDTO(junction, program);
+            trafficLights.add(dto);
+        }
+
+        System.out.println(">>> getTrafficLightList END, COUNT = " + trafficLights.size());
+        return trafficLights;
+    }
+
+        //debug version 1.0
+    /*public List<TrafficLightDTO> getTrafficLightList() throws Exception {
+        handleInvalidConnection();
+        System.out.println(">>> getTrafficLightList START");
+
+        List<TrafficLightDTO> trafficLights = new ArrayList<>();
+
+        List<String> tlIds = (SumoStringList)
+                connection.do_job_get(Trafficlight.getIDList());
+
+        System.out.println(">>> TL IDs = " + tlIds);
+
+        for (String id : tlIds) {
+            System.out.println(">>> Processing TL id = " + id);
+
+            System.out.println(">>> getting junction position...");
+            SumoPosition2D position =
+                    (SumoPosition2D) connection.do_job_get(
+                            Junction.getPosition(id)
+                    );
+            System.out.println(">>> position OK");
+
+            System.out.println(">>> getting TLS program...");
+            SumoTLSProgram program =
+                    (SumoTLSProgram) connection.do_job_get(
+                            Trafficlight.getProgram(id)
+                    );
+            System.out.println(">>> program OK");
+
+            JunctionDTO junction = new JunctionDTO(id, position);
+            TrafficLightDTO trafficLight =
+                    new TrafficLightDTO(junction, program);
+
+            trafficLights.add(trafficLight);
+        }
+        System.out.println(">>> getTrafficLightList END");
+        return trafficLights;
+    }*/
+
+    //Forübergehend auf Fehlersuche Deaktiviert
+    /*public List<TrafficLightDTO> getTrafficLightList() throws Exception {
+        handleInvalidConnection();
+        logger.info("Getting Traffic Light List");
+        List<TrafficLightDTO> trafficLights = new ArrayList<>();
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
 
         for (String id : tlIds) {
-
-            // Each traffic light is located at a junction
-            JunctionDTO junction = getJunction(id);
-
-            SumoTLSController controller = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
-
-            String activeProgramId = (String) connection.do_job_get(Trafficlight.getProgram(id));
-
-            // Get the active traffic light program (phases, logic, etc.)
-            SumoTLSProgram program = controller.get(activeProgramId);
-
-            // Lanes that are controlled by this traffic light
-            List<String> controlledLanes =
-                    (SumoStringList) connection.do_job_get(Trafficlight.getControlledLanes(id));
-
-            Set<String> uniqueLanes = new LinkedHashSet<>(controlledLanes);
-            List<SumoPosition2D> lanePositions = new ArrayList<>();
-            for (String laneID : uniqueLanes) {
-
-                // Get the geometric shape of the lane
-                SumoGeometry lanePoints = (SumoGeometry) connection.do_job_get(Lane.getShape(laneID));
-
-                // The traffic light affects vehicles at the END of the lane
-                SumoPosition2D laneEndPosition = lanePoints.coords.getLast();
-                lanePositions.add(laneEndPosition);
-
-            }
-
-            trafficLights.add(new TrafficLightDTO(junction, program, lanePositions));
+            SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
+            JunctionDTO junction = new JunctionDTO(id, position);
+            //SumoTLSController tlsController = (SumoTLSController) connection.do_job_get(Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            List<SumoTLSProgram> programs =
+                    (List<SumoTLSProgram>) connection.do_job_get(
+                            Trafficlight.getCompleteRedYellowGreenDefinition(id));
+            SumoTLSProgram program = programs.get(0);
+            TrafficLightDTO trafficLight = new TrafficLightDTO(junction, program);
+            trafficLights.add(trafficLight);
         }
 
         return trafficLights;
-    }
+    }*/
 
     public List<String> getTrafficLightIds() throws Exception {
         List<String> tlIds = (SumoStringList) connection.do_job_get(Trafficlight.getIDList());
         return tlIds;
-    }
-
-
-    public List<JunctionDTO> getJunctionList() throws Exception {
-        // Get all junctionIDs
-        SumoStringList junctionIds = (SumoStringList) connection.do_job_get(Junction.getIDList());
-        List<JunctionDTO> junctionDTOS = new ArrayList<>();
-
-        // Create a new Object
-        for (String id: junctionIds) {
-            // Get position and shape
-            junctionDTOS.add(getJunction(id));
-//            System.out.println("Junction: " + id);
-        }
-
-        return junctionDTOS;
-    }
-
-    public JunctionDTO getJunction(String id) throws Exception {
-        SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
-        SumoGeometry shape = (SumoGeometry) connection.do_job_get(Junction.getShape(id));
-        return new JunctionDTO(id, position, shape);
     }
 
     /**
@@ -821,9 +817,7 @@ public class TraasWrapper {
 
         logger.info("Updating TrafficLight Changes in SUMO.");
         try {
-//            connection.do_job_set(Trafficlight.setProgram(trafficLight.getJunction().getId(), trafficLight.getProgram().subID));
-            connection.do_job_set(Trafficlight.setCompleteRedYellowGreenDefinition(
-                    trafficLight.getJunction().getId(), trafficLight.getProgram()));
+            connection.do_job_set(Trafficlight.setProgram(trafficLight.getJunction().getId(), trafficLight.getProgram().subID));
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Error updating TrafficLight's. Make sure SUMO is running.", e);
         }

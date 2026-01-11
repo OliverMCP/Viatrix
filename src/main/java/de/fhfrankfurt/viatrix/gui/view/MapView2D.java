@@ -1,6 +1,5 @@
-package de.fhfrankfurt.viatrix.gui.view.map;
+package de.fhfrankfurt.viatrix.gui.view;
 
-import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
@@ -20,13 +19,12 @@ import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Predicate;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 /**
  * MapView2D is a JavaFX Pane that provides a 2D view of the simulation map.
- * It supports zooming and panning, and displays laneViews and vehicleViews based on the simulation state.
+ * It supports zooming and panning, and displays lanes and vehicles based on the simulation state.
  *
  * @author Oliver
  */
@@ -34,12 +32,10 @@ public class MapView2D extends Pane {
     private final Logger logger = Logger.getLogger(MapView2D.class.getName());
 
     // For simulation objects
-    private final List<VehicleView> vehicleViews = new ArrayList<>();
-    private final List<LaneView> laneViews = new ArrayList<>();
-    private final List<JunctionView> junctionViews = new ArrayList<>();
-    private final Group mapGroup = new Group();
+    private final List<VehicleView> vehicles = new ArrayList<>();
+    private final List<LaneView> lanes = new ArrayList<>();
+    private Group mapGroup = new Group();
 
-    private Predicate<VehicleDTO> vehicleFilterPredicate = _ -> true;
 
     // For user controls
     private final Translate translate = new Translate();
@@ -54,9 +50,13 @@ public class MapView2D extends Pane {
     /**
      * Constructs a MapView2D instance with zoom and pan capabilities.
      *
-     * @param state the current simulation state containing laneViews and vehicleViews
+     * @param state the current simulation state containing lanes and vehicles
      */
     public MapView2D(SimulationState state) {
+
+        // CSS Background colors
+        //setStyle("-fx-background-color: #31363F;"); // dark gray
+        //setStyle("-fx-background-color: #EEEEEE;");
 
         scale.setY(-1); // invert Y axis for typical map coordinates
         mapGroup.getTransforms().addAll(translate, scale);
@@ -69,13 +69,14 @@ public class MapView2D extends Pane {
 
         clip.widthProperty().bind(widthProperty());
         clip.heightProperty().bind(heightProperty());
+
+
     }
 
     public void resetMapView() {
         mapGroup.getChildren().clear();
-        vehicleViews.clear();
-        laneViews.clear();
-        junctionViews.clear();
+        vehicles.clear();
+        lanes.clear();
         translate.setX(0);
         translate.setY(0);
         scale.setX(1);
@@ -83,88 +84,68 @@ public class MapView2D extends Pane {
     }
 
     /**
+     * Updates the clipping rectangle to match the current size of the pane.
+     */
+    private void updateClip() {
+        clip.setWidth(getWidth());
+        clip.setHeight(getHeight());
+
+    }
+
+    /**
      * Builds or updates the map view based on the current simulation state.
-     * It adds laneViews and vehicleViews to the view and updates their positions.
+     * It adds lanes and vehicles to the view and updates their positions.
      */
     public void buildView() {
         logger.fine("Building MapView2D...");
 
-        List<LaneDTO> laneDTOS = state.getLanes();
-        List<JunctionDTO> junctionDTOS = state.getJunctions();
-        List<VehicleDTO> allVehicles = state.getVehicles();
-
-        // Add laneViews only once
-        if (laneViews.isEmpty()) {
-            for (LaneDTO lane : laneDTOS) {
+        // Ensure the view size and clipping are up to date
+        //updateClip();
+        // Add lanes only once
+        if (lanes.isEmpty()) {
+            for (LaneDTO lane : state.getLanes()) {
                 LaneView laneView = new LaneView(lane);
-                laneViews.add(laneView);
+                lanes.add(laneView);
                 mapGroup.getChildren().add(laneView);
             }
-        }
-
-        // Add junctionViews only once
-        if (junctionViews.isEmpty()) {
-            for (JunctionDTO junctionDTO : junctionDTOS) {
-                JunctionView junctionView = new JunctionView(junctionDTO);
-                junctionViews.add(junctionView);
-                mapGroup.getChildren().add(junctionView);
-            }
-            // Fit the view to content after adding laneViews and junctionViews
+            // Fit the view to content after adding lanes
             fitToContent();
         }
+        List<VehicleDTO> allVehicles = state.getVehicles();
 
-//        if (vehicleViews.isEmpty()) {
-//            for (VehicleDTO vehicleDTO : allVehicles) {
-//                VehicleView vehicleView = new VehicleView(vehicleDTO);
-//                vehicleViews.add(vehicleView);
-//                mapGroup.getChildren().add(vehicleView);
-//            }
-//            return;
-//        }
-
-
-        // Get filtered vehicles
-        List<VehicleDTO> filteredVehicles = state.getVehicles().stream().filter(vehicleFilterPredicate).toList();
-
-
-        // Remove vehicleViews that are no longer present in the simulation state
-        vehicleViews.removeIf(v -> {
-            boolean remove = state.getVehicles().stream()
-                    .noneMatch(dto -> dto.getId().equals(v.getVehicle().getId()))
-                    || !vehicleFilterPredicate.test(v.getVehicle());;
-            if (remove) {
-                mapGroup.getChildren().remove(v);
+        if (vehicles.isEmpty()) {
+            for (VehicleDTO vehicleDTO : allVehicles) {
+                VehicleView vehicleView = new VehicleView(vehicleDTO);
+                vehicles.add(vehicleView);
+                mapGroup.getChildren().add(vehicleView);
             }
-            return remove;
-        });
+            return;
+        }
 
-        // Update or add vehicleViews
-        Map<String, VehicleView> existingVehicles = vehicleViews.stream()
+        // Remove vehicles that are no longer present in the simulation state
+        vehicles.removeIf(v -> state.getVehicles().stream().noneMatch(rec -> rec.getId().equals(v.getVehicle().getId())));
+
+        // Update or add vehicles
+        Map<String, VehicleView> existingVehicles = vehicles.stream()
                 .collect(Collectors.toMap(v -> v.getVehicle().getId(), v -> v));
 
-        // Update existing vehicleViews and add new ones
-        for (VehicleDTO vehicleDTO : filteredVehicles) {
-
-
-            // Removed arrived vehicleViews from the view
-            if (vehicleDTO.isArrived()) continue;
+        // Update existing vehicles and add new ones
+        for (VehicleDTO vehicleDTO : state.getVehicles()) {
             VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
-//            if (vehicleDTO.isArrived()) {
-//                mapGroup.getChildren().remove(vehicleView);
-//                vehicleViews.remove(vehicleView);
-//                continue;
-//            }
+
+            // Removed arrived vehicles from the view
+            if (vehicleDTO.isArrived()) mapGroup.getChildren().remove(vehicleView);
 
             // Update vehicle if it already exists
             if (vehicleView != null) {
                 vehicleView.update(vehicleDTO);
                 continue;
-            } else {
-                // Else add new vehicle
-                VehicleView newVehicle = new VehicleView(vehicleDTO);
-                vehicleViews.add(newVehicle);
-                mapGroup.getChildren().add(newVehicle);
             }
+
+            // Else add new vehicle
+            VehicleView newVehicle = new VehicleView(vehicleDTO);
+            vehicles.add(newVehicle);
+            mapGroup.getChildren().add(newVehicle);
         }
     }
 
@@ -172,13 +153,13 @@ public class MapView2D extends Pane {
      * Adjusts the view to fit all content within the visible area.
      */
     public void fitToContent() {
-        logger.info("Fitting MapView2D to Pane...");
+        logger.fine("Fitting MapView2D to Pane...");
 
         // Avoid fitting if there is no content
         if (mapGroup.getChildren().isEmpty()) return;
 
         // Get resolution of all content in mapGroup
-        Bounds bounds = mapGroup.getLayoutBounds();
+        Bounds bounds = mapGroup.getBoundsInParent();
         double contentWidth = bounds.getWidth();
         double contentHeight = bounds.getHeight();
 
@@ -201,15 +182,15 @@ public class MapView2D extends Pane {
         // Center the content in the view
         double offsetX = (viewWidth - contentWidth * scaleFactor) / 2;
         double offsetY = (viewHeight - contentHeight * scaleFactor) / 2;
-        translate.setX(offsetX);
-        translate.setY(viewHeight - offsetY);
+        translate.setX(offsetX - bounds.getMinX() * scaleFactor);
+        translate.setY(offsetY - bounds.getMinY() * scaleFactor);
     }
 
     /**
      * Sets up user controls for panning and zooming the map view.
      */
     private void createUserControls() {
-        logger.info("Creating user controls...");
+
         // Handle mouse press to start dragging
         this.setOnMousePressed(event -> {
             dragging = true;
@@ -272,16 +253,8 @@ public class MapView2D extends Pane {
 
             srollTimeline.play();
         });
+
+        logger.fine("User controls for MapView2D created.");
     }
 
-    /**
-     * Sets the predicate to filter the vehicles and forces a rebuild to update the map.
-     * This Method is called by the FilterView after applying filters.
-     *
-     * @param vehicleFilter the predicate containing the filter logic.
-     */
-    public void setVehicleFilterPredicate(Predicate<VehicleDTO> vehicleFilter) {
-        this.vehicleFilterPredicate = vehicleFilter;
-        buildView();
-    }
 }

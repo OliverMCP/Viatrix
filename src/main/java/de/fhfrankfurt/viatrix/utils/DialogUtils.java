@@ -4,6 +4,7 @@ import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
 
 import java.io.File;
+import java.util.Collection;
 
 /**
  * Utility class for handling file selection dialogs related to SUMO files.

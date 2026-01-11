@@ -10,9 +10,9 @@ import javafx.scene.control.Slider;
 import javafx.scene.input.ScrollEvent;
 
 /**
- * Controller for the simulation control view, managing playback speed, and other controls.
+ * Controller for the simulation control view, managing playback speed and other controls.
  */
-public class PlaybackController {
+public class SimulationControlView {
     @FXML
     private Slider speedSlider;
 
@@ -71,10 +71,6 @@ public class PlaybackController {
     // TODO: Change later
     public void changeView() {
 
-    }
-
-    public void fitToView() {
-        manager.getMapView().fitToContent();
     }
 
 }
