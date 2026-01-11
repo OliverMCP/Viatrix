@@ -64,17 +64,15 @@ public class VehicleEditController {
     public void initialize() {
 
         vehicleTableView.setOnMouseClicked(event -> {
-            VehicleDTO selectedVehicle = (VehicleDTO) vehicleTableView.getSelectionModel().getSelectedItem();
+            this.selectedVehicle = (VehicleDTO) vehicleTableView.getSelectionModel().getSelectedItem();
             if (selectedVehicle != null) {
                 fillUI(selectedVehicle);
             }
         });
 
-
         manager = SimulationManager.getInstance();
         vehicleData = manager.getSimulationState().getVehicles();
 
-        // TODO: Set up table columns and other UI components
         tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
         tableColumnLane.setCellValueFactory(cell -> cell.getValue().laneProperty());
         tableColumnPosX.setCellValueFactory(cell -> cell.getValue().xProperty());
@@ -82,8 +80,6 @@ public class VehicleEditController {
         tableColumnSpeed.setCellValueFactory(cell -> cell.getValue().speedProperty());
 
         vehicleTableView.setItems(vehicleData);
-
-
     }
 
     /**
@@ -99,11 +95,9 @@ public class VehicleEditController {
         txtMinGap.setText(String.valueOf(vehicle.getVehicleType().getMinGap()));
         txtMaxSpeed.setText(String.valueOf(vehicle.getVehicleType().getMaxSpeed()));
         txtAccel.setText(String.valueOf(vehicle.getVehicleType()));
-                sliderImperfection.setValue(vehicle.getVehicleType().getSigma());
+        sliderImperfection.setValue(vehicle.getVehicleType().getSigma());
         colorPicker.setValue(vehicle.getColor());
     }
-
-
 
     @FXML
     private void onUpdateVehicleClicked() {
@@ -119,8 +113,4 @@ public class VehicleEditController {
                 .getTraasWrapper()
                 .updateVehicleType(type);
     }
-
-    // Delete button will write it soon i still dont understand it
-
-
 }

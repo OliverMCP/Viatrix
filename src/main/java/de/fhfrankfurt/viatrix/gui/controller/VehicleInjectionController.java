@@ -119,7 +119,7 @@ public class VehicleInjectionController {
 
 
         String routeId = choiceRouteId.getValue().toString();
-        Boolean createRandomRoute = choiceRouteId.getItems().getFirst().toString().equals(routeId);
+        boolean createRandomRoute = choiceRouteId.getItems().getFirst().toString().equals(routeId);
 
         // If a new random route is created, the route will have the same id as the vehicle
         if (createRandomRoute) {
@@ -190,7 +190,7 @@ public class VehicleInjectionController {
         String vehicleId = txtVehicleId.getText();
         for (VehicleDTO vehicle : state.getVehicles()) {
             if (vehicle.getId().equals(vehicleId)) {
-                // Show error message
+                // Show an alert
                 showAlert("Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
                 return true;
             }
@@ -230,7 +230,7 @@ public class VehicleInjectionController {
         String vehicleId = txtVehicleId.getText();
         for (VehicleDTO vehicle : state.getVehicles()) {
             if (vehicle.getId().equals(vehicleId)) {
-                // Show error message
+                // Show an alert
                 showAlert("Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
                 return true;
             }
@@ -316,7 +316,6 @@ public class VehicleInjectionController {
         while (suffix >= 0 && Character.isDigit(baseId.charAt(suffix))) {
             suffix--;
         }
-
 
         String prefix = baseId.substring(0, suffix + 1);
         String numberPart = baseId.substring(suffix + 1);
