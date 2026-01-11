@@ -226,28 +226,14 @@ public class CSVExporter {
 
             // 2. SPEED METRICS
             writer.write("SPEED,Average Speed," + formatNumber(r.getAvgSpeed()) + ",km/h,Average speed of all vehicles\n");
-            writer.write("SPEED,Stopped Vehicles," + r.getStoppedCount() + ",count,Number of vehicles currently stopped\n");
 
             // 3. FUEL & ENERGY
             writer.write("ENERGY,Total Fuel," + formatNumber(r.getTotalFuelConsumption()) + ",ml,Total fuel consumption\n");
             writer.write("ENERGY,Avg Fuel," + formatNumber(r.getAvgFuelConsumption()) + ",ml,Average fuel per vehicle\n");
-            writer.write("ENERGY,Total Electricity," + formatNumber(r.getTotalElectricityConsumption()) + ",Wh,Total electricity consumption\n");
-            writer.write("ENERGY,Avg Electricity," + formatNumber(r.getAvgElectricityConsumption()) + ",Wh,Average electricity per vehicle\n");
 
             // 4. EMISSIONS (gruppiert)
             writer.write("EMISSIONS,CO2 Total," + formatNumber(r.getTotalCO2(), 3) + ",g,Total CO2 emissions\n");
             writer.write("EMISSIONS,CO2 Average," + formatNumber(r.getAvgCO2(), 3) + ",g,Average CO2 per vehicle\n");
-            writer.write("EMISSIONS,CO Total," + formatNumber(r.getTotalCO(), 1) + ",g,Total CO emissions\n");
-            writer.write("EMISSIONS,CO Average," + formatNumber(r.getAvgCO(), 1) + ",g,Average CO per vehicle\n");
-            writer.write("EMISSIONS,HC Total," + formatNumber(r.getTotalHC(), 5) + ",g,Total HC emissions\n");
-            writer.write("EMISSIONS,HC Average," + formatNumber(r.getAvgHC(), 5) + ",g,Average HC per vehicle\n");
-            writer.write("EMISSIONS,NOx Total," + formatNumber(r.getTotalNOx(), 3) + ",g,Total NOx emissions\n");
-            writer.write("EMISSIONS,NOx Average," + formatNumber(r.getAvgNOx(), 3) + ",g,Average NOx per vehicle\n");
-            writer.write("EMISSIONS,PMx Total," + formatNumber(r.getTotalPMx(), 5) + ",g,Total particulate matter\n");
-            writer.write("EMISSIONS,PMx Average," + formatNumber(r.getAvgPMx(), 5) + ",g,Average PMx per vehicle\n");
-
-            // 5. NOISE
-            writer.write("ENVIRONMENT,Average Noise," + formatNumber(r.getAvgNoise(), 1) + ",dB,Average noise level\n");
 
             // FOOTER MIT ZUSAMMENFASSUNG
             writer.write("\n" + "=".repeat(70) + "\n");

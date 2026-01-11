@@ -6,7 +6,6 @@ import de.fhfrankfurt.viatrix.core.models.StressTest;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleClass;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.tudresden.sumo.cmd.*;
@@ -279,9 +278,6 @@ public class TraasWrapper {
             vehicles.add(vehicle);
         }
 
-        // Dont forget to update the stats
-        updateVehicleStats(vehicles);
-
         // return List
         return vehicles;
     }
@@ -410,53 +406,6 @@ public class TraasWrapper {
     public Boolean simulationContainsVehicle(String id) throws Exception {
         SumoStringList vehiclesIds = (SumoStringList) connection.do_job_get(Vehicle.getIDList());
         return vehiclesIds.contains(id);
-    }
-
-    public void updateVehicleStats(List<VehicleDTO> vehicles) throws Exception {
-        for (VehicleDTO vehicle : vehicles) {
-            // Skip removed vehicles
-            if (!simulationContainsVehicle(vehicle.getId())) continue;
-            // Make sure VehicleStats is not null
-            if (vehicle.getStats() == null) vehicle.setStats(new VehicleStats());
-
-            String id = vehicle.getId();
-            VehicleStats stats = vehicle.getStats();
-
-            vehicle.setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)));
-            stats.setDistance((double) connection.do_job_get(Vehicle.getDistance(id)));
-            stats.setFuelConsumption((double) connection.do_job_get(Vehicle.getFuelConsumption(id)));
-            stats.setElectricityConsumption((double) connection.do_job_get(Vehicle.getElectricityConsumption((id))));
-            stats.setCO2((double) connection.do_job_get(Vehicle.getCOEmission(id)));
-            stats.setCO((double) connection.do_job_get(Vehicle.getCO2Emission(id)));
-            stats.setHC((double) connection.do_job_get(Vehicle.getHCEmission(id)));
-            stats.setNOx((double) connection.do_job_get(Vehicle.getNOxEmission(id)));
-            stats.setPMx((double) connection.do_job_get(Vehicle.getPMxEmission(id)));
-            stats.setNoise((double) connection.do_job_get(Vehicle.getNoiseEmission(id)));
-
-            ///*
-            // For Testing
-            String statsInfo2 = String.format(
-                    "FuelConsumption: %.2f, ElectricityConsumption: %.2f",
-                    stats.getFuelConsumption(), stats.getElectricityConsumption());
-            String statsInfo3 = String.format(
-                    "CO2: %.2f, CO: %.2f, HC: %.2f, NOx: %.2f, PMx: %.2f, Noise: %.2f",
-                    stats.getCO2(), stats.getCO(), stats.getHC(), stats.getNOx(), stats.getPMx(), stats.getNoise());
-
-            //Runtime.getRuntime().exec("cls");
-
-//            System.out.println("Stats for " + id + ": ");
-//            System.out.println(statsInfo1);
-//            System.out.println(statsInfo2);
-//            System.out.println(statsInfo3);
-//            System.out.flush();
-//            System.out.print("\033[H\033[2J");
-//            System.out.flush();
-
-            //*/
-
-        }
-
-
     }
 
     private void initRouteCache() throws Exception {

@@ -5,9 +5,7 @@ import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.ReadOnlyDoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.*;
 import javafx.scene.control.Alert;
 
 import java.io.File;
@@ -69,6 +67,7 @@ public class SimulationManager {
     private final MapView2D mapView;
 
     private final DoubleProperty timeProperty = new SimpleDoubleProperty();
+    private final BooleanProperty resetSimulation = new SimpleBooleanProperty(false);
 
     //endregion
 
@@ -203,7 +202,6 @@ public class SimulationManager {
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
             wrapper.pollTLSProgram(simulationState.getTrafficLights());
-            wrapper.updateVehicleStats(simulationState.getVehicles());
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
@@ -235,10 +233,11 @@ public class SimulationManager {
      * Reloads the current loaded simulation.
      */
     public void reloadCurrentSimulation() {
+        resetSimulation.set(true);
         paused = true;
         mapView.resetMapView();
         simulationState.resetState();
-        //initSimulationState();
+        initSimulationState();
 
         try {
             wrapper.reloadCurrentSimulation();
@@ -254,6 +253,7 @@ public class SimulationManager {
         }
         simulationThread.interrupt();
         runSimulationThread();
+        resetSimulation.set(false);
     }
 
     /**
@@ -358,6 +358,10 @@ public class SimulationManager {
      */
     public ReadOnlyDoubleProperty timeProperty() {
         return timeProperty;
+    }
+
+    public BooleanProperty resetSimulationProperty() {
+        return resetSimulation;
     }
 
     //endregion
