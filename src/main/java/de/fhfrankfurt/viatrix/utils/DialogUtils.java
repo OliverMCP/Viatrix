@@ -2,11 +2,11 @@ package de.fhfrankfurt.viatrix.utils;
 
 import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
-
 import java.io.File;
 
 /**
- * Utility class for handling file selection dialogs related to SUMO files.
+ * Utility class for handling file selection dialogs and user alerts.
+ * Specifically configured for SUMO-related file extensions.
  */
 public class DialogUtils {
 
@@ -15,39 +15,35 @@ public class DialogUtils {
     }
 
     /**
-     * Opens a file chooser dialog to select a SUMO configuration file.
-     *
-     * @return The selected SUMO configuration file, or null if no file was selected.
+     * Opens a file chooser dialog to select a SUMO configuration file (.sumocfg).
+     * @return The selected file, or null if canceled.
      */
     public static File openSumoConfigFile() {
         return openFile("Open SUMO Configuration File", "SUMO Config File", "*.sumocfg");
     }
 
     /**
-     * Opens a file chooser dialog to select a SUMO network file.
-     *
-     * @return The selected SUMO network file, or null if no file was selected.
+     * Opens a file chooser dialog to select a SUMO network file (.net.xml).
+     * @return The selected file, or null if canceled.
      */
     public static File openNetworkFile() {
         return openFile("Open SUMO Network File", "SUMO Network File", "*.net.xml");
     }
 
     /**
-     * Opens a file chooser dialog to select a SUMO route file.
-     *
-     * @return The selected SUMO route file, or null if no file was selected.
+     * Opens a file chooser dialog to select a SUMO route file (.rou.xml).
+     * @return The selected file, or null if canceled.
      */
     public static File openRouteFile() {
         return openFile("Open SUMO Route File", "SUMO Route File", "*.rou.xml");
     }
 
     /**
-     * Opens a file chooser dialog with the specified title and file extension filter.
-     *
-     * @param title                The title of the file chooser dialog.
-     * @param extensionDescription The description of the file extension filter.
-     * @param extensionPattern     The file extension pattern (e.g., "*.sumocfg").
-     * @return The selected file, or null if no file was selected.
+     * General utility to open a file selection dialog.
+     * @param title The dialog title.
+     * @param extensionDescription Description of the file type.
+     * @param extensionPattern The glob pattern (e.g., "*.xml").
+     * @return The selected File object.
      */
     public static File openFile(String title, String extensionDescription, String extensionPattern) {
         FileChooser fileChooser = new FileChooser();
@@ -57,6 +53,13 @@ public class DialogUtils {
         return fileChooser.showOpenDialog(null);
     }
 
+    /**
+     * Displays a JavaFX Alert dialog to the user.
+     * @param type The type of alert (Error, Info, etc.).
+     * @param title The window title.
+     * @param header The header text.
+     * @param content The main message body.
+     */
     public static void showAlert(Alert.AlertType type, String title, String header, String content) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
@@ -65,6 +68,14 @@ public class DialogUtils {
         alert.showAndWait();
     }
 
+    /**
+     * Opens a save dialog to define a path for exporting files.
+     * @param title Dialog title.
+     * @param extensionDescription File type description.
+     * @param extensionPattern Extension pattern.
+     * @param defaultFileName Pre-filled filename.
+     * @return The absolute path of the file to be saved, or null.
+     */
     public static String saveFile(String title, String extensionDescription, String extensionPattern, String defaultFileName) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle(title);

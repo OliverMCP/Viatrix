@@ -7,95 +7,95 @@ import de.fhfrankfurt.viatrix.filter.model.FilterOperator;
 import de.fhfrankfurt.viatrix.filter.model.FilterRequest;
 import de.fhfrankfurt.viatrix.filter.model.FilterType;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 
-import java.security.InvalidParameterException;
-
-
+/**
+ * An individual row in the filter UI representing a single criteria (e.g., Speed <= 50).
+ */
 public class FilterRowView extends HBox {
     private final ChoiceBox<FilterType> typeChoiceBox;
     private final ChoiceBox<FilterOperator> operatorChoiceBox;
     private Control valueControl;
-
     private final TraasWrapper wrapper;
 
+    /**
+     * Initializes the FilterRowView and sets up the Type selection listener.
+     */
     public FilterRowView() {
         this.wrapper = SimulationManager.getInstance().getTraasWrapper();
-
         this.typeChoiceBox = new ChoiceBox<>();
         this.operatorChoiceBox = new ChoiceBox<>();
 
-        this.getChildren().setAll(typeChoiceBox, operatorChoiceBox);
-        this.setSpacing(6);
+        this.setSpacing(10);
         this.typeChoiceBox.getItems().setAll(FilterType.toList());
         this.typeChoiceBox.setOnAction(_ -> onTypeSelection());
+
+        this.getChildren().setAll(typeChoiceBox, operatorChoiceBox);
     }
 
+    /**
+     * Dynamically updates the Operator ChoiceBox and Value input field based on the selected FilterType.
+     */
     private void onTypeSelection() {
         FilterType type = typeChoiceBox.getValue();
+        if (type == null) return;
+
         operatorChoiceBox.getItems().setAll(FilterType.getOperators(type));
+
+        // Logical branching for different value input types
         switch (type) {
-            case VTYPE: {
-                ObservableList<String> vehicleTypes = javafx.collections.FXCollections.observableArrayList();
-                vehicleTypes.addAll(wrapper.getVehicleTypeIds());
+            case VTYPE -> {
+                ObservableList<String> vehicleTypes = FXCollections.observableArrayList(wrapper.getVehicleTypeIds());
                 valueControl = new ChoiceBox<>(vehicleTypes);
-                break;
             }
-            case VCLASS: {
-                ObservableList<String> vClass = VehicleClass.toObservableList();
-                valueControl = new ChoiceBox<>(vClass);
-                break;
-            }
-            case COLOR: {
-                valueControl = new ColorPicker();
-                break;
-            }
-            case SPEED: {
+            case VCLASS -> valueControl = new ChoiceBox<>(VehicleClass.toObservableList());
+            case COLOR -> valueControl = new ColorPicker();
+            case SPEED -> {
                 valueControl = new TextField();
-                ((TextField) valueControl).promptTextProperty().set("m/s");
-                break;
+                ((TextField) valueControl).setPromptText("m/s");
             }
         }
         this.getChildren().setAll(typeChoiceBox, operatorChoiceBox, valueControl);
-        operatorChoiceBox.getItems().setAll(FilterType.getOperators(type));
     }
 
+    /**
+     * Validates input and returns a FilterRequest object.
+     * Displays error alerts if mandatory fields are missing.
+     * @return a valid FilterRequest or null if input is incomplete.
+     */
     public FilterRequest getFilterRequest() {
-        // Check for invalid params first
-        if (!handleUserInput()) return null;
+        if (!validateInput()) return null;
 
-        // Prepare FilterRequest params
-        Object value; // Can be String, Color, Integer
-        FilterType type = typeChoiceBox.getValue();
-        FilterOperator operator = operatorChoiceBox.getValue();
-
-        // Cast the value
-        if (valueControl instanceof ColorPicker) {
-            value = ((ColorPicker) valueControl).getValue();
-        } else if (valueControl instanceof ChoiceBox<?>) {
-            value = ((ChoiceBox<?>) valueControl).getValue().toString();
-        }
-        else {
-            String val = ((TextField) valueControl).getText();
-            value = Double.parseDouble(val);
+        Object value;
+        if (valueControl instanceof ColorPicker cp) {
+            value = cp.getValue();
+        } else if (valueControl instanceof ChoiceBox<?> cb) {
+            value = cb.getValue();
+        } else {
+            try {
+                value = Double.parseDouble(((TextField) valueControl).getText());
+            } catch (NumberFormatException e) {
+                DialogUtils.showAlert(Alert.AlertType.ERROR, "Invalid Input", "Speed must be a number", null);
+                return null;
+            }
         }
 
-        return new FilterRequest(type, operator, value);
+        return new FilterRequest(typeChoiceBox.getValue(), operatorChoiceBox.getValue(), value);
     }
 
-    private boolean handleUserInput() {
-        // Type & Operator Validation
-        if (typeChoiceBox.getValue() == null || operatorChoiceBox.getValue() == null) {
-            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error", "Invalid filter type or operator. Make sure all fields are initialized correctly!");
+    /**
+     * Ensures all ChoiceBoxes have selections and TextFields are not empty.
+     * @return true if input is valid.
+     */
+    private boolean validateInput() {
+        if (typeChoiceBox.getValue() == null || operatorChoiceBox.getValue() == null || valueControl == null) {
             return false;
         }
-        if (valueControl instanceof ChoiceBox<?> && ((ChoiceBox<?>) valueControl).getValue().toString().isEmpty()
-        || valueControl instanceof TextField && ((TextField) valueControl).getText().isEmpty()) {
-            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error", "Invalid filter-value. Make sure all fields are initialized correctly!");
-            return false;
-        }
+        if (valueControl instanceof TextField tf && tf.getText().isEmpty()) return false;
+        if (valueControl instanceof ChoiceBox<?> cb && cb.getValue() == null) return false;
         return true;
     }
 }

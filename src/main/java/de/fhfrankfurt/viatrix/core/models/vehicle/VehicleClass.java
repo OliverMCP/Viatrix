@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Enum representing different classes of vehicles.
+ * Enum representing different classes of vehicles and their emission/fuel parameters.
  *
  * <p>Vehicle classes include:</p>
  * <ul>
@@ -25,29 +25,80 @@ import java.util.List;
  *
  * <p>This enum can be used to categorize vehicles in traffic simulations or management systems.</p>
  *
- * @author Oliver Priewe
+ * <p>Each vehicle class has associated parameters to calculate fuel consumption and
+ * CO2 emissions locally, without querying SUMO/TraCI.</p>
+ *
+ * <p>The parameters include:</p>
+ * <ul>
+ *     <li>fuelBase – base fuel consumption coefficient</li>
+ *     <li>fuelSpeed – linear coefficient for speed</li>
+ *     <li>fuelSpeedSq – quadratic coefficient for speed</li>
+ *     <li>fuelAccel – coefficient for acceleration impact</li>
+ *     <li>co2Factor – grams of CO2 emitted per unit of fuel</li>
+ * </ul>
+ *
+ * <p>This allows the simulation to calculate fuel and emissions locally, avoiding
+ * performance bottlenecks from querying external services.</p>
+ *
+ * Usage example:
+ * <pre>
+ * VehicleEmissionParams params = vehicle.getVehicleClass().getEmissionParams();
+ * double fuelDelta = params.fuelBase() + params.fuelSpeed() * speed + ...;
+ * </pre>
+ *
+ * @author Oliver
  */
 public enum VehicleClass {
-    /** Standard passenger vehicles. */
-    PASSENGER,
-    /** Emergency vehicles such as ambulances or fire trucks. */
-    EMERGENCY,
-    /** Vehicles used by authorities, e.g., police cars. */
-    AUTHORITY,
-    /** Vehicles used as taxis. */
-    TAXI,
-    /** Public or private buses. */
-    BUS,
-    /** Vehicles used for delivery purposes. */
-    DELIVERY,
-    /** Heavy-duty trucks. */
-    TRUCK,
-    /** Long-distance buses or coaches. */
-    COACH,
-    /** Two-wheeled motorized vehicles. */
-    MOTORCYCLE,
-    /** Any other type of vehicle not listed above. */
-    OTHER;
+
+    /** Standard passenger vehicles */
+    PASSENGER(new VehicleEmissionParams(0.2, 0.01, 0.0005, 0.02, 3.09)),
+
+    /** Taxi vehicles */
+    TAXI(new VehicleEmissionParams(0.22, 0.011, 0.00055, 0.022, 3.09)),
+
+    /** Delivery vehicles */
+    DELIVERY(new VehicleEmissionParams(0.3, 0.015, 0.0008, 0.03, 3.17)),
+
+    /** Heavy-duty trucks */
+    TRUCK(new VehicleEmissionParams(0.5, 0.03, 0.0015, 0.06, 3.17)),
+
+    /** Public or private buses */
+    BUS(new VehicleEmissionParams(0.45, 0.028, 0.0012, 0.05, 3.17)),
+
+    /** Long-distance coaches */
+    COACH(new VehicleEmissionParams(0.48, 0.029, 0.0013, 0.055, 3.17)),
+
+    /** Motorcycles */
+    MOTORCYCLE(new VehicleEmissionParams(0.1, 0.008, 0.0003, 0.015, 3.09)),
+
+    /** Emergency vehicles like ambulances or fire trucks */
+    EMERGENCY(new VehicleEmissionParams(0.35, 0.02, 0.001, 0.04, 3.09)),
+
+    /** Authority vehicles like police cars */
+    AUTHORITY(new VehicleEmissionParams(0.3, 0.018, 0.0009, 0.035, 3.09)),
+
+    /** Other/unspecified vehicle types */
+    OTHER(new VehicleEmissionParams(0.25, 0.015, 0.0007, 0.03, 3.1));
+
+    private final VehicleEmissionParams emissionParams;
+
+    /**
+     * Constructor for the vehicle class.
+     *
+     * @param emissionParams the emission/fuel parameters for this vehicle class
+     */
+    VehicleClass(VehicleEmissionParams emissionParams) {
+        this.emissionParams = emissionParams;
+    }
+
+    /**
+     * Returns the emission/fuel parameters for this vehicle class.
+     *
+     * @return the {@link VehicleEmissionParams} associated with this vehicle class
+     */
+    public VehicleEmissionParams getEmissionParams() {
+        return emissionParams;
+    }
 
     /**
      * Converts the VehicleClass enum values to an ObservableList of their names.

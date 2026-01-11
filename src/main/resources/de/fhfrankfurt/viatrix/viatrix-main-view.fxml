@@ -96,9 +96,8 @@
                                 text="Analytics">
                         <fx:include source="analytics-view.fxml" />
                     </TitledPane>
-                    <TitledPane fx:id="exportPane" animated="false" prefHeight="200.0" prefWidth="450.0"
-                                text="Export Data">
-                        <Label text="Data Export Coming Soon!"/>
+                    <TitledPane fx:id="filterPane" animated="false" prefHeight="200.0" prefWidth="450.0"
+                                text="Filter Vehicles">
                     </TitledPane>
                 </panes>
             </Accordion>

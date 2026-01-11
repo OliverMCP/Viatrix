@@ -11,15 +11,13 @@ import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import de.fhfrankfurt.viatrix.gui.view.filter.FilterView;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Accordion;
-import javafx.scene.control.Alert;
-import javafx.scene.control.CheckMenuItem;
-import javafx.scene.control.TitledPane;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
@@ -57,7 +55,7 @@ public class ViatrixMainController {
             editVehiclePane,
             editTrafficLightPane,
             analyticsPane,
-            exportPane;
+            filterPane;
 
     private final SimulationManager manager;
     private final SimulationState state;
@@ -89,6 +87,10 @@ public class ViatrixMainController {
     public void initialize() throws IOException {
         // Initialization code here
         mainBorderPane.setCenter(manager.getMapView());
+        ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setContent(new FilterView());
+        scrollPane.setFitToWidth(true);
+        this.filterPane.setContent(scrollPane);
 
         // WICHTIG: AnalyticsController laden
         try {
@@ -249,11 +251,11 @@ public class ViatrixMainController {
 
     private void showAnalyticsView() {
         if (guiViewAccordion.getPanes().contains(analyticsPane)) return;
-        guiViewAccordion.getPanes().addAll(analyticsPane, exportPane);
+        guiViewAccordion.getPanes().addAll(analyticsPane, filterPane);
     }
 
     private void hideAnalyticsView() {
-        guiViewAccordion.getPanes().removeAll(analyticsPane, exportPane);
+        guiViewAccordion.getPanes().removeAll(analyticsPane, filterPane);
     }
 
     public void setThemeDefault() {
