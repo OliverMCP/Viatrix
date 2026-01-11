@@ -3,12 +3,13 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
-<ScrollPane hbarPolicy="NEVER" hvalue="0.5" prefHeight="920.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.VehicleEditController">
+<?import javafx.scene.text.*?>
+
+<ScrollPane hbarPolicy="NEVER" hvalue="0.5" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.VehicleEditController">
     <padding>
         <Insets top="12.0" />
     </padding>
-    <VBox prefHeight="920.0" prefWidth="400.0">
+    <VBox prefWidth="400.0">
         <padding>
             <Insets left="12.0" right="12.0" />
         </padding>
@@ -24,15 +25,12 @@
                 <Insets />
             </VBox.margin>
         </TableView>
-        <GridPane vgap="12.0">
+        <GridPane prefWidth="376.0" vgap="12.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <opaqueInsets>
@@ -44,18 +42,8 @@
             <padding>
                 <Insets bottom="12.0" left="12.0" right="12.0" top="6.0" />
             </padding>
-            <Label text="Vehicle ID:" />
-            <Label text="Route ID:" GridPane.rowIndex="1" />
-            <Label text="Depart:" GridPane.columnSpan="2" GridPane.rowIndex="2" />
-            <TextField fx:id="txtVehicleId" alignment="CENTER_RIGHT" GridPane.columnIndex="1">
-                <opaqueInsets>
-                    <Insets />
-                </opaqueInsets>
-            </TextField>
-            <TextField fx:id="txtDepart" alignment="CENTER_RIGHT" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <ChoiceBox fx:id="choiceRouteId" prefHeight="25.0" prefWidth="229.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Color:" GridPane.rowIndex="3" />
-            <ColorPicker fx:id="colorPicker" prefHeight="50.0" prefWidth="193.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Color:" />
+            <ColorPicker fx:id="colorPicker" prefHeight="50.0" prefWidth="193.0" GridPane.columnIndex="1" />
         </GridPane>
         <Label text="Vehicle Type Parameters:">
             <padding>
@@ -88,7 +76,7 @@
             <padding>
                 <Insets bottom="12.0" left="12.0" right="12.0" />
             </padding>
-            <ComboBox fx:id="comboVType" editable="true" prefHeight="25.0" prefWidth="190.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="comboVType" prefHeight="25.0" prefWidth="190.0" GridPane.columnIndex="1" />
             <Label text="Type ID:" />
             <Label text="vClass:" GridPane.rowIndex="1" />
             <Label text="Length:" GridPane.rowIndex="2" />
@@ -108,7 +96,7 @@
             <Slider fx:id="sliderImperfection" blockIncrement="0.1" max="1.0" value="0.5" GridPane.columnIndex="1" GridPane.rowIndex="7" />
             <TextField fx:id="txtTau" alignment="CENTER_RIGHT" promptText="Reaction Time" text="1.0" GridPane.columnIndex="1" GridPane.rowIndex="8" />
             <TextField fx:id="txtSpeedFactor" alignment="CENTER_RIGHT" promptText="Speed Factor" text="1.0" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-            <Button fx:id="btnUpdateVehicle" mnemonicParsing="false" prefHeight="28.0" prefWidth="188.0" style="-fx-background-radius: 30px;" text="Update Vehicle" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="12">
+            <Button fx:id="btnUpdateVehicle" mnemonicParsing="false" onAction="#onUpdateVehicleClicked" prefHeight="28.0" prefWidth="188.0" style="-fx-background-radius: 30px;" text="Update Vehicle" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="12">
                 <font>
                     <Font size="14.0" />
                     <Font size="14.0" />
@@ -117,7 +105,7 @@
                     <Insets bottom="12.0" left="6.0" right="12.0" />
                 </GridPane.margin>
             </Button>
-            <Button fx:id="btnDeleteVehicle" layoutX="210.0" layoutY="348.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="170.0" style="-fx-background-radius: 30px;" text="Delete Vehicle" GridPane.rowIndex="12">
+            <Button fx:id="btnDeleteVehicle" layoutX="210.0" layoutY="348.0" mnemonicParsing="false" onAction="#onDeleteVehicleClicked" prefHeight="30.0" prefWidth="170.0" style="-fx-background-radius: 30px;" text="Delete Vehicle" GridPane.rowIndex="12">
                 <font>
                     <Font size="14.0" />
                 </font>

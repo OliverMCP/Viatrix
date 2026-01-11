@@ -71,6 +71,16 @@ import java.util.List;
         }
 
         /**
+         * Removes a vehicle from the ObservableList of {@link VehicleDTO}
+         *
+         * @param id the ID of the vehicle to be removed.
+         */
+        public void removeVehicle(String id) {
+            vehicles.removeIf(v -> v.getId().equals(id));
+        }
+
+
+        /**
          * Retrieves the list of lanes in the simulation.
          *
          * @return A list of `LaneRecord` objects.
