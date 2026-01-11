@@ -328,14 +328,14 @@ public class TraasWrapper {
         VehicleType type = new VehicleType()
                 .setId((String) connection.do_job_get(Vehicle.getTypeID(id)))
                 .setVClass((String) connection.do_job_get(Vehicle.getVehicleClass(id)))
-                //.setColor((SumoColor) connection.do_job_get(Vehicle.getColor(id)))
                 .setLength((double) connection.do_job_get(Vehicle.getLength(id)))
                 .setMinGap((double) connection.do_job_get(Vehicle.getMinGap(id)))
                 .setMaxSpeed((double) connection.do_job_get(Vehicle.getMaxSpeed(id)))
                 .setAccel((double) connection.do_job_get(Vehicle.getAccel(id)))
                 .setDecel((double) connection.do_job_get(Vehicle.getDecel(id)))
                 .setSigma((double) connection.do_job_get(Vehicle.getImperfection(id)))
-                .setTau((double) connection.do_job_get(Vehicle.getTau(id)));
+                .setTau((double) connection.do_job_get(Vehicle.getTau(id)))
+                .setSpeedFactor((double) connection.do_job_get(Vehicle.getSpeedDeviation(id)));
 
         VehicleDTO vehicle = new VehicleDTO(id)
                 .setVehicleType(type)
