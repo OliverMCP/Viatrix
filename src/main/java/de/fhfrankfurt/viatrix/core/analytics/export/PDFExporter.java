@@ -23,8 +23,8 @@ import java.awt.image.BufferedImage;
  * PDFExporter is responsible for exporting simulation data such as vehicles,
  * lanes, traffic lights, analytics results and images of charts to a PDF document.
  *
- * Professional version with enhanced formatting while maintaining original metric order.
- * All imported classes are utilized in this implementation.
+ * Professional version with enhanced formatting while maintaining the original metric order.
+ * All imported classes are used in this implementation.
  */
 public class PDFExporter {
 

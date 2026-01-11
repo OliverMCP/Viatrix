@@ -37,18 +37,18 @@ public class CSVExporter {
         filePath = ensureWritableFile(filePath);
 
         try (FileWriter writer = new FileWriter(filePath)) {
-            // PROFESSIONELLER HEADER
+            // PROFESSIONAL HEADER
             writer.write("# Viatrix Vehicle Export - SUMO Simulation\n");
             writer.write("# Generated: " + DATE_FORMAT.format(new Date()) + "\n");
             writer.write("# Total Vehicles: " + vehicles.size() + "\n");
             writer.write("# File: " + new File(filePath).getName() + "\n");
             writer.write("=".repeat(70) + "\n\n");
 
-            // TABELLENHEADER
+            // TABLE HEADER
             writer.write("VEHICLE_ID,VEHICLE_TYPE,ROUTE_ID,DEPARTURE_TIME,STATUS\n");
             writer.write("-".repeat(70) + "\n");
 
-            // DATEN
+            // DATA
             for (VehicleDTO v : vehicles) {
                 writer.write(String.join(",",
                         safe(v.getId()),
@@ -88,7 +88,7 @@ public class CSVExporter {
             writer.write("# Total Lanes: " + lanes.size() + "\n");
             writer.write("=".repeat(70) + "\n\n");
 
-            // LANE MIT DETAILS
+            // LANE DETAILS
             writer.write("LANE_ID,COORDINATE_COUNT,FIRST_X,FIRST_Y,LAST_X,LAST_Y,ALL_COORDINATES\n");
             writer.write("-".repeat(70) + "\n");
 
@@ -105,15 +105,15 @@ public class CSVExporter {
                     coordCount = lane.getPositions().coords.size();
 
                     if (coordCount > 0) {
-                        // Erste Koordinate
+                        // First coordinate
                         firstX = String.format("%.2f", lane.getPositions().coords.get(0).x);
                         firstY = String.format("%.2f", lane.getPositions().coords.get(0).y);
 
-                        // Letzte Koordinate
+                        // Last coordinate
                         lastX = String.format("%.2f", lane.getPositions().coords.get(coordCount - 1).x);
                         lastY = String.format("%.2f", lane.getPositions().coords.get(coordCount - 1).y);
 
-                        // Alle Koordinaten als String
+                        // All coordinates as String
                         for (int i = 0; i < coordCount; i++) {
                             if (i > 0) allCoords.append(";");
                             allCoords.append(String.format("%.2f", lane.getPositions().coords.get(i).x))
@@ -161,31 +161,38 @@ public class CSVExporter {
             writer.write("# Total Traffic Lights: " + tls.size() + "\n");
             writer.write("=".repeat(70) + "\n\n");
 
-            // VERBESSERTE HEADER - basierend auf verfügbaren Daten
+            // IMPROVED HEADER
             writer.write("JUNCTION_ID,POSITION_X,POSITION_Y,PROGRAM_ID,PHASE\n");
             writer.write("-".repeat(70) + "\n");
 
             for (TrafficLightDTO t : tls) {
-                // Extrahiere Junction ID (wahrscheinlich TrafficLight ID)
+                // Extract Junction ID (probably TrafficLight ID)
                 String junctionId = "UNKNOWN";
                 if (t.getJunction() != null && t.getJunction().getId() != null) {
                     junctionId = t.getJunction().getId();
                 }
 
-                // Positionen
+                // Positions
                 String posX = "0.00";
                 String posY = "0.00";
+                String programID = "N/A";
+                String currentPhase = "N/A";
+
                 if (t.getJunction() != null && t.getJunction().getPosition() != null) {
                     posX = String.format("%.2f", t.getJunction().getPosition().x);
+                    posX = posX.replace(",", ".");
                     posY = String.format("%.2f", t.getJunction().getPosition().y);
+                    posY = posY.replace(",", ".");
+                    programID = t.getProgram().subID;
+                    currentPhase = t.getCurrentPhase();
                 }
 
                 writer.write(String.join(",",
                         safe(junctionId),
                         posX,
                         posY,
-                        "N/A",  // Program ID - TODO wenn verfügbar
-                        "N/A"   // Current Phase - TODO wenn verfügbar
+                        programID,
+                        currentPhase
                 ));
                 writer.write("\n");
             }
@@ -210,13 +217,13 @@ public class CSVExporter {
         filePath = ensureWritableFile(filePath);
 
         try (FileWriter writer = new FileWriter(filePath)) {
-            // PROFESSIONELLER HEADER
+            // PROFESSIONAL HEADER
             writer.write("# Viatrix Analytics Report - SUMO Simulation\n");
             writer.write("# Generated: " + DATE_FORMAT.format(new Date()) + "\n");
             writer.write("# Report Type: Complete Simulation Analysis\n");
             writer.write("=".repeat(70) + "\n\n");
 
-            // KATEGORISIERTE TABELLE
+            // CATEGORISED TABLE
             writer.write("CATEGORY,METRIC,VALUE,UNIT,DESCRIPTION\n");
             writer.write("-".repeat(70) + "\n");
 
@@ -231,11 +238,11 @@ public class CSVExporter {
             writer.write("ENERGY,Total Fuel," + formatNumber(r.getTotalFuelConsumption()) + ",ml,Total fuel consumption\n");
             writer.write("ENERGY,Avg Fuel," + formatNumber(r.getAvgFuelConsumption()) + ",ml,Average fuel per vehicle\n");
 
-            // 4. EMISSIONS (gruppiert)
+            // 4. EMISSIONS (grouped)
             writer.write("EMISSIONS,CO2 Total," + formatNumber(r.getTotalCO2(), 3) + ",g,Total CO2 emissions\n");
             writer.write("EMISSIONS,CO2 Average," + formatNumber(r.getAvgCO2(), 3) + ",g,Average CO2 per vehicle\n");
 
-            // FOOTER MIT ZUSAMMENFASSUNG
+            // FOOTER WITH SUMMARY
             writer.write("\n" + "=".repeat(70) + "\n");
             writer.write("# REPORT SUMMARY\n");
             writer.write("# Categories: 5 (Distance, Speed, Energy, Emissions, Environment)\n");
@@ -297,17 +304,17 @@ public class CSVExporter {
     }
 
     /**
-     * Ensures file is writable, creates alternative name if locked.
+     * Ensures that the file is writable, creates an alternative name if locked.
      */
     private static String ensureWritableFile(String filePath) {
         File file = new File(filePath);
 
-        // If file doesn't exist or is writable, return original path
+        // If the file doesn't exist or is writable, return the original path
         if (!file.exists() || file.canWrite()) {
             return filePath;
         }
 
-        // File exists but is locked - create alternative name
+        // File exists but is locked -> create alternative name
         String parent = file.getParent();
         String name = file.getName();
 
