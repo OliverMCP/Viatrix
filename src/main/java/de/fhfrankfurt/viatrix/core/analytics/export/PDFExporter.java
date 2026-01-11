@@ -382,7 +382,6 @@ public class PDFExporter {
         addMetricRow(table, "Total Distance", r.getTotalDistance(), "m", false);
         addMetricRow(table, "Average Distance", r.getAvgDistance(), "m", true);
         addMetricRow(table, "Average Speed", r.getAvgSpeed(), "km/h", false);
-        addMetricRow(table, "Stopped Vehicles", r.getStoppedCount(), "count", false);
 
         // ========== ENERGY CONSUMPTION ==========
         addSectionHeaderCell(table, "ENERGY", SECTION_BG_COLOR);
@@ -390,8 +389,6 @@ public class PDFExporter {
 
         addMetricRow(table, "Total Fuel Consumption", r.getTotalFuelConsumption(), "ml", false);
         addMetricRow(table, "Avg Fuel Consumption", r.getAvgFuelConsumption(), "ml", true);
-        addMetricRow(table, "Total Electricity", r.getTotalElectricityConsumption(), "Wh", false);
-        addMetricRow(table, "Avg Electricity", r.getAvgElectricityConsumption(), "Wh", true);
 
         // ========== ENVIRONMENTAL IMPACT ==========
         addSectionHeaderCell(table, "ENVIRONMENTAL", SECTION_BG_COLOR);
@@ -399,15 +396,7 @@ public class PDFExporter {
 
         addMetricRow(table, "Total CO2", r.getTotalCO2(), "g", false);
         addMetricRow(table, "Avg CO2", r.getAvgCO2(), "g", true);
-        addMetricRow(table, "Total CO", r.getTotalCO(), "g", false);
-        addMetricRow(table, "Avg CO", r.getAvgCO(), "g", true);
-        addMetricRow(table, "Total HC", r.getTotalHC(), "g", false);
-        addMetricRow(table, "Avg HC", r.getAvgHC(), "g", true);
-        addMetricRow(table, "Total NOx", r.getTotalNOx(), "g", false);
-        addMetricRow(table, "Avg NOx", r.getAvgNOx(), "g", true);
-        addMetricRow(table, "Total PMx", r.getTotalPMx(), "g", false);
-        addMetricRow(table, "Avg PMx", r.getAvgPMx(), "g", true);
-        addMetricRow(table, "Average Noise", r.getAvgNoise(), "dB", false);
+        addMetricRow(table, "Avg CO2", r.getAvgCO2(), "g", true);
 
         document.add(table);
         document.add(Chunk.NEWLINE);

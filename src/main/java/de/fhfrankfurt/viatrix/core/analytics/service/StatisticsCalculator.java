@@ -1,7 +1,8 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
 
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleClass;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleStats;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleEmissionParams;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 
 import java.util.List;
@@ -27,91 +28,71 @@ public class StatisticsCalculator {
             return result;
         }
 
-        int n = vehicles.size();
-
-        double totalDistance = 0;
+        int numberOfVehicles = 0;
+        double totalCO2 = 0;
+        double totalFuelConsumption = 0;
         double totalSpeed = 0;
-        int stoppedCount = 0;
+        double totalDistance = 0;
+        double avgDistance = 0;
+        double avgSpeed = 0;
+        double avgFuelConsumption = 0;
+        double avgCO2 = 0;
 
-        double totalFuel = 0;
-        double totalElectricity = 0;
 
-        double totalCO2 = 0, totalCO = 0, totalHC = 0, totalNOx = 0, totalPMx = 0;
-        double totalNoise = 0;
+        for (VehicleDTO vehicle : vehicles) {
+            String vClassString = vehicle.getVehicleType().getVClass();
+            VehicleClass vClass = VehicleClass.valueOf(vClassString.toUpperCase());
+            VehicleEmissionParams params = vClass.getEmissionParams();
 
-        for (VehicleDTO v : vehicles) {
+            double speed = vehicle.getSpeed();
+            double a = vehicle.getVehicleType().getAccel();
+            double deltaTime = 1;
+            double distance = speed * deltaTime;
 
-            if (v == null || v.getStats() == null) {
-                continue;
-            }
 
-            VehicleStats s = v.getStats();
-            double speed = v.getSpeed();
+            double fuelRate = params.fuelBase()
+                    + params.fuelSpeed() * speed
+                    + params.fuelSpeedSq() * speed * speed
+                    + params.fuelAccel() * Math.abs(a) * speed;
 
-            totalDistance += s.getDistance();
+            double fuelDelta = fuelRate * deltaTime;
+
             totalSpeed += speed;
+            totalFuelConsumption += fuelDelta;
+            totalCO2 += fuelDelta * params.co2Factor();
+            totalDistance += distance;
 
-            if (speed == 0) {
-                stoppedCount++;
-            }
+            numberOfVehicles++;
 
-            totalFuel += s.getFuelConsumption();
-            totalElectricity += s.getElectricityConsumption();
-
-            totalCO2 += s.getCO2();
-            totalCO += s.getCO();
-            totalHC += s.getHC();
-            totalNOx += s.getNOx();
-            totalPMx += s.getPMx();
-
-            totalNoise += s.getNoise();
         }
 
-        // ---- SET VALUES IN RESULT ----
+        avgDistance = totalDistance/numberOfVehicles;
+        avgSpeed = totalSpeed/numberOfVehicles;
+        avgFuelConsumption = totalFuelConsumption/numberOfVehicles;
+        avgCO2 = totalCO2/numberOfVehicles;
 
-        result.setTotalDistance(totalDistance);
-        result.setAvgDistance(totalDistance / n);
 
-        result.setAvgSpeed(totalSpeed / n);
-        result.setStoppedCount(stoppedCount);
-
-        result.setTotalFuelConsumption(totalFuel);
-        result.setAvgFuelConsumption(totalFuel / n);
-
-        result.setTotalElectricityConsumption(totalElectricity);
-        result.setAvgElectricityConsumption(totalElectricity / n);
-
-        result.setTotalCO2(totalCO2);
-        result.setAvgCO2(totalCO2 / n);
-
-        result.setTotalCO(totalCO);
-        result.setAvgCO(totalCO / n);
-
-        result.setTotalHC(totalHC);
-        result.setAvgHC(totalHC / n);
-
-        result.setTotalNOx(totalNOx);
-        result.setAvgNOx(totalNOx / n);
-
-        result.setTotalPMx(totalPMx);
-        result.setAvgPMx(totalPMx / n);
-
-        result.setAvgNoise(totalNoise / n);
-
-        // ---- FILL TIME-RESOLVED DATA FOR CHARTS ----
-        // This ensures the live charts in AnalyticsController display correctly.
         double currentTime = 0;
         try {
-            currentTime = SimulationManager.getInstance().getTraasWrapper().getTimeInSeconds();
+            currentTime = SimulationManager.getInstance().timeProperty().get();
         } catch (Exception e) {
             e.printStackTrace(); // oder Logger nutzen
             currentTime = 0;      // fallback auf 0, wenn nicht abrufbar
         }
 
         // Average per vehicle for the current time
-        result.addEmissionData(currentTime, totalCO2 / n);
-        result.addSpeedData(currentTime, totalSpeed / n);
-        result.addConsumptionData(currentTime, totalFuel / n + totalElectricity / n);
+        result.addEmissionData(currentTime, totalCO2);
+        result.addSpeedData(currentTime, totalSpeed / numberOfVehicles);
+        result.addConsumptionData(currentTime, totalFuelConsumption);
+
+
+        result.setAvgDistance(avgDistance);
+        result.setAvgSpeed(avgSpeed);
+        result.setAvgFuelConsumption(avgFuelConsumption);
+        result.setTotalCO2(totalCO2);
+        result.setTotalDistance(totalDistance);
+        result.setTotalFuelConsumption(totalFuelConsumption);
+        result.setAvgCO2(avgCO2);
 
         return result;
     }

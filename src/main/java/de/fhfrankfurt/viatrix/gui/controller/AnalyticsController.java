@@ -114,22 +114,22 @@ public class AnalyticsController {
             AnalyticsResult result = analyticsService.calculateAnalytics(vehicles);
 
             // aktuelle Simulationszeit
-            double currentTime = wrapper.getTimeInSeconds();
 
-            Platform.runLater(() -> {
-                // --- Emissions ---
-                double avgCO2 = result.getAvgCO2(); // Direkt aus AnalyticsResult
-                emissionsSeries.getData().add(new XYChart.Data<>(currentTime, avgCO2));
+            double currentTime = manager.timeProperty().get();
 
-                // --- Speed ---
-                double avgSpeed = result.getAvgSpeed();
-                speedSeries.getData().add(new XYChart.Data<>(currentTime, avgSpeed));
+                    Platform.runLater(() -> {
+                        // --- Emissions ---
+                        double avgCO2 = result.getAvgCO2(); // Direkt aus AnalyticsResult
+                        emissionsSeries.getData().add(new XYChart.Data<>(currentTime, avgCO2));
 
-                // --- Consumption ---
-                double avgConsumption = result.getAvgFuelConsumption(); // oder avgElectricityConsumption
-                consumptionSeries.getData().add(new XYChart.Data<>(currentTime, avgConsumption));
-            });
+                        // --- Speed ---
+                        double avgSpeed = result.getAvgSpeed();
+                        speedSeries.getData().add(new XYChart.Data<>(currentTime, avgSpeed));
 
+                        // --- Consumption ---
+                        double avgConsumption = result.getAvgFuelConsumption(); // oder avgElectricityConsumption
+                        consumptionSeries.getData().add(new XYChart.Data<>(currentTime, avgConsumption));
+                    });
         } catch (Exception e) {
             logger.severe("Error updating charts: " + e.getMessage());
         }
