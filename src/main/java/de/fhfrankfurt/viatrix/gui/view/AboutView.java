@@ -8,6 +8,20 @@ import java.awt.*;
 import java.net.URI;
 
 
+/**
+ * Controller for the About View of the Viatrix application.
+ *
+ * <p>This view provides general information about the project:</p>
+ * <ul>
+ *   <li>A description of the application</li>
+ *   <li>Authors of the project</li>
+ *   <li>Used libraries and frameworks</li>
+ *   <li>External links (GitHub repository and SUMO website)</li>
+ * </ul>
+ *
+ * <p>All text fields are read-only and serve informational purposes only.</p>
+ */
+
 public class AboutView {
 
     @FXML
@@ -25,6 +39,11 @@ public class AboutView {
     @FXML
     private Hyperlink sumoLink;
 
+    /**
+     * Initializes the About View.
+     *
+     * <p>Sets content static and text are not editable by the user.</p>
+     */
     @FXML
     private void initialize(){
         aVTFDescription.setText("Viatrix is a graphical simulation and analysis application for traffic flows based on SUMO.\n" +
@@ -37,7 +56,6 @@ public class AboutView {
         aVTFDescription.setEditable(false);
         aVTFAuthors.setEditable(false);
         aVTFLibraries.setEditable(false);
-
 
     }
 
@@ -52,6 +70,11 @@ public class AboutView {
         openLink("https://sumo.dlr.de");
     }
 
+    /**
+     * Opens a given URL in the system's default web browser.
+     *
+     * @param url the URL to open
+     */
     private void openLink(String url) {
         try {
             if (Desktop.isDesktopSupported()) {

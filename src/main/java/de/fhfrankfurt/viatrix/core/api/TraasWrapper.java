@@ -726,13 +726,11 @@ public class TraasWrapper {
                 continue;
             }
 
-            // ✅ korrektes Programm auswählen
             SumoTLSProgram program =
                     controller.programs.values().iterator().next();
 
             System.out.println(">>> TLS program OK for " + id);
 
-            // 🔥 DAS HAT GEFEHLT 🔥
             TrafficLightDTO dto = new TrafficLightDTO(junction, program);
             trafficLights.add(dto);
         }

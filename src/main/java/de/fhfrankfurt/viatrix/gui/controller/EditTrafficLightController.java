@@ -14,6 +14,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Controller for the "Edit Traffic Light" view.
+ * <p>
+ * This controller allows the user to:
+ * <ul>
+ *   <li>Select a traffic light</li>
+ *   <li>View it's signal phases</li>
+ *   <li>Edit the duration and phase definition</li>
+ *   <li>Send live updates to the SUMO simulation</li>
+ * </ul>
+ */
 
 public class EditTrafficLightController {
 
@@ -21,7 +32,6 @@ public class EditTrafficLightController {
     private ChoiceBox<String> editTLSVChoiceBox;
     @FXML
     private ListView<SumoTLSPhase> editTLSVListView;
-  //  private ListView<String> editTLSVListView;  Wir brauchen die Objekte, deswegen keine Strings
 
     @FXML
     private TextField editTLSVTFDuration;
@@ -32,26 +42,43 @@ public class EditTrafficLightController {
     @FXML
     private Button editTLSVButtonUpdate;
 
+    /** Wrapper for communicating with SUMO via TraCI */
     private final TraasWrapper wrapper =
             SimulationManager.getInstance().getTraasWrapper(); //Controller
 
+    /** Mapping of traffic light IDs to their DTO representation, receiving strings as key and objects as value */
     private final HashMap<String, TrafficLightDTO> trafficLightMap = new HashMap<>();
 
+    /** Current simulation state */
     private final SimulationState simulationState =
             SimulationManager.getInstance().getSimulationState();
 
+    /** Index of the currently active phase in SUMO */
     private int activePhaseIndex = -1;
+
 
     public EditTrafficLightController() {  }
 
+    /**
+     * Initializes the controller after the FXML has been loaded.
+     * <p>
+     * Sets up listeners, binds traffic lights to the ChoiceBox,
+     * and configures the phase ListView.
+     */
     @FXML
-    public void initialize() { //Nimm alle TrafficLightDTOs und zeige sie ind er ChoiceBox an
+    public void initialize() {
         System.out.println(">>> EditTrafficLightController initialize");
         setupListeners();
         bindTrafficLights();
         setupPhaseListView();
     }
 
+    /**
+     * Binds all traffic lights from the simulation state to the ChoiceBox.
+     * <p>
+     * Existing traffic lights are loaded immediately, and future additions
+     * are handled via a ListChangeListener.
+     */
     private void bindTrafficLights() {
         System.out.println(simulationState.getTrafficLights().size() + "Ampeln");
         // Initial laden (falls schon vorhanden)
@@ -74,6 +101,11 @@ public class EditTrafficLightController {
         );
     }
 
+    /**
+     * Adds a traffic light to the internal map and the ChoiceBox if it is not already present.
+     *
+     * @param dto the TrafficLightDTO to add
+     */
     private void addTrafficLight(TrafficLightDTO dto) {
         String id = dto.getJunction().getId();
 
@@ -84,6 +116,11 @@ public class EditTrafficLightController {
         }
     }
 
+    /**
+     * Sets up all UI listeners.
+     * <p>
+     * Reacts to traffic light selection changes and phase selection changes.
+     */
     private void setupListeners() {
         editTLSVChoiceBox.getSelectionModel() //Was war ausgewählt und was ist ausgewählt
                 .selectedItemProperty() //Wert kann sich ändern, wir reagieren darauf
@@ -108,6 +145,10 @@ public class EditTrafficLightController {
                 });
     }
 
+    /**
+     * Configures the ListView to display traffic light phases
+     * and visually highlight the currently active phase.
+     */
     private void setupPhaseListView() {
         editTLSVListView.setCellFactory(lv -> new ListCell<SumoTLSPhase>() {
             @Override
@@ -131,6 +172,11 @@ public class EditTrafficLightController {
         });
     }
 
+    /**
+     * Displays all phases of the selected traffic light.
+     *
+     * @param id the ID of the selected traffic light
+     */
     private void showPhases(String id) {
         editTLSVListView.getItems().clear();
 
