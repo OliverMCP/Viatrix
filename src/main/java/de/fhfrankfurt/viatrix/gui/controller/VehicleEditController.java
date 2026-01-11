@@ -64,9 +64,9 @@ public class VehicleEditController {
     public void initialize() {
 
         vehicleTableView.setOnMouseClicked(event -> {
-            VehicleDTO selectedVehicle = (VehicleDTO) vehicleTableView.getSelectionModel().getSelectedItem();
-            if (selectedVehicle != null) {
-                fillUI(selectedVehicle);
+            this.selectedVehicle = (VehicleDTO) vehicleTableView.getSelectionModel().getSelectedItem();
+            if (this.selectedVehicle != null) {
+                fillUI(this.selectedVehicle);
             }
         });
 
@@ -92,14 +92,22 @@ public class VehicleEditController {
      * @param vehicle selected VehicleDTO
      */
     private void fillUI(VehicleDTO vehicle) {
+
+        VehicleType type = vehicle.getVehicleType();
+
         txtVehicleId.setText(vehicle.getId());
         txtRouteId.setText(vehicle.getRouteId());
         txtDepart.setText(vehicle.getDepart());
-        txtLength.setText(String.valueOf(vehicle.getVehicleType().getLength()));
-        txtMinGap.setText(String.valueOf(vehicle.getVehicleType().getMinGap()));
-        txtMaxSpeed.setText(String.valueOf(vehicle.getVehicleType().getMaxSpeed()));
-        txtAccel.setText(String.valueOf(vehicle.getVehicleType()));
-                sliderImperfection.setValue(vehicle.getVehicleType().getSigma());
+
+        txtLength.setText(String.valueOf(type.getLength()));
+        txtMinGap.setText(String.valueOf(type.getMinGap()));
+        txtMaxSpeed.setText(String.valueOf(type.getMaxSpeed()));
+        txtAccel.setText(String.valueOf(type.getAccel()));
+        txtDecel.setText(String.valueOf(type.getDecel()));
+        txtTau.setText(String.valueOf(type.getTau()));
+        txtSpeedFactor.setText(String.valueOf(type.getSpeedFactor()));
+
+        sliderImperfection.setValue(type.getSigma());
         colorPicker.setValue(vehicle.getColor());
     }
 
@@ -107,20 +115,53 @@ public class VehicleEditController {
 
     @FXML
     private void onUpdateVehicleClicked() {
+
         if (selectedVehicle == null) {
             return;
         }
 
-        // get VehicleType from selected vehicle
         VehicleType type = selectedVehicle.getVehicleType();
 
-        // synchronize only sumo relevant values
+        // Read values from UI and write back to DTO
+        type.setLength(Double.parseDouble(txtLength.getText()));
+        type.setMinGap(Double.parseDouble(txtMinGap.getText()));
+        type.setMaxSpeed(Double.parseDouble(txtMaxSpeed.getText()));
+        type.setAccel(Double.parseDouble(txtAccel.getText()));
+        type.setDecel(Double.parseDouble(txtDecel.getText()));
+        type.setTau(Double.parseDouble(txtTau.getText()));
+        type.setSpeedFactor(Double.parseDouble(txtSpeedFactor.getText()));
+        type.setSigma(sliderImperfection.getValue());
+
+        selectedVehicle.setColor(colorPicker.getValue());
+
+        // Only after updating DTO → sync with SUMO
         SimulationManager.getInstance()
                 .getTraasWrapper()
                 .updateVehicleType(type);
     }
 
-    // Delete button will write it soon i still dont understand it
+
+    /**
+     * Delete button handler
+     */
+    @FXML
+    private void onDeleteVehicleClicked() {
+
+        if (selectedVehicle == null) {
+            return;
+        }
+
+        try {
+            SimulationManager.getInstance()
+                    .getTraasWrapper()
+                    .removeVehicle(selectedVehicle.getId());
+
+            selectedVehicle = null;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 
 }
