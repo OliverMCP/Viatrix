@@ -52,8 +52,7 @@ public class AnalyticsController {
 
     private final AnalyticsService analyticsService = new AnalyticsService();
 
-    private double currentTime;
-    private Boolean wasRunning = false;
+    private double currentTime = 0;
 
     @FXML
     public void initialize() {
@@ -95,20 +94,25 @@ public class AnalyticsController {
     }
 
     /**
-     * Startet den Timeline-Updater, der jede Sekunde die Charts aktualisiert
+     * Starts the Timeline-Updater, which updates the chart every second.
      */
     private void startChartUpdater() {
         chartUpdater = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             if (manager.isPaused()) return;
 
             currentTime = manager.timeProperty().get();
-            if (wasRunning && currentTime == 0) resetCharts();
 
-            wasRunning = true;
             updateCharts();
         }));
         chartUpdater.setCycleCount(Timeline.INDEFINITE);
         chartUpdater.play();
+
+        manager.resetSimulationProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue) {
+                resetCharts();
+            }
+        });
+
     }
 
     private void resetCharts() {
@@ -118,8 +122,8 @@ public class AnalyticsController {
     }
 
     /**
-     * Holt aktuelle Fahrzeugdaten aus der Simulation,
-     * berechnet Analytics und fügt neue Punkte zu den Charts hinzu
+     * Retrieves all vehicle-data from the simulation,
+     * calculates the analytics and adds new points to the chart.
      */
     private void updateCharts() {
         try {
@@ -130,7 +134,7 @@ public class AnalyticsController {
 
             // aktuelle Simulationszeit
 
-            currentTime = manager.timeProperty().get();
+//            currentTime = manager.timeProperty().get();
 
                     Platform.runLater(() -> {
                         // --- Emissions ---

@@ -34,7 +34,7 @@ public class VehicleDTO {
     /** Unique vehicle identifier. */
     private String id;
 
-    /** Vehicle type descriptor (may be created via {@link VehicleTypeFactory}). */
+    /** Vehicle type descriptor. */
     private VehicleType vehicleType;
 
     /** Identifier of the route this vehicle will follow (optional). */
@@ -61,8 +61,6 @@ public class VehicleDTO {
 
     /** Visual color used for rendering the vehicle. */
     private Color color = Color.WHITE;
-
-    private VehicleStats stats;
 
     private Boolean arrived = false;
 
@@ -331,26 +329,6 @@ public class VehicleDTO {
      */
     public Color getColor() {
         return color;
-    }
-
-    /**
-     * Set the vehicle statistics.
-     *
-     * @param stats VehicleStats instance
-     * @return this VehicleRecord (fluent)
-     */
-    public VehicleDTO setStats(VehicleStats stats) {
-        this.stats = stats;
-        return this;
-    }
-
-    /**
-     * Get the vehicle statistics.
-     *
-     * @return VehicleStats instance
-     */
-    public VehicleStats getStats() {
-        return stats;
     }
 
     public Boolean isArrived() {
