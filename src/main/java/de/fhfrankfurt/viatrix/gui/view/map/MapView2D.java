@@ -159,7 +159,6 @@ public class MapView2D extends Pane {
         for (VehicleDTO vehicleDTO : filteredVehicles) {
 
             // Removed arrived vehicleViews from the view
-            if (vehicleDTO.isArrived()) continue;
             VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
             if (vehicleDTO.isArrived()) {
                 mapGroup.getChildren().remove(vehicleView);
