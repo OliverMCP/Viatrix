@@ -7,10 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
-    </list>
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -42,24 +39,24 @@
     &quot;state&quot;: &quot;OPEN&quot;
   }
 }</component>
-  <component name="GitHubPullRequestState">{
-  &quot;prStates&quot;: [
+  <component name="GitHubPullRequestState"><![CDATA[{
+  "prStates": [
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOQLqGjc64mOyD&quot;,
-        &quot;number&quot;: 2
+      "id": {
+        "id": "PR_kwDOQLqGjc68HNEN",
+        "number": 18
       },
-      &quot;lastSeen&quot;: 1765555871058
+      "lastSeen": 1767876650727
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOQLqGjc68HNEN&quot;,
-        &quot;number&quot;: 18
+      "id": {
+        "id": "PR_kwDOQLqGjc68msKg",
+        "number": 22
       },
-      &quot;lastSeen&quot;: 1767876650727
+      "lastSeen": 1768182568510
     }
   ]
-}</component>
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/adndiaye/JavaProjektaTeam-WS25.git&quot;,
@@ -267,5 +264,9 @@
     <MESSAGE value="Fixes:&#10;- Fix merging issues&#10;- Add documentation to filter classes&#10;- Fix small styling issues for filters&#10;- Add VehicleEmissionParams.java&#10;- Modify VehicleClass.java (each vClass stores the corresponding EmissionParams) &#10;- Update README.md" />
     <MESSAGE value="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method" />
     <option name="LAST_COMMIT_MESSAGE" value="Remove Vehicle Feature:&#10;- feature (TraasWrapper.java): Add removeVehicle()-method" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

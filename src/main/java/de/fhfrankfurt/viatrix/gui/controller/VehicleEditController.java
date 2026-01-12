@@ -105,7 +105,6 @@ public class VehicleEditController {
 
         comboVType.setValue(type.getId());
         comboVClass.setValue(VehicleClass.fromSumoValue(type.getVClass()));
-
         txtLength.setText(String.valueOf(type.getLength()));
         txtMinGap.setText(String.valueOf(type.getMinGap()));
         txtMaxSpeed.setText(String.valueOf(type.getMaxSpeed()));
