@@ -97,6 +97,7 @@ public class TraasWrapper {
      */
     public void loadSimulation(File sumoConfigFile, String port) throws Exception {
         logger.info("Loading Simulation: " + sumoConfigFile + ", on port: " + port + ",  step length: " + stepLength);
+        resetRouteCache();
         this.sumoConfigFile = sumoConfigFile;
         this.port = port;
         String command = "sumo";
@@ -365,6 +366,11 @@ public class TraasWrapper {
         }
 
         cacheInitialized = true;
+    }
+
+    public void resetRouteCache() {
+        routableEdgesByVClass.clear();
+        cacheInitialized = false;
     }
 
     /**
