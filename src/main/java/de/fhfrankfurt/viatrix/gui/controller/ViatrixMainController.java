@@ -19,12 +19,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -113,9 +117,9 @@ public class ViatrixMainController {
 
             // Debug
             if (analyticsController != null) {
-                logger.fine("AnalyticsController erfolgreich geladen!");
+                logger.fine("AnalyticsController loaded successfully!");
             } else {
-                logger.severe("AnalyticsController ist NULL!");
+                logger.severe("AnalyticsController is NULL!");
             }
 
         } catch (IOException e) {
@@ -154,6 +158,7 @@ public class ViatrixMainController {
      * @throws Exception if data retrieval or export fails
      */
     public void exportAsPDF() throws Exception {
+        logger.info("Exporting PDF...");
         List<VehicleDTO> vehicles = wrapper.getVehicleList();
         List<TrafficLightDTO> trafficLights = state.getTrafficLights();
         AnalyticsService analyticsService = new AnalyticsService();
@@ -197,6 +202,7 @@ public class ViatrixMainController {
      * Exports simulation data to multiple CSV files.
      */
     public void exportAsCSV() {
+        logger.info("Exporting CSV...");
         List<VehicleDTO> vehicles = state.getVehicles();
         List<TrafficLightDTO> trafficLights = state.getTrafficLights();
 
@@ -233,16 +239,10 @@ public class ViatrixMainController {
     }
 
     /**
-     * Displays the settings dialog.
-     */
-    public void showSettings() {
-        DialogUtils.showAlert(Alert.AlertType.NONE, "Settings", null, "Settings dialog is not yet implemented.");
-    }
-
-    /**
      * Toggles the play/pause state of the simulation.
      */
     public void playPauseSimulation() {
+        logger.info("Playing/Pausing Simulation...");
         manager.switchPause();
     }
 
@@ -250,6 +250,7 @@ public class ViatrixMainController {
      * Triggers a single time step in the simulation.
      */
     public void doTimeStep() {
+        logger.info("Doing a single simulation step...");
         manager.doTimeStep();
     }
 
@@ -279,6 +280,7 @@ public class ViatrixMainController {
      * Adds the simulation control panes to the side accordion.
      */
     private void showControlViews() {
+        logger.info("Showing Control Views...");
         if (guiViewAccordion.getPanes().contains(injectVehiclePane)) return;
         guiViewAccordion.getPanes().addAll(0, List.of(injectVehiclePane, editVehiclePane, editTrafficLightPane));
     }
@@ -287,6 +289,7 @@ public class ViatrixMainController {
      * Removes the simulation control panes from the side accordion.
      */
     private void hideControlViews() {
+        logger.info("Hiding Control Views...");
         guiViewAccordion.getPanes().removeAll(injectVehiclePane, editVehiclePane, editTrafficLightPane);
     }
 
@@ -294,6 +297,7 @@ public class ViatrixMainController {
      * Adds the analytics and filter panes to the side accordion.
      */
     private void showAnalyticsView() {
+        logger.info("Showing Analytics and Filter Views...");
         if (guiViewAccordion.getPanes().contains(analyticsPane)) return;
         guiViewAccordion.getPanes().addAll(analyticsPane, filterPane);
     }
@@ -302,6 +306,7 @@ public class ViatrixMainController {
      * Removes the analytics and filter panes from the side accordion.
      */
     private void hideAnalyticsView() {
+        logger.info("Hiding Analytics and Filter Views...");
         guiViewAccordion.getPanes().removeAll(analyticsPane, filterPane);
     }
 
@@ -309,6 +314,7 @@ public class ViatrixMainController {
      * Sets the application theme to the system default.
      */
     public void setThemeDefault() {
+        logger.info("Setting Theme to Default...");
         Application.setUserAgentStylesheet(null);
     }
 
@@ -316,6 +322,7 @@ public class ViatrixMainController {
      * Sets the application theme to Primer Light.
      */
     public void setThemePrimerLight() {
+        logger.info("Setting Theme to Primer Light...");
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
     }
 
@@ -323,6 +330,7 @@ public class ViatrixMainController {
      * Sets the application theme to Primer Dark.
      */
     public void setThemePrimerDark() {
+        logger.info("Setting Theme to Primer Dark...");
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
     }
 
@@ -330,6 +338,7 @@ public class ViatrixMainController {
      * Sets the application theme to Cupertino Light.
      */
     public void setThemeCupertinoLight() {
+        logger.info("Setting Theme to Cupertino Light...");
         Application.setUserAgentStylesheet(new CupertinoLight().getUserAgentStylesheet());
     }
 
@@ -337,6 +346,7 @@ public class ViatrixMainController {
      * Sets the application theme to Cupertino Dark.
      */
     public void setThemeCupertinoDark() {
+        logger.info("Setting Theme to Cupertino Dark...");
         Application.setUserAgentStylesheet(new CupertinoDark().getUserAgentStylesheet());
     }
 
@@ -344,6 +354,7 @@ public class ViatrixMainController {
      * Sets the application theme to Nord Light.
      */
     public void setThemeNordLight() {
+        logger.info("Setting Theme to Nord Light...");
         Application.setUserAgentStylesheet(new NordLight().getUserAgentStylesheet());
     }
 
@@ -351,6 +362,7 @@ public class ViatrixMainController {
      * Sets the application theme to Nord Dark.
      */
     public void setThemeNordDark() {
+        logger.info("Setting Theme to Nord Dark...");
         Application.setUserAgentStylesheet(new NordDark().getUserAgentStylesheet());
     }
 
@@ -358,6 +370,7 @@ public class ViatrixMainController {
      * Sets the application theme to Dracula.
      */
     public void setThemeDracula() {
+        logger.info("Setting Theme to Dracula...");
         Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
     }
 
@@ -386,13 +399,21 @@ public class ViatrixMainController {
      * Opens the technical documentation.
      */
     public void openTechnicalDocumentation() {
-
+        logger.info("Opening technical documentation...");
+        if (Desktop.isDesktopSupported()) {
+            try {
+                Desktop.getDesktop().browse(new URI("https://drive.google.com/file/d/12kznpEScMlvEpLzFIRWrax5va0EDLqQJ/view?usp=sharing"));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     /**
      * Opens the "About" view of the application.
      */
     public void openAboutView() {
+        logger.info("Opening About View...");
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("about-view.fxml"));
         try {
             Scene aboutScene = new Scene(fxmlLoader.load(), 450, 600, true);

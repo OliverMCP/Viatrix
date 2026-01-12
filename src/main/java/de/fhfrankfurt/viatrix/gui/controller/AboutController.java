@@ -6,6 +6,7 @@ import javafx.scene.control.TextArea;
 
 import java.awt.*;
 import java.net.URI;
+import java.util.logging.Logger;
 
 /**
  * Controller for the About View of the Viatrix application.
@@ -21,6 +22,8 @@ import java.net.URI;
  * <p>All text fields are read-only and serve informational purposes only.</p>
  */
 public class AboutController {
+    Logger logger = Logger.getLogger(this.getClass().getName());
+
     @FXML
     private TextArea aVTFDescription;
 
@@ -80,6 +83,7 @@ public class AboutController {
      * @param url the URL to open
      */
     private void openLink(String url) {
+        logger.info("Opening Link: " + url);
         try {
             if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().browse(new URI(url));
