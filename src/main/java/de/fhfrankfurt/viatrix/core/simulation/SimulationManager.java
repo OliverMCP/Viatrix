@@ -187,6 +187,9 @@ public class SimulationManager {
         simulationThread.start();
     }
 
+    /**
+     * Do a time step in SUMO. Update the vehicle data and sstats
+     */
     public void doTimeStep() {
         // Make sure a simulation is running
         if (!wrapper.isSimulationRunning()) return;

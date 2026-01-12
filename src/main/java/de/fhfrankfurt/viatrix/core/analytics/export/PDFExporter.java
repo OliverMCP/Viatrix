@@ -245,7 +245,7 @@ public class PDFExporter {
     // =========================== LANES TABLE ===================================
     /**
      * Adds a table of lanes to the PDF document.
-     * Handles both List<Object> and List<SumoPosition2D> types.
+     * Handles both List&lt;Object&gt; and a List&lt;SumoPosition2D&gt; types.
      *
      * @param lanes The list of LaneDTOs to add.
      * @throws Exception If adding lanes fails.

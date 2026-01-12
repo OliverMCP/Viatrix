@@ -13,7 +13,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 
 /**
- * An individual row in the filter UI representing a single criteria (e.g., Speed <= 50).
+ * An individual row in the filter UI representing a single criteria (e.g., Speed &lt;= 50).
  */
 public class FilterRowView extends HBox {
     private final ChoiceBox<FilterType> typeChoiceBox;

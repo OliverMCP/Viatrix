@@ -8,9 +8,9 @@ import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import java.util.List;
 
 /**
- * @author Adama Ndiaye
  * StatisticsCalculator is responsible for calculating various statistics
  * based on a list of vehicles.
+ * @author Adama Ndiaye
  */
 public class StatisticsCalculator {
 

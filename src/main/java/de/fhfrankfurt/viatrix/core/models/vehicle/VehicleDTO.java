@@ -214,6 +214,12 @@ public class VehicleDTO {
         return x.getValue();
     }
 
+    /**
+     * The x-position of the vehicle as an observable value.
+     * The GUI calls this method to monitor vehicle data.
+     *
+     * @return the ObservableValue of the x-coordinate.
+     */
     public ObservableValue<String> xProperty() {
         return x.asString();
     }
@@ -243,6 +249,12 @@ public class VehicleDTO {
         return y.getValue();
     }
 
+    /**
+     * The y-position of the vehicle as an observable value.
+     * The GUI calls this method to monitor vehicle data.
+     *
+     * @return the ObservableValue of the y-coordinate.
+     */
     public ObservableValue<String> yProperty() {
         return y.asString();
     }
@@ -287,6 +299,12 @@ public class VehicleDTO {
         return laneId.getValue();
     }
 
+    /**
+     * The lane of the vehicle as a property.
+     * The GUI calls this method to monitor vehicle data.
+     *
+     * @return the ObservableValue of the y-coordinate.
+     */
     public StringProperty laneProperty() {
         return laneId;
     }
@@ -331,10 +349,19 @@ public class VehicleDTO {
         return color;
     }
 
+    /**
+     * Check if the vehicle has arrived its destination.
+     * @return true if arrived
+     */
     public Boolean isArrived() {
         return arrived;
     }
 
+    /**
+     * Set the arrived attribute. This method is called after a vehicle arrived its destination.
+     * @param arrived true if it is arrived.
+     * @return the copy of the vehicle.
+     */
     public VehicleDTO setArrived(Boolean arrived) {
         this.arrived = arrived;
         return this;

@@ -38,8 +38,6 @@ public class EditTrafficLightController {
     private final HashMap<String, TrafficLightDTO> trafficLightMap = new HashMap<>();
     private TrafficLightDTO selectedDTO;
 
-    public EditTrafficLightController() { }
-
     /**
      * Initializes the UI, loads important instances and sets up EventHandlers.
      */

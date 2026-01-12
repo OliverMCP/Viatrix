@@ -48,6 +48,7 @@ public class TrafficLightDTO {
      *
      * @param junction The junction where the traffic light is located.
      * @param program  The traffic light program controlling the light's behavior.
+     * @param positions The positions of the controlled lanes.
      */
     public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program, List<SumoPosition2D> positions) {
         this.junction = junction;

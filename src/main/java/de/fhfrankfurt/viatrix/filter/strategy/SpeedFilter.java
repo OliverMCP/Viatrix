@@ -14,7 +14,7 @@ public class SpeedFilter implements FilterStrategy {
      * Builds a filter predicate for vehicle speed.
      * Validates that the input value is a Double before processing.
      *
-     * @param operator The operator (expected "<=" or ">=").
+     * @param operator The operator (expected "&lt;=" or "&gt;=").
      * @param speed    The speed threshold as a {@link Double}.
      * @return A predicate for speed comparison.
      * @throws IllegalArgumentException if the speed object is not an instance of Double.

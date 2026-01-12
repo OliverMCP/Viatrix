@@ -86,6 +86,10 @@ public class JunctionDTO {
         return result;
     }
 
+    /**
+     * Set the id of the junction.
+     * @param id the id of the junction.
+     */
     public void setId(String id) {
         this.id = id;
     }
