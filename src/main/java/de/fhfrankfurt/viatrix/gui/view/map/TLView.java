@@ -5,6 +5,7 @@ import de.tudresden.sumo.objects.SumoPosition2D;
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,18 +15,19 @@ import java.util.List;
  * The color is determined from the current phase (e.g., "GGrr").
  */
 public class TLView extends Group {  // Group, not ImageView!
-    // The traffic light data transfer object containing all traffic light information
+
+    /** The traffic light data transfer object containing all traffic light information. */
     private final TrafficLightDTO trafficLightDTO;
 
-    // Stores the current phase string to detect changes
+    /** Stores the current phase-string to detect changes and optimize updates. */
     private String currentPhase = "";
 
-    // List to keep references to all lane circles for easy updating
+    /** List to keep references to all lane circles for easy updating. */
     private final List<Circle> laneCircles = new ArrayList<>();
 
     /**
-     * Constructor: Initializes the TLView with traffic light data
-     * @param dto The traffic light data object
+     * Constructor: Initializes the TLView with traffic light data.
+     * @param dto The traffic light data object.
      */
     public TLView(TrafficLightDTO dto) {
         this.trafficLightDTO = dto;
@@ -33,7 +35,8 @@ public class TLView extends Group {  // Group, not ImageView!
     }
 
     /**
-     * Initializes all visual elements (circles) for this traffic light
+     * Initializes all visual elements (circles) for this traffic light.
+     * Sets up the lane indicators and the junction marker.
      */
     private void initialize() {
         // 1. Get positions of controlled lanes FROM THE DTO
@@ -55,16 +58,9 @@ public class TLView extends Group {  // Group, not ImageView!
         if (trafficLightDTO.getJunction() != null &&
                 trafficLightDTO.getJunction().getPosition() != null) {
 
-            Circle trafficLightCircle = new Circle();  // Circle for traffic light itself
-            SumoPosition2D junctionPos = trafficLightDTO.getJunction().getPosition();
-            trafficLightCircle.setCenterX(junctionPos.x);  // Junction X position
-            trafficLightCircle.setCenterY(junctionPos.y);  // Junction Y position
-            trafficLightCircle.setRadius(5.0);  // Larger radius for traffic light
-            trafficLightCircle.setStroke(Color.BLACK);  // Black border
-            trafficLightCircle.setStrokeWidth(1.0);  // Thicker border than lane circles
-            trafficLightCircle.setFill(Color.TRANSPARENT);  // Hollow (only outline visible)
+            Circle trafficLightCircle = createCircle();
 
-            // Add to visual group (but NOT to laneCircles list - it doesn't change color)
+            // Add to the visual group (but NOT to laneCircles list - it doesn't change color)
             this.getChildren().add(trafficLightCircle);
         }
 
@@ -72,6 +68,27 @@ public class TLView extends Group {  // Group, not ImageView!
         update();  // Apply current phase colors
     }
 
+    /**
+     * Creates the primary junction marker circle for the traffic light.
+     * @return A styled JavaFX Circle representing the traffic light origin.
+     */
+    private Circle createCircle() {
+        Circle trafficLightCircle = new Circle();  // Circle for traffic light itself
+        SumoPosition2D junctionPos = trafficLightDTO.getJunction().getPosition();
+        trafficLightCircle.setCenterX(junctionPos.x);  // Junction X position
+        trafficLightCircle.setCenterY(junctionPos.y);  // Junction Y position
+        trafficLightCircle.setRadius(5.0);  // Larger radius for traffic light
+        trafficLightCircle.setStroke(Color.BLACK);  // Black border
+        trafficLightCircle.setStrokeWidth(1.0);  // Thicker border than lane circles
+        trafficLightCircle.setFill(Color.TRANSPARENT);  // Hollow (only outline visible)
+        return trafficLightCircle;
+    }
+
+    /**
+     * Creates a circle for a specific lane position.
+     * @param position The coordinates for the lane circle.
+     * @return A styled JavaFX Circle for lane status indication.
+     */
     private static Circle getCircle(SumoPosition2D position) {
         Circle circle = new Circle();  // Create new circle for this lane
         circle.setCenterX(position.x);  // Set X coordinate from position
@@ -84,8 +101,8 @@ public class TLView extends Group {  // Group, not ImageView!
     }
 
     /**
-     * Updates the traffic light display based on current phase
-     * Called periodically to reflect phase changes
+     * Updates the traffic light display based on current phase.
+     * Called periodically to reflect phase changes.
      */
     public void update() {
         // 1. Get current phase from DTO (e.g., "GGrr", "yyGG", "rrrr")
@@ -108,7 +125,7 @@ public class TLView extends Group {  // Group, not ImageView!
      * Updates the fill color of each circle based on phase string.
      * One lane may correspond to multiple phase characters (links).
      * A lane is green if ANY of its phase characters is green,
-     * yellow if none is green but at least one is yellow,
+     * yellow if none is green, but at least one is yellow,
      * otherwise red.
      *
      * @param phase The phase string from SUMO (e.g. "GGggrrrr")
@@ -173,24 +190,24 @@ public class TLView extends Group {  // Group, not ImageView!
 
 
     /**
-     * Converts a phase character to a JavaFX Color
-     * @param state The character from phase string (G/g, Y/y, R/r)
-     * @return Corresponding Color object
+     * Converts a phase character to a JavaFX Color.
+     * @param state The character from phase string (G/g, Y/y, R/r).
+     * @return Corresponding JavaFX Color object.
      */
     private Color getColorFromState(char state) {
         // Note: SUMO uses lowercase for some states too!
         // G = Green, g = green (dimmed), Y = Yellow, y = yellow, R = Red, r = red
-        switch (Character.toUpperCase(state)) {  // Convert to uppercase for comparison
-            case 'G': return Color.GREEN;   // Green for 'G' or 'g'
-            case 'Y': return Color.YELLOW;  // Yellow for 'Y' or 'y'
-            case 'R': return Color.RED;     // Red for 'R' or 'r'
-            default: return Color.GRAY;     // Gray for unknown characters
-        }
+        return switch (Character.toUpperCase(state)) {  // Convert to uppercase for comparison
+            case 'G' -> Color.GREEN;   // Green for 'G' or 'g'
+            case 'Y' -> Color.YELLOW;  // Yellow for 'Y' or 'y'
+            case 'R' -> Color.RED;     // Red for 'R' or 'r'
+            default -> Color.GRAY;     // Gray for unknown characters
+        };
     }
 
     /**
-     * Debug method to print traffic light information to console
-     * Useful for testing and verification
+     * Debug method to print traffic light information to console.
+     * Useful for testing and verification.
      */
     public void printDebugInfo() {
         System.out.println("Traffic Light at: " +

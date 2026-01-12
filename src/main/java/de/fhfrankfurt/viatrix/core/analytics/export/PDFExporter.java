@@ -10,14 +10,14 @@ import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.tudresden.sumo.objects.SumoPosition2D;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
-import javax.imageio.ImageIO;
-import java.io.ByteArrayOutputStream;
-import java.awt.image.BufferedImage;
 
 /**
  * PDFExporter is responsible for exporting simulation data such as vehicles,

@@ -21,12 +21,9 @@ public class StatisticsCalculator {
      * @return the calculated analytics result
      */
     public AnalyticsResult calculateVehicleStats(List<VehicleDTO> vehicles) {
-
         AnalyticsResult result = new AnalyticsResult();
 
-        if (vehicles == null || vehicles.isEmpty()) {
-            return result;
-        }
+        if (vehicles == null || vehicles.isEmpty()) return result;
 
         int numberOfVehicles = 0;
         double totalCO2 = 0;
@@ -37,7 +34,6 @@ public class StatisticsCalculator {
         double avgSpeed = 0;
         double avgFuelConsumption = 0;
         double avgCO2 = 0;
-
 
         for (VehicleDTO vehicle : vehicles) {
             String vClassString = vehicle.getVehicleType().getVClass();
@@ -63,14 +59,12 @@ public class StatisticsCalculator {
             totalDistance += distance;
 
             numberOfVehicles++;
-
         }
 
         avgDistance = totalDistance/numberOfVehicles;
         avgSpeed = totalSpeed/numberOfVehicles;
         avgFuelConsumption = totalFuelConsumption/numberOfVehicles;
         avgCO2 = totalCO2/numberOfVehicles;
-
 
         double currentTime = 0;
         try {
@@ -84,8 +78,6 @@ public class StatisticsCalculator {
         result.addEmissionData(currentTime, totalCO2);
         result.addSpeedData(currentTime, totalSpeed / numberOfVehicles);
         result.addConsumptionData(currentTime, totalFuelConsumption);
-
-
         result.setAvgDistance(avgDistance);
         result.setAvgSpeed(avgSpeed);
         result.setAvgFuelConsumption(avgFuelConsumption);
@@ -93,7 +85,6 @@ public class StatisticsCalculator {
         result.setTotalDistance(totalDistance);
         result.setTotalFuelConsumption(totalFuelConsumption);
         result.setAvgCO2(avgCO2);
-
         return result;
     }
 }

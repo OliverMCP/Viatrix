@@ -1,7 +1,6 @@
 package de.fhfrankfurt.viatrix.core.analytics.service;
 
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
-import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 
 import java.util.List;
 import java.util.logging.Logger;
@@ -37,19 +36,5 @@ public class AnalyticsService {
         log.fine("Calculating analytics for " + (vehicles != null ? vehicles.size() : 0) + " vehicles...");
 
         return calculator.calculateVehicleStats(vehicles);
-    }
-
-    /**
-     * Calculates analytics for the current simulation state.
-     *
-     * @return the analytics result
-     */
-    public AnalyticsResult calculateCurrentSimulationAnalytics() {
-
-        List<VehicleDTO> vehicles =
-                SimulationManager.getInstance().getSimulationState().getVehicles();
-
-        log.fine("Calculating analytics for current simulation state.");
-        return calculateAnalytics(vehicles);
     }
 }

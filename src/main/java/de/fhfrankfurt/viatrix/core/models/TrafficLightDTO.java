@@ -27,13 +27,19 @@ import java.util.List;
  */
 public class TrafficLightDTO {
 
-    /** The junction where the traffic light is located. */
+    /**
+     * The junction where the traffic light is located.
+     */
     private final JunctionDTO junction;
 
-    /** The traffic light program controlling the light's behavior. */
+    /**
+     * The traffic light program controlling the light's behavior.
+     */
     private SumoTLSProgram program;
 
-    /** The positions of all lanes that are controlled by the traffic light. */
+    /**
+     * The positions of all lanes that are controlled by the traffic light.
+     */
     private final List<SumoPosition2D> positions;
 
 
@@ -41,7 +47,7 @@ public class TrafficLightDTO {
      * Constructs a new TrafficLight with the specified junction and program.
      *
      * @param junction The junction where the traffic light is located.
-     * @param program The traffic light program controlling the light's behavior.
+     * @param program  The traffic light program controlling the light's behavior.
      */
     public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program, List<SumoPosition2D> positions) {
         this.junction = junction;
@@ -107,7 +113,10 @@ public class TrafficLightDTO {
         for (SumoTLSPhase phase : program.phases) {
             phases.add(phase.phasedef);
         }
-
         return phases;
+    }
+
+    public String toString() {
+        return this.getJunction().getId();
     }
 }

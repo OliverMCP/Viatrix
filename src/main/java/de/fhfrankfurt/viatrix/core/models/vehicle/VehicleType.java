@@ -350,5 +350,4 @@ public class VehicleType {
         copy.setSpeedFactor(this.getSpeedFactor());
         return copy;
     }
-
 }

@@ -11,7 +11,6 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
-import javafx.scene.SnapshotParameters;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
@@ -22,15 +21,26 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.logging.Logger;
 
+/**
+ * Controller class for the Analytics view.
+ * * <p>This controller manages the visualization of real-time simulation data, including
+ * CO2 emissions, average vehicle speed, and energy consumption. It also provides
+ * functionality to export these visualizations as a PDF report.</p>
+ */
 public class AnalyticsController {
 
     private static final Logger logger = Logger.getLogger(AnalyticsController.class.getName());
 
     // --- FXML Charts ---
+    /** Chart displaying average CO2 emissions over time. */
     @FXML
     private LineChart<Number, Number> emissionsLineChart;
+
+    /** Chart displaying average vehicle speed over time. */
     @FXML
     private LineChart<Number, Number> speedLineChart;
+
+    /** Chart displaying average energy/fuel consumption over time. */
     @FXML
     private LineChart<Number, Number> consumptionLineChart;
 
@@ -41,19 +51,36 @@ public class AnalyticsController {
     @FXML
     private NumberAxis consumptionXAxis, consumptionYAxis;
 
+    /** Singleton instance of the simulation manager. */
     private final SimulationManager manager = SimulationManager.getInstance();
+
+    /** Wrapper for the SUMO TraCI API connection. */
     private final TraasWrapper wrapper = manager.getTraasWrapper();
+
+    /** Periodic timer for updating chart data. */
     private Timeline chartUpdater;
 
     // --- Series für Charts ---
+    /** Data series for emissions chart. */
     private final XYChart.Series<Number, Number> emissionsSeries = new XYChart.Series<>();
+
+    /** Data series for speed chart. */
     private final XYChart.Series<Number, Number> speedSeries = new XYChart.Series<>();
+
+    /** Data series for consumption chart. */
     private final XYChart.Series<Number, Number> consumptionSeries = new XYChart.Series<>();
 
+    /** Service used to process raw vehicle data into analytical results. */
     private final AnalyticsService analyticsService = new AnalyticsService();
 
+    /** The current simulation time in seconds. */
     private double currentTime = 0;
 
+    /**
+     * Initializes the controller. This method is automatically called after
+     * the FXML file has been loaded. It sets up the chart configurations
+     * and starts the background update task.
+     */
     @FXML
     public void initialize() {
         setupCharts();
@@ -61,8 +88,8 @@ public class AnalyticsController {
     }
 
     /**
-     * Konfiguriert die Charts: keine Symbole, Liniennamen, Achsenlabels,
-     * automatische Y-Achsen Skalierung für sichtbare Linien
+     * Configures the charts: removes symbols, sets line names, axis labels,
+     * and enables automatic Y-axis scaling for visible lines.
      */
     private void setupCharts() {
         // --- Emissions Chart ---
@@ -72,7 +99,7 @@ public class AnalyticsController {
         emissionsLineChart.getData().add(emissionsSeries);
         emissionsXAxis.setLabel("Time [s]");
         emissionsYAxis.setLabel("CO2 [g/veh]");
-        emissionsYAxis.setAutoRanging(true); // wichtig: Y-Achse skaliert automatisch
+        emissionsYAxis.setAutoRanging(true);
 
         // --- Speed Chart ---
         speedLineChart.setAnimated(false);
@@ -95,26 +122,28 @@ public class AnalyticsController {
 
     /**
      * Starts the Timeline-Updater, which updates the chart every second.
+     * Also attaches a listener to clear charts when the simulation is reset.
      */
     private void startChartUpdater() {
         chartUpdater = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             if (manager.isPaused()) return;
 
             currentTime = manager.timeProperty().get();
-
             updateCharts();
         }));
         chartUpdater.setCycleCount(Timeline.INDEFINITE);
         chartUpdater.play();
 
         manager.resetSimulationProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
+            if (Boolean.TRUE.equals(newValue)) {
                 resetCharts();
             }
         });
-
     }
 
+    /**
+     * Clears all data points from the chart series.
+     */
     private void resetCharts() {
         emissionsSeries.getData().clear();
         speedSeries.getData().clear();
@@ -122,8 +151,8 @@ public class AnalyticsController {
     }
 
     /**
-     * Retrieves all vehicle-data from the simulation,
-     * calculates the analytics and adds new points to the chart.
+     * Retrieves all vehicle data from the simulation, calculates the
+     * analytics, and adds new data points to the charts on the JavaFX thread.
      */
     private void updateCharts() {
         try {
@@ -132,30 +161,28 @@ public class AnalyticsController {
 
             AnalyticsResult result = analyticsService.calculateAnalytics(vehicles);
 
-            // aktuelle Simulationszeit
+            Platform.runLater(() -> {
+                // --- Emissions ---
+                double avgCO2 = result.getAvgCO2();
+                emissionsSeries.getData().add(new XYChart.Data<>(currentTime, avgCO2));
 
-//            currentTime = manager.timeProperty().get();
+                // --- Speed ---
+                double avgSpeed = result.getAvgSpeed();
+                speedSeries.getData().add(new XYChart.Data<>(currentTime, avgSpeed));
 
-                    Platform.runLater(() -> {
-                        // --- Emissions ---
-                        double avgCO2 = result.getAvgCO2(); // Direkt aus AnalyticsResult
-                        emissionsSeries.getData().add(new XYChart.Data<>(currentTime, avgCO2));
-
-                        // --- Speed ---
-                        double avgSpeed = result.getAvgSpeed();
-                        speedSeries.getData().add(new XYChart.Data<>(currentTime, avgSpeed));
-
-                        // --- Consumption ---
-                        double avgConsumption = result.getAvgFuelConsumption(); // oder avgElectricityConsumption
-                        consumptionSeries.getData().add(new XYChart.Data<>(currentTime, avgConsumption));
-                    });
+                // --- Consumption ---
+                double avgConsumption = result.getAvgFuelConsumption();
+                consumptionSeries.getData().add(new XYChart.Data<>(currentTime, avgConsumption));
+            });
         } catch (Exception e) {
             logger.severe("Error updating charts: " + e.getMessage());
         }
     }
 
-    // ---------------- PDF Export ----------------
-
+    /**
+     * Captures current chart states and converts them into a list of BufferedImages.
+     * * @return A list of {@link BufferedImage} objects representing the charts.
+     */
     public List<BufferedImage> getImages() {
         return List.of(
                 chartToImage(emissionsLineChart),
@@ -164,19 +191,20 @@ public class AnalyticsController {
         );
     }
 
+    /**
+     * Converts a JavaFX LineChart into a Swing-compatible BufferedImage.
+     * * @param chart The LineChart to capture.
+     * @return A {@link BufferedImage} of the chart, or {@code null} if the chart has no size.
+     */
     private BufferedImage chartToImage(LineChart<Number, Number> chart) {
-        //  ZWINGEND notwendig
         chart.applyCss();
         chart.layout();
 
         int width = (int) chart.getWidth();
         int height = (int) chart.getHeight();
 
-        // Debug – sehr wichtig
-//        System.out.println(chart.getId() + " size = " + width + "x" + height);
-
         if (width <= 0 || height <= 0) {
-            System.err.println("Chart has no size yet, snapshot aborted");
+            logger.warning("Chart " + chart.getId() + " has no size yet, snapshot aborted");
             return null;
         }
 
@@ -186,20 +214,23 @@ public class AnalyticsController {
         return SwingFXUtils.fromFXImage(fxImage, null);
     }
 
+    /**
+     * Exports the current chart data to a PDF file.
+     * * <p>This method performs a snapshot of the charts on the JavaFX thread and
+     * uses the {@link PDFExporter} to generate the document.</p>
+     * * @param fileName The path or name of the PDF file to be created.
+     */
     public void exportChartsAsPDF(String fileName) {
         Platform.runLater(() -> {
-
-            // Nur exportieren, wenn mindestens ein Chart Daten hat
             if (emissionsSeries.getData().isEmpty()
                     && speedSeries.getData().isEmpty()
                     && consumptionSeries.getData().isEmpty()) {
-
-                System.err.println("No chart data available – PDF export aborted");
+                logger.warning("No chart data available – PDF export aborted");
                 return;
             }
 
             try {
-                // kleine Verzögerung, damit Charts sicher gerendert sind
+                // Short delay to ensure charts are finished rendering
                 Timeline delay = new Timeline(
                         new KeyFrame(Duration.millis(200), e -> {
                             try {
@@ -207,14 +238,14 @@ public class AnalyticsController {
                                 PDFExporter.addImages(getImages());
                                 PDFExporter.exportDocument();
                             } catch (Exception ex) {
-                                ex.printStackTrace();
+                                logger.severe("Failed to export PDF: " + ex.getMessage());
                             }
                         })
                 );
                 delay.play();
 
             } catch (Exception e) {
-                e.printStackTrace();
+                logger.severe("Error during PDF export delay: " + e.getMessage());
             }
         });
     }

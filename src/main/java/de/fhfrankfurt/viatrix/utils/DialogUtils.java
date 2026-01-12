@@ -2,11 +2,12 @@ package de.fhfrankfurt.viatrix.utils;
 
 import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
+
 import java.io.File;
 
 /**
  * Utility class for handling file selection dialogs and user alerts.
- * Specifically configured for SUMO-related file extensions.
+ * Specifically, configured for SUMO-related file extensions.
  */
 public class DialogUtils {
 

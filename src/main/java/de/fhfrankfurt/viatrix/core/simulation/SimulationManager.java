@@ -1,7 +1,5 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
-import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsService;
-import de.fhfrankfurt.viatrix.core.analytics.service.StatisticsCalculator;
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
@@ -54,9 +52,6 @@ public class SimulationManager {
     /** Wrapper for interacting with the SUMO simulation. */
     private final TraasWrapper wrapper;
 
-    private final AnalyticsService analyticsService;
-    private final StatisticsCalculator calculator;
-
     /** Playback speed of the simulation. */
     private double playbackSpeed = 1.0;
 
@@ -79,8 +74,6 @@ public class SimulationManager {
         wrapper = new TraasWrapper();
         simulationState = new SimulationState();
         mapView = new MapView2D(simulationState);
-        analyticsService = new AnalyticsService();
-        calculator = new StatisticsCalculator();
         logger.fine("SimulationManager initialized.");
     }
 
@@ -126,7 +119,6 @@ public class SimulationManager {
     public void loadSimulation(File file) {
         try {
             wrapper.loadSimulation(file, "8813");
-            wrapper.debugTrafficLights();    //Zum Testen hinzugefügt
         }
         catch (Exception ex) {
             Logger.getLogger(TraasWrapper.class.getName()).log(Level.SEVERE, "Couldn't start the simulation. Make sure SUMO is installed and the config file exists and is not corrupted!", ex);
@@ -360,6 +352,12 @@ public class SimulationManager {
         return timeProperty;
     }
 
+    /**
+     * Property to notify the GUI about a Simulation reset. This is needed to reset the analytics charts
+     * in the {@link de.fhfrankfurt.viatrix.gui.controller.AnalyticsController}.
+     *
+     * @return the observable BooleanProperty to check if the Simulation was reset.
+     */
     public BooleanProperty resetSimulationProperty() {
         return resetSimulation;
     }

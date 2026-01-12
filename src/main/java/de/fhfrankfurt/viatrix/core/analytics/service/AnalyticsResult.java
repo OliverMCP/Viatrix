@@ -11,8 +11,6 @@ import java.util.Map;
  */
 public class AnalyticsResult {
 
-
-
     /**
      * AnalyticsResult holds various statistics and metrics
      * calculated from vehicle data during a simulation.
@@ -46,22 +44,22 @@ public class AnalyticsResult {
     private double avgCO2;
 
 
-    // --- Zeitlich aufgelöste Daten für Charts ---
+    // --- Time based data for Charts ---
     private final Map<Double, Double> timeEmissionsMap = new HashMap<>();
     private final Map<Double, Double> timeSpeedMap = new HashMap<>();
     private final Map<Double, Double> timeConsumptionMap = new HashMap<>();
 
-    // --- Getter für Chart-Daten ---
+    // --- Getter for Chart-Data ---
     public Map<Double, Double> getTimeEmissionsMap() { return timeEmissionsMap; }
     public Map<Double, Double> getTimeSpeedMap() { return timeSpeedMap; }
     public Map<Double, Double> getTimeConsumptionMap() { return timeConsumptionMap; }
 
-    // --- Methoden, um die Maps zu füllen ---
+    // --- Methods to fill Maps ---
     public void addEmissionData(double time, double value) { timeEmissionsMap.put(time, value); }
     public void addSpeedData(double time, double value) { timeSpeedMap.put(time, value); }
     public void addConsumptionData(double time, double value) { timeConsumptionMap.put(time, value); }
 
-    // --- GETTER & SETTER für Summenwerte ---
+    // --- GETTER & SETTER for total values ---
     public double getTotalDistance() { return totalDistance; }
     public void setTotalDistance(double v) { this.totalDistance = v; }
 
