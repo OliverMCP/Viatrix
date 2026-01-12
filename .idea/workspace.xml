@@ -106,7 +106,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "clean-branch",
+    "git-widget-placeholder": "clean-release",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "last_directory_selection": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix",

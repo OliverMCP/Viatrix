@@ -8,6 +8,7 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.utils.AdapterUtils;
+import de.fhfrankfurt.viatrix.utils.SumoConnectionException;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
@@ -893,11 +894,11 @@ public class TraasWrapper {
         // Check if the connection is not null or closed.
         if (connection == null) {
             logger.log(Level.SEVERE, "TraCI Connection is null. Initialize a TraCI connection first.");
-            throw new IllegalStateException("TraCI connection is not initialized! Call loadSimulation() first.");
+            throw new SumoConnectionException("TraCI connection is not initialized! Call loadSimulation() first.");
         }
         if (connection.isClosed()) {
             logger.log(Level.SEVERE, "The TraCI connection is already closed. Initialize a TraCI connection first.");
-            throw new IllegalStateException("The TraCI connection has been closed. Please call loadSimulation() first.");
+            throw new SumoConnectionException("The TraCI connection has been closed. Please call loadSimulation() first.");
         }
     }
 
