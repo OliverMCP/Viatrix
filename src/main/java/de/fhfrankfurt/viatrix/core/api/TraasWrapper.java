@@ -749,13 +749,56 @@ public class TraasWrapper {
      */
     public void updateTrafficLight(TrafficLightDTO trafficLight) {
         handleInvalidConnection();
-
+        System.out.println(trafficLight.getProgram().phases);
         logger.info("Updating TrafficLight Changes in SUMO.");
         try {
-            connection.do_job_set(Trafficlight.setCompleteRedYellowGreenDefinition(
-                    trafficLight.getJunction().getId(), trafficLight.getProgram()));
+            // 1. Set the complete definition
+            connection.do_job_set(
+                    Trafficlight.setCompleteRedYellowGreenDefinition(
+                            trafficLight.getJunction().getId(),
+                            trafficLight.getProgram()
+                    )
+            );
+
+            // 2. Explicitly re-select the current program to force SUMO to refresh
+            connection.do_job_set(
+                    Trafficlight.setProgram(
+                            trafficLight.getJunction().getId(),
+                            trafficLight.getProgram().subID
+                    )
+            );
+
+            // 3. Optionally, refresh to phase 0
+            connection.do_job_set(
+                    Trafficlight.setPhase(
+                            trafficLight.getJunction().getId(),
+                            trafficLight.getProgram().currentPhaseIndex
+                    )
+            );
+
+            logger.info("TrafficLight updated successfully in SUMO: " + trafficLight.getJunction().getId());
+
         } catch (Exception e) {
-            logger.log(Level.SEVERE, "Error updating TrafficLight's. Make sure SUMO is running.", e);
+            logger.log(Level.SEVERE, "Error updating TrafficLight in SUMO. Make sure SUMO is running.", e);
+        }
+    }
+
+    //sendet alle Ampel Phasen, mit geänderter Duration und PhaseDef an SUMO
+    public void updateTrafficLightProgram(TrafficLightDTO trafficLight) {
+        handleInvalidConnection();
+        try {
+            String tlsId = trafficLight.getJunction().getId();
+            SumoTLSProgram program = trafficLight.getProgram();
+
+            connection.do_job_set(
+                    Trafficlight.setCompleteRedYellowGreenDefinition(
+                            tlsId,
+                            program
+                    )
+            );
+            logger.info("TrafficLight program updated in SUMO: " + tlsId);
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Failed to update traffic light program", e);
         }
     }
 

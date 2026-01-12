@@ -58,7 +58,7 @@ public class SimulationState {
      * @param vehicles A list of {@link VehicleDTO} objects to set.
      */
     public void setVehicles(List<VehicleDTO> vehicles) {
-        this.vehicles = FXCollections.observableArrayList(vehicles);
+        this.vehicles.setAll(vehicles);
     }
 
     /**
@@ -85,7 +85,7 @@ public class SimulationState {
      * @param lanes A list of {@link LaneDTO} objects to set.
      */
     public void setLanes(List<LaneDTO> lanes) {
-        this.lanes = FXCollections.observableArrayList(lanes);
+        this.lanes.setAll(lanes);
     }
 
     /**
@@ -119,7 +119,7 @@ public class SimulationState {
      * @param trafficLights A list of {@link TrafficLightDTO} objects to set.
      */
     public void setTrafficLights(List<TrafficLightDTO> trafficLights) {
-        this.trafficLights = FXCollections.observableArrayList(trafficLights);
+        this.trafficLights.setAll(trafficLights);
     }
 
     /**
@@ -137,7 +137,7 @@ public class SimulationState {
      * @param junctions A list of {@link JunctionDTO} objects to set.
      */
     public void setJunctions(List<JunctionDTO> junctions) {
-        this.junctions = FXCollections.observableArrayList(junctions);
+        this.junctions.setAll(junctions);
     }
 
     /**
@@ -145,9 +145,9 @@ public class SimulationState {
      * lanes, and traffic lights.
      */
     public void resetState() {
-        vehicles = FXCollections.observableArrayList();
-        lanes = FXCollections.observableArrayList();
-        trafficLights = FXCollections.observableArrayList();
-        junctions = FXCollections.observableArrayList();
+        vehicles.clear();
+        lanes.clear();
+        trafficLights.clear();
+        junctions.clear();
     }
 }

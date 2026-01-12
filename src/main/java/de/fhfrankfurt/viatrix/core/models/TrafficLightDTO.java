@@ -115,4 +115,8 @@ public class TrafficLightDTO {
         }
         return phases;
     }
+
+    public String toString() {
+        return this.getJunction().getId();
+    }
 }
