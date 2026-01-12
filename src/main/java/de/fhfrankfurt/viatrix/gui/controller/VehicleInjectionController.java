@@ -6,6 +6,7 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -156,12 +157,12 @@ public class VehicleInjectionController {
                 vehicleId = incrementVehicleId(vehicleId);
             }
             txtVehicleId.setText(vehicleId);
-            showAlert("Success!", "Vehicles Injected", amountOfVehicles + "x Vehicles has been successfully injected into the simulation.");
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Success!", "Vehicles Injected", amountOfVehicles + "x Vehicles has been successfully injected into the simulation.");
 
         }
         catch (Exception ex) {
             logger.log(Level.SEVERE, "Failed to inject vehicle: " + vehicleId, ex);
-            showAlert("Error", "Failed to inject vehicle", "An error occurred while injecting the vehicle: " + ex.getMessage());
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "Failed to inject vehicle", "An error occurred while injecting the vehicle: " + ex.getMessage());
         }
     }
 
@@ -173,7 +174,7 @@ public class VehicleInjectionController {
     private boolean handleInvalidConnection() {
         // Check if SUMO is running
         if (!wrapper.isSimulationRunning()) {
-            showAlert("Error", "SUMO is not running", "Please start the simulation before injecting vehicles.");
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "SUMO is not running", "Please start the simulation before injecting vehicles.");
             return true;
         }
         return false;
@@ -189,7 +190,7 @@ public class VehicleInjectionController {
         for (VehicleDTO vehicle : state.getVehicles()) {
             if (vehicle.getId().equals(vehicleId)) {
                 // Show an alert
-                showAlert("Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
+                DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
                 return true;
             }
         }
@@ -229,7 +230,7 @@ public class VehicleInjectionController {
         for (VehicleDTO vehicle : state.getVehicles()) {
             if (vehicle.getId().equals(vehicleId)) {
                 // Show an alert
-                showAlert("Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
+                DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "Vehicle ID already exists", "Please choose a unique vehicle ID.");
                 return true;
             }
         }

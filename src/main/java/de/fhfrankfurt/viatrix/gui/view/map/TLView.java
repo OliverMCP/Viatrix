@@ -10,6 +10,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.transform.Scale;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -88,7 +89,7 @@ public class TLView extends Group { // Group, not ImageView!
             Insets bgPadding = new Insets(0, 0, 0, 0);
 
             idLabel.setBackground(new Background(new BackgroundFill(bgColor, bgRadii, bgPadding)));
-            idLabel.setOpacity(0.67);
+            idLabel.setOpacity(0.5);
             this.getChildren().add(idLabel);
             Circle trafficLightCircle = createCircle();
 
@@ -139,6 +140,7 @@ public class TLView extends Group { // Group, not ImageView!
      * Called periodically to reflect phase changes.
      */
     public void update() {
+
         // 1. Get current phase from DTO (e.g., "GGrr", "yyGG", "rrrr")
         String newPhase = trafficLightDTO.getCurrentPhase();
 

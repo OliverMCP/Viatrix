@@ -117,7 +117,6 @@ public class VehicleEditController {
      * Handles vehicle type selection and updates the UI accordingly.
      */
     private void handleVehicleTypeSelection() {
-
         String selectedTypeId = comboVType.getValue();
         if (selectedTypeId == null) return;
 
@@ -126,7 +125,6 @@ public class VehicleEditController {
 
         comboVType.setValue(vType.getId());
         comboVClass.setValue(VehicleClass.fromSumoValue(vType.getVClass()));
-
         txtLength.setText(String.valueOf(vType.getLength()));
         txtMinGap.setText(String.valueOf(vType.getMinGap()));
         txtMaxSpeed.setText(String.valueOf(vType.getMaxSpeed()));
@@ -142,8 +140,11 @@ public class VehicleEditController {
      */
     @FXML
     private void onUpdateVehicleClicked() {
-        if (selectedVehicle == null) return;
-
+        if (selectedVehicle == null) {
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "No Vehicle Selected", "Please select a vehicle first.");
+            return;
+        }
+        logger.info("Updating Vehicle: " + selectedVehicle.getId());
         VehicleType type = selectedVehicle.getVehicleType();
 
         VehicleClass selectedClass = comboVClass.getValue();
@@ -162,6 +163,8 @@ public class VehicleEditController {
 
         selectedVehicle.setColor(colorPicker.getValue());
         wrapper.updateVehicleType(type);
+
+        DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Success", "Vehicle Updated", "Successfully updated vehicle: " + selectedVehicle.getId());
     }
 
     /**
@@ -169,14 +172,20 @@ public class VehicleEditController {
      */
     @FXML
     private void onDeleteVehicleClicked() {
-        if (selectedVehicle == null) return;
+        if (selectedVehicle == null) {
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "No Vehicle Selected", "Please select a vehicle first.");
+            return;
+        }
+        logger.info("Deleting Vehicle: " + selectedVehicle.getId());
 
         try {
+            String id = selectedVehicle.getId();
             wrapper.removeVehicle(selectedVehicle.getId());
             manager.getSimulationState().removeVehicle(selectedVehicle.getId());
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Success", "Vehicle Deleted", "Successfully deleted vehicle: " + id);
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Error deleting vehicle: " + selectedVehicle.getId(), e);
-            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error deleting vehicle: " + selectedVehicle.getId(), e.getMessage());
+            DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Error", "Error deleting vehicle: " + selectedVehicle.getId(), e.getMessage());
         }
 
         vehicleTableView.getSelectionModel().clearSelection();

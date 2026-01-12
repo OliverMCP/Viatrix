@@ -42,7 +42,6 @@ public class TrafficLightDTO {
      */
     private final List<SumoPosition2D> positions;
 
-
     /**
      * Constructs a new TrafficLight with the specified junction and program.
      *

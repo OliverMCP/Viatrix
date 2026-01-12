@@ -7,18 +7,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Add technical and Java documentation buttons">
-      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/ViatrixConstants.java" afterDir="false" />
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/AboutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/AboutController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/VehicleView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/VehicleView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/AdapterUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/AdapterUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -173,7 +169,7 @@
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
-      <workItem from="1768240430357" duration="10696000" />
+      <workItem from="1768240430357" duration="16062000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -351,7 +347,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768236663778</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper">
+      <option name="closed" value="true" />
+      <created>1768251154972</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1768251154972</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -387,7 +391,8 @@
     <MESSAGE value="Fix initRouteCache bug in TraasWrapper after loading a new map" />
     <MESSAGE value="Added missing logging" />
     <MESSAGE value="Add technical and Java documentation buttons" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add technical and Java documentation buttons" />
+    <MESSAGE value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
+    <option name="LAST_COMMIT_MESSAGE" value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
