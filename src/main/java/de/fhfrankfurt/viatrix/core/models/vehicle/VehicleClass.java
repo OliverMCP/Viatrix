@@ -4,6 +4,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -123,5 +124,29 @@ public enum VehicleClass {
             list.add(vc.name().toLowerCase());
         }
         return list;
+    }
+
+    /**
+     * Maps a SUMO vClass string to the corresponding enum value.
+     *
+     * @param value SUMO vClass string
+     * @return matching VehicleClass or null
+     */
+    public static VehicleClass fromSumoValue(String value) {
+        if (value == null) return null;
+
+        return Arrays.stream(values())
+                .filter(v -> v.name().equalsIgnoreCase(value))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /**
+     * Converts this enum value to a SUMO-compatible vClass string.
+     *
+     * @return lowercase SUMO vClass
+     */
+    public String toSumoValue() {
+        return name().toLowerCase();
     }
 }

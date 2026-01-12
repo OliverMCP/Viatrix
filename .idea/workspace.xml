@@ -46,24 +46,24 @@
     &quot;state&quot;: &quot;OPEN&quot;
   }
 }</component>
-  <component name="GitHubPullRequestState">{
-  &quot;prStates&quot;: [
+  <component name="GitHubPullRequestState"><![CDATA[{
+  "prStates": [
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOQLqGjc64mOyD&quot;,
-        &quot;number&quot;: 2
+      "id": {
+        "id": "PR_kwDOQLqGjc68HNEN",
+        "number": 18
       },
-      &quot;lastSeen&quot;: 1765555871058
+      "lastSeen": 1767876650727
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOQLqGjc68HNEN&quot;,
-        &quot;number&quot;: 18
+      "id": {
+        "id": "PR_kwDOQLqGjc68msKg",
+        "number": 22
       },
-      &quot;lastSeen&quot;: 1767876650727
+      "lastSeen": 1768182568510
     }
   ]
-}</component>
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/adndiaye/JavaProjektaTeam-WS25.git&quot;,
@@ -290,6 +290,10 @@
     <MESSAGE value="Added Missing Documentation" />
     <MESSAGE value="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor" />
     <option name="LAST_COMMIT_MESSAGE" value="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

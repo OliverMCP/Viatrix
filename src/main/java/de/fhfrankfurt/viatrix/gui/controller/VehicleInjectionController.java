@@ -37,11 +37,11 @@ public class VehicleInjectionController {
             txtAmountOfVehicles;
 
     @FXML
-    private ComboBox comboVType,
+    private ComboBox<String> comboVType,
             comboVClass;
 
     @FXML
-    private ChoiceBox choiceRouteId;
+    private ChoiceBox<String> choiceRouteId;
 
     @FXML
     private ColorPicker colorPicker;
@@ -103,8 +103,8 @@ public class VehicleInjectionController {
 
         // Create new VehicleDTO and set properties
         VehicleType vType = new VehicleType()
-                .setId((String) comboVType.getValue())
-                .setVClass((String) comboVClass.getValue())
+                .setId(comboVType.getValue())
+                .setVClass(comboVClass.getValue().toLowerCase())
                 .setLength(Double.parseDouble(txtLength.getText()))
                 .setMinGap(Double.parseDouble(txtMinGap.getText()))
                 .setMaxSpeed(Double.parseDouble(txtMaxSpeed.getText()))
@@ -117,9 +117,8 @@ public class VehicleInjectionController {
         String vehicleId = txtVehicleId.getText();
         Color vehicleColor = colorPicker.getValue();
 
-
-        String routeId = choiceRouteId.getValue().toString();
-        boolean createRandomRoute = choiceRouteId.getItems().getFirst().toString().equals(routeId);
+        String routeId = choiceRouteId.getValue();
+        boolean createRandomRoute = choiceRouteId.getItems().getFirst().equals(routeId);
 
         // If a new random route is created, the route will have the same id as the vehicle
         if (createRandomRoute) {
@@ -149,10 +148,9 @@ public class VehicleInjectionController {
                 else {
                     wrapper.injectVehicle(newVehicle);
                 }
-                state.addVehicle(newVehicle);
+
                 wrapper.injectVehicle(newVehicle);
-
-
+                state.addVehicle(newVehicle);
 
                 // Increment vehicle id to avoid redundant ids/errors
                 vehicleId = incrementVehicleId(vehicleId);

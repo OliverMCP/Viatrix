@@ -7,7 +7,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 import java.util.Objects;
@@ -17,17 +17,22 @@ import java.util.Objects;
  * It extends Circle and updates its position and rotation based on the associated VehicleDTO.
  * @author Oliver
  */
-public class VehicleView extends Circle {
+public class VehicleView extends Rectangle {
     private final VehicleDTO vehicle;
     private final double stepLength;
+    private static final double WIDTH = 2; // Avg vehicle width
     /**
      * Constructs a VehicleView for the given VehicleDTO.
      *
      * @param vehicle the VehicleDTO to represent
      */
     public VehicleView(VehicleDTO vehicle) {
-        //super(vehicle.getX(), vehicle.getY(), 1.6); // radius 1.6 meters approx
-        super(vehicle.getX(), vehicle.getY(), 6); // radius 1.6 meters approx
+        super(vehicle.getX(), vehicle.getY(), WIDTH, vehicle.getVehicleType().getLength());
+        setWidth(WIDTH);
+        setHeight(vehicle.getVehicleType().getLength());
+        setX(vehicle.getX() - getWidth() / 2);
+        setY(vehicle.getY() - getHeight() / 2);
+        setRotate(vehicle.getAngle());
         this.vehicle = vehicle;
         this.stepLength = SimulationManager.getInstance().getTraasWrapper().getStepLength();
 
@@ -35,14 +40,14 @@ public class VehicleView extends Circle {
         // Set color based on vehicle's color or default to red
         setFill(Objects.requireNonNullElse(color, Color.RED));
         setStroke(Color.BLACK);
+        setStrokeWidth(0.6);
     }
 
     /**
      * Updates the VehicleView's position and rotation based on the provided VehicleDTO.
+     *
      */
     public void update() {
-        //this.setCenterX(vehicle.getX());
-        //this.setCenterY(vehicle.getY());
 
         // Update position and rotation
         setRotate(-vehicle.getAngle());
@@ -54,14 +59,13 @@ public class VehicleView extends Circle {
         // Animate movement to new position for smooth transition
         // Create a timeline that consists of two keyframes: one at the start (current position) and one at the end (new position)
         Timeline timeline = new Timeline(
-
                 new KeyFrame(Duration.ZERO,
-                        new KeyValue(centerXProperty(), getCenterX()),
-                        new KeyValue(centerYProperty(), getCenterY())
+                        new KeyValue(xProperty(), getX()),
+                        new KeyValue(yProperty(), getY())
                 ),
                 new KeyFrame(Duration.millis(animationDuration),
-                        new KeyValue(centerXProperty(), vehicle.getX(), Interpolator.LINEAR),
-                        new KeyValue(centerYProperty(), vehicle.getY(), Interpolator.LINEAR)
+                        new KeyValue(xProperty(), vehicle.getX() - getWidth() / 2, Interpolator.LINEAR),
+                        new KeyValue(yProperty(), vehicle.getY() - getHeight() / 2, Interpolator.LINEAR)
                 )
         );
         timeline.play();

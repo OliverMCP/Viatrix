@@ -321,7 +321,8 @@ public class TraasWrapper {
                 .setAccel((double) connection.do_job_get(Vehicle.getAccel(id)))
                 .setDecel((double) connection.do_job_get(Vehicle.getDecel(id)))
                 .setSigma((double) connection.do_job_get(Vehicle.getImperfection(id)))
-                .setTau((double) connection.do_job_get(Vehicle.getTau(id)));
+                .setTau((double) connection.do_job_get(Vehicle.getTau(id)))
+                .setSpeedFactor((double) connection.do_job_get(Vehicle.getSpeedDeviation(id)));
 
         return new VehicleDTO(id)
                 .setVehicleType(type)
