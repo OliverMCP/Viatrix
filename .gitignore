@@ -35,6 +35,6 @@ sumocfg-test/
 *.sumo.xml
 
 # ignore documentation
-doc/
+docs/
 JavaDoc/
 

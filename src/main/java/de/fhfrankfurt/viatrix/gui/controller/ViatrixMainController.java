@@ -409,6 +409,18 @@ public class ViatrixMainController {
         }
     }
 
+    public void openJavaDocumentation() {
+        logger.info("Opening technical documentation...");
+        if (Desktop.isDesktopSupported()) {
+            try {
+                File documentation = new File("doc/html/index.html");
+                Desktop.getDesktop().open(documentation);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     /**
      * Opens the "About" view of the application.
      */

@@ -238,6 +238,7 @@ public class SimulationManager {
      * Reloads the current loaded simulation.
      */
     public void reloadCurrentSimulation() {
+        logger.info("Reloading simulation...");
         resetSimulation.set(true);
         paused = true;
         mapView.resetMapView();
