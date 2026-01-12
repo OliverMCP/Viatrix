@@ -165,8 +165,8 @@ public class SimulationManager {
                 long sleepTime = (long) finalStepLength - deltaTime;
 
                 // Optional: Log the duration of each time step for performance monitoring
-                logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
-                logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
+//                logger.info("Simulation step took " + deltaTime + " ms, sleeping for " + sleepTime + " ms to match playback speed.");
+//                logger.info("SUMO step length: " + wrapper.getStepLength() + " s, playback speed: " + playbackSpeed + "x");
 
                 if (sleepTime > 0) {
                     try {

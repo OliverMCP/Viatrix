@@ -1,6 +1,6 @@
 package de.fhfrankfurt.viatrix;
 
-import atlantafx.base.theme.Dracula;
+import atlantafx.base.theme.PrimerLight;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
@@ -48,7 +48,8 @@ public class ViatrixApplication extends Application {
         // Get simulation manager, state and map view
 
         // Load Theme
-        Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
+//        Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
         SimulationManager manager = SimulationManager.getInstance();
 
