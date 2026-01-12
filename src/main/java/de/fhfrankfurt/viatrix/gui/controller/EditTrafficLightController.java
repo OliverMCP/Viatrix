@@ -85,7 +85,6 @@ public class EditTrafficLightController {
         // Set first item selected if available
         if (!tlsList.isEmpty()) {
             tlsChoiceBox.setValue(tlsList.get(0));
-            fillUI();
         } else {
             selectedDTO = null;
             phaseDurationListView.getItems().clear();
