@@ -1,11 +1,13 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
+import de.fhfrankfurt.viatrix.utils.ViatrixConstants;
 import javafx.fxml.FXML;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextArea;
 
 import java.awt.*;
 import java.net.URI;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -56,25 +58,23 @@ public class AboutController {
                         "Awa Ndiaye\n");
 
         aVTFLibraries.setText("- JavaFX\n" +
-                "- SUMO / TraAS\n" +
+                "- SUMO / TraAS (TraCI)\n" +
                 "- AtlantaFX\n" +
                 "- iTextPDF\n");
 
         aVTFDescription.setEditable(false);
         aVTFAuthors.setEditable(false);
         aVTFLibraries.setEditable(false);
-
     }
-
 
     @FXML
     private void openGitHub() {
-        openLink("https://github.com/adndiaye/JavaProjektaTeam-WS25");
+        openLink(ViatrixConstants.URL_GIT_REPO.getValue());
     }
 
     @FXML
     private void openSumo() {
-        openLink("https://sumo.dlr.de");
+        openLink(ViatrixConstants.URL_SUMO_WEBSITE.getValue());
     }
 
     /**
@@ -89,7 +89,7 @@ public class AboutController {
                 Desktop.getDesktop().browse(new URI(url));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.log(Level.SEVERE, "Error Cannot open the Link.", e);
         }
 
     }

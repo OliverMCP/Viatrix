@@ -9,7 +9,9 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
+import javafx.scene.CacheHint;
 import javafx.scene.Group;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Pane;
@@ -21,6 +23,7 @@ import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -67,6 +70,8 @@ public class MapView2D extends Pane {
 
     /** Reference to the simulation state containing model data. */
     private final SimulationState state;
+    /** Dedicated group for lanes to utilize caching and culling efficiently. */
+    private final Group laneGroup = new Group();
 
     /**
      * Constructs a MapView2D instance with zoom and pan capabilities.
@@ -95,6 +100,7 @@ public class MapView2D extends Pane {
      */
     public void resetMapView() {
         mapGroup.getChildren().clear();
+        laneGroup.getChildren().clear();
         vehicleViews.clear();
         laneViews.clear();
         junctionViews.clear();
@@ -112,22 +118,35 @@ public class MapView2D extends Pane {
     public void buildView() {
         logger.fine("Building MapView2D...");
 
-        List<LaneDTO> laneDTOS = state.getLanes();
-        List<JunctionDTO> junctionDTOS = state.getJunctions();
-        List<TrafficLightDTO> tlDTOs = state.getTrafficLights();
+        // --- Infrastructure (Lanes, Junctions, Traffic Lights) ---
+        initializeInfrastructure();
 
+        // --- Dynamic Entities (Vehicles) ---
+        updateVehicleViews();
+
+        // --- Traffic Light State Update ---
+        updateTrafficLightViews();
+    }
+
+    /**
+     * Initializes static map elements only if they are not already present.
+     */
+    private void initializeInfrastructure() {
         // Add laneViews only once
         if (laneViews.isEmpty()) {
-            for (LaneDTO lane : laneDTOS) {
+            for (LaneDTO lane : state.getLanes()) {
                 LaneView laneView = new LaneView(lane);
                 laneViews.add(laneView);
-                mapGroup.getChildren().add(laneView);
+                laneGroup.getChildren().add(laneView);
             }
+            laneGroup.setCache(true);
+            laneGroup.setCacheHint(CacheHint.QUALITY);
+            mapGroup.getChildren().add(laneGroup);
         }
 
         // Add junctionViews only once
         if (junctionViews.isEmpty()) {
-            for (JunctionDTO junctionDTO : junctionDTOS) {
+            for (JunctionDTO junctionDTO : state.getJunctions()) {
                 JunctionView junctionView = new JunctionView(junctionDTO);
                 junctionViews.add(junctionView);
                 mapGroup.getChildren().add(junctionView);
@@ -138,56 +157,64 @@ public class MapView2D extends Pane {
 
         // Add traffic light views only once
         if (tlViews.isEmpty()) {
-            for (TrafficLightDTO trafficLightDTO : tlDTOs) {
+            for (TrafficLightDTO trafficLightDTO : state.getTrafficLights()) {
                 TLView tlView = new TLView(trafficLightDTO);
                 tlViews.add(tlView);
                 tlView.toFront();
                 mapGroup.getChildren().add(tlView);
             }
         }
+    }
 
-        // Get filtered vehicles based on the current predicate
-        List<VehicleDTO> filteredVehicles = state.getVehicles().stream().filter(vehicleFilterPredicate).toList();
+    /**
+     * Synchronizes vehicle views with the simulation state and applies filtering.
+     */
+    private void updateVehicleViews() {
+        List<VehicleDTO> activeVehicles = state.getVehicles();
+        Set<String> activeIds = activeVehicles.stream()
+                .map(VehicleDTO::getId)
+                .collect(Collectors.toSet());
 
-        // Remove vehicleViews that are no longer present in the simulation state or filtered out
-        vehicleViews.removeIf(v -> {
-            boolean remove = state.getVehicles().stream()
-                    .noneMatch(dto -> dto.getId().equals(v.getVehicle().getId()))
-                    || !vehicleFilterPredicate.test(v.getVehicle());
-            if (remove) {
-                mapGroup.getChildren().remove(v);
-            }
-            return remove;
-        });
+        // 1. Remove vehicleViews that are no longer present or are filtered out
+        List<VehicleView> toRemove = vehicleViews.stream()
+                .filter(v -> !activeIds.contains(v.getVehicle().getId()) || !vehicleFilterPredicate.test(v.getVehicle()))
+                .toList();
 
-        // Map existing vehicle views for efficient lookup
-        Map<String, VehicleView> existingVehicles = vehicleViews.stream()
+        mapGroup.getChildren().removeAll(toRemove);
+        vehicleViews.removeAll(toRemove);
+
+        // 2. Map remaining views for efficient lookup
+        Map<String, VehicleView> existingViewsMap = vehicleViews.stream()
                 .collect(Collectors.toMap(v -> v.getVehicle().getId(), v -> v));
 
-        // Update existing vehicleViews and add new ones
-        for (VehicleDTO vehicleDTO : filteredVehicles) {
+        // 3. Update existing or add new vehicle views
+        for (VehicleDTO dto : activeVehicles) {
+            if (!vehicleFilterPredicate.test(dto)) continue;
 
-            VehicleView vehicleView = existingVehicles.get(vehicleDTO.getId());
+            VehicleView view = existingViewsMap.get(dto.getId());
 
-            // Remove vehicle if it has arrived
-            if (vehicleDTO.isArrived()) {
-                mapGroup.getChildren().remove(vehicleView);
-                vehicleViews.remove(vehicleView);
+            if (dto.isArrived()) {
+                if (view != null) {
+                    mapGroup.getChildren().remove(view);
+                    vehicleViews.remove(view);
+                }
                 continue;
             }
 
-            // Update vehicle if it already exists
-            if (vehicleView != null) {
-                vehicleView.update();
+            if (view != null) {
+                view.update();
             } else {
-                // Else create and add new vehicle view
-                VehicleView newVehicle = new VehicleView(vehicleDTO);
+                VehicleView newVehicle = new VehicleView(dto);
                 vehicleViews.add(newVehicle);
                 mapGroup.getChildren().add(newVehicle);
             }
         }
+    }
 
-        // Update traffic light states
+    /**
+     * Updates the visual representation of all traffic lights.
+     */
+    private void updateTrafficLightViews() {
         for (TLView tlView : tlViews) {
             tlView.update();
             tlView.toFront();
@@ -201,35 +228,32 @@ public class MapView2D extends Pane {
     public void fitToContent() {
         logger.info("Fitting MapView2D to Pane...");
 
-        // Avoid fitting if there is no content
         if (mapGroup.getChildren().isEmpty()) return;
 
-        // Get resolution of all content in mapGroup
         Bounds bounds = mapGroup.getLayoutBounds();
         double contentWidth = bounds.getWidth();
         double contentHeight = bounds.getHeight();
 
-        // Avoid division by zero
         if (contentWidth == 0 || contentHeight == 0) return;
 
-        // Get the size of the Pane
         double viewWidth = getWidth();
         double viewHeight = getHeight();
 
         if (viewWidth <= 0 || viewHeight <= 0) return;
 
-        // Calculate the minimum scale factor to fit content within the view and update
         double scaleX = viewWidth / contentWidth;
         double scaleY = viewHeight / contentHeight;
-        double scaleFactor = Math.min(scaleX, scaleY) * 0.9; // add padding
+        double scaleFactor = Math.min(scaleX, scaleY) * 0.9;
+
         scale.setX(scaleFactor);
         scale.setY(-scaleFactor);
 
-        // Center the content in the view
         double offsetX = (viewWidth - contentWidth * scaleFactor) / 2;
         double offsetY = (viewHeight - contentHeight * scaleFactor) / 2;
         translate.setX(offsetX);
         translate.setY(viewHeight - offsetY);
+
+        updateCulling();
     }
 
     /**
@@ -239,65 +263,55 @@ public class MapView2D extends Pane {
     private void createUserControls() {
         logger.info("Creating user controls...");
 
-        // Handle mouse press to start dragging
         this.setOnMousePressed(event -> {
             dragging = true;
             lastX = event.getX();
             lastY = event.getY();
         });
 
-        // Handle dragging to move the view
         this.setOnMouseDragged(event -> {
             if (dragging) {
-                // Calculate the change in mouse position
-                double deltaX = event.getX() - lastX;
-                double deltaY = event.getY() - lastY;
-
-                // Update the translation based on mouse movement
-                translate.setX(translate.getX() + deltaX);
-                translate.setY(translate.getY() + deltaY);
-
-                // Update last mouse position
+                translate.setX(translate.getX() + (event.getX() - lastX));
+                translate.setY(translate.getY() + (event.getY() - lastY));
                 lastX = event.getX();
                 lastY = event.getY();
+                updateCulling();
             }
         });
 
-        // Stop dragging on mouse release
         this.setOnMouseReleased(_ -> dragging = false);
 
-        // Zooming with mouse scroll
         addEventFilter(ScrollEvent.SCROLL, event -> {
-            // Determine the zoom factor based on the scroll direction
+            laneGroup.setCache(false);
+
             double zoomFactor = (event.getDeltaY() > 0) ? 1.2 : 0.8;
-
-            // Get relative mouse position
-            double mouseX = event.getX();
-            double mouseY = event.getY();
-
-            // Transformations
             double oldScale = scale.getX();
-            double newScale = oldScale * zoomFactor;
+            double newScale = Math.clamp(oldScale * zoomFactor, 0.05, 5.0);
 
-            // Calculate pivot offset so zoom points to the mouse position
             double f = (newScale / oldScale) - 1;
-            double dx = (mouseX - translate.getX());
-            double dy = (mouseY - translate.getY());
+            double dx = (event.getX() - translate.getX());
+            double dy = (event.getY() - translate.getY());
 
-            // Animate the zooming for better visual effect
-            int ANIMATION_DURATION_MS = 42;
-            Timeline srollTimeline = new Timeline(
-                    new KeyFrame(Duration.millis(ANIMATION_DURATION_MS),
-                            new KeyValue(scale.xProperty(), newScale, Interpolator.LINEAR),
-                            new KeyValue(scale.yProperty(), -newScale, Interpolator.LINEAR),
-                            // Adjust translation to keep mouse position stable
-                            new KeyValue(translate.xProperty(), translate.getX() - f * dx, Interpolator.LINEAR),
-                            new KeyValue(translate.yProperty(), translate.getY() - f * dy, Interpolator.LINEAR)
-                    )
-            );
+            scale.setX(newScale);
+            scale.setY(-newScale);
+            translate.setX(translate.getX() - f * dx);
+            translate.setY(translate.getY() - f * dy);
 
-            srollTimeline.play();
+            laneGroup.setCache(true);
+            updateCulling();
         });
+    }
+
+    /**
+     * Hides lanes that are out of bounds to skip rendering which improves the performance.
+     */
+    private void updateCulling() {
+        Bounds viewportBounds = getLayoutBounds();
+        Bounds localViewport = mapGroup.parentToLocal(viewportBounds);
+
+        for (LaneView lane : laneViews) {
+            lane.setVisible(lane.getBoundsInParent().intersects(localViewport));
+        }
     }
 
     /**

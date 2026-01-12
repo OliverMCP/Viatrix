@@ -7,13 +7,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Added missing logging">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Add technical and Java documentation buttons">
+      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/ViatrixConstants.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Doxyfile" beforeDir="false" afterPath="$PROJECT_DIR$/Doxyfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/AboutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/AboutController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/viatrix-main-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/VehicleView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/VehicleView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +31,7 @@
         <option value="FxmlFile" />
         <option value="Class" />
         <option value="Exception" />
+        <option value="Enum" />
       </list>
     </option>
   </component>
@@ -115,7 +121,7 @@
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "last_directory_selection": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix",
-    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images",
+    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix/docs",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -132,6 +138,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\redbl\IdeaProjects\Viatrix-MS2\src\main\resources\de\fhfrankfurt\viatrix\docs" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\java\de\fhfrankfurt\viatrix\gui\view" />
     </key>
@@ -166,6 +173,7 @@
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
+      <workItem from="1768240430357" duration="10696000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -335,7 +343,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768234600915</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="Add technical and Java documentation buttons">
+      <option name="closed" value="true" />
+      <created>1768236663778</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1768236663778</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -370,7 +386,8 @@
     <MESSAGE value="Fixed JavaDoc Formatting with Escape Sequences" />
     <MESSAGE value="Fix initRouteCache bug in TraasWrapper after loading a new map" />
     <MESSAGE value="Added missing logging" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added missing logging" />
+    <MESSAGE value="Add technical and Java documentation buttons" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add technical and Java documentation buttons" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

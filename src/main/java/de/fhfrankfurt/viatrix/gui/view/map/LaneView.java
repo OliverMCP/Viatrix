@@ -1,10 +1,12 @@
 package de.fhfrankfurt.viatrix.gui.view.map;
 
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
+import javafx.scene.CacheHint;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Polyline;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
+import javafx.scene.shape.StrokeType;
 
 /**
  * Visual representation of a lane in the simulation.
@@ -25,7 +27,10 @@ public class LaneView extends Polyline {
         double STROKE_WIDTH = 3.5; // average street width in meters
         this.setStrokeWidth(STROKE_WIDTH); // set stroke width
         setStroke(Paint.valueOf("#41464F")); // perfect for both themes
-
+//        this.setCache(true);
+//        this.setCacheHint(CacheHint.QUALITY); // QUALITY ist hier besser als SPEED, da Lanes statisch sind
+        this.setSmooth(false);
+        this.setStrokeMiterLimit(1.0);
         setStrokeLineJoin(StrokeLineJoin.ROUND); // rounded line joins for better appearance
         setStrokeLineCap(StrokeLineCap.ROUND); // rounded line caps for better appearance
     }

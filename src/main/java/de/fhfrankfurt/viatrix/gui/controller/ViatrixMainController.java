@@ -13,6 +13,7 @@ import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
 import de.fhfrankfurt.viatrix.gui.view.filter.FilterView;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
+import de.fhfrankfurt.viatrix.utils.ViatrixConstants;
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -27,8 +28,12 @@ import javafx.stage.Stage;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
-import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -378,21 +383,21 @@ public class ViatrixMainController {
      * Sets the viewport to 2D mode.
      */
     public void setView2D() {
-
+        logger.info("Set View 2D clicked.");
     }
 
     /**
      * Sets the viewport to 3D mode.
      */
     public void setView3D() {
-
+        logger.info("Set View 3D clicked, but not implemented yet.");
     }
 
     /**
      * Opens the user documentation.
      */
     public void openUserDocumentation() {
-
+        logger.info("Clicked \"Open User Documentation\", but not implemented yet.");
     }
 
     /**
@@ -400,25 +405,12 @@ public class ViatrixMainController {
      */
     public void openTechnicalDocumentation() {
         logger.info("Opening technical documentation...");
-        if (Desktop.isDesktopSupported()) {
-            try {
-                Desktop.getDesktop().browse(new URI("https://drive.google.com/file/d/12kznpEScMlvEpLzFIRWrax5va0EDLqQJ/view?usp=sharing"));
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
+        openFile(ViatrixConstants.PATH_TECH_DOC);
     }
 
     public void openJavaDocumentation() {
-        logger.info("Opening technical documentation...");
-        if (Desktop.isDesktopSupported()) {
-            try {
-                File documentation = new File("doc/html/index.html");
-                Desktop.getDesktop().open(documentation);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
+        logger.info("Opening Java documentation...");
+        openFile(ViatrixConstants.PATH_JAVA_DOC);
     }
 
     /**
@@ -435,6 +427,38 @@ public class ViatrixMainController {
             stage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * Opens a file from URL saved in {@link ViatrixConstants}.
+     * @param constant the Enum-value storing the path/URL.
+     */
+    private void openFile(ViatrixConstants constant) {
+        try {
+            // Get URL from the enum
+            URL resUrl = constant.getURL();
+            if (resUrl == null) {
+                throw new IllegalArgumentException("Resource not found: " + constant.getValue());
+            }
+
+            // Create a temporary file (will be deleted after the application exits)
+            String fileName = constant.getValue().substring(constant.getValue().lastIndexOf("/") + 1);
+            Path tempFile = Files.createTempFile("viatrix_doc_", "_" + fileName);
+            tempFile.toFile().deleteOnExit();
+
+            // Copy the file from the JAR into the temporary file
+            try (InputStream in = resUrl.openStream()) {
+                Files.copy(in, tempFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+
+            // Open file on disk space
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(tempFile.toFile());
+            }
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Error: Could not open the local file. \n" +
+                    "Make sure the constant is valid and the file exists in the repo.", e);
         }
     }
 

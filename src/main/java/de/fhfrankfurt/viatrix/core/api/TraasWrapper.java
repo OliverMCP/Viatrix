@@ -43,7 +43,7 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength = 0.5; // Default step-length of 1/30 seconds
+    private double stepLength = 0.25; // Default step-length of 1/30 seconds
 
     // Cache routable edges for random route generation
     private Map<String, List<String>> routableEdgesByVClass = new HashMap<>();

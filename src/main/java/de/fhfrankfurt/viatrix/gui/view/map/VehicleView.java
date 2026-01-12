@@ -21,6 +21,9 @@ public class VehicleView extends Rectangle {
     private final VehicleDTO vehicle;
     private final double stepLength;
     private static final double WIDTH = 2; // Avg vehicle width
+    private final SimulationManager manager;
+    private Timeline timeline;
+
     /**
      * Constructs a VehicleView for the given VehicleDTO.
      *
@@ -33,14 +36,17 @@ public class VehicleView extends Rectangle {
         setX(vehicle.getX() - getWidth() / 2);
         setY(vehicle.getY() - getHeight() / 2);
         setRotate(vehicle.getAngle());
+        this.manager = SimulationManager.getInstance();
         this.vehicle = vehicle;
-        this.stepLength = SimulationManager.getInstance().getTraasWrapper().getStepLength();
+        this.stepLength = manager.getTraasWrapper().getStepLength();
 
-        Color color = vehicle.getColor();
         // Set color based on vehicle's color or default to red
+        Color color = vehicle.getColor();
         setFill(Objects.requireNonNullElse(color, Color.RED));
         setStroke(Color.BLACK);
         setStrokeWidth(0.6);
+
+
     }
 
     /**
@@ -48,17 +54,19 @@ public class VehicleView extends Rectangle {
      *
      */
     public void update() {
+        if (timeline != null) {
+            timeline.stop();
+        }
 
         // Update position and rotation
         setRotate(-vehicle.getAngle());
-        SimulationManager manager = SimulationManager.getInstance();
 
         double playbackSpeed = manager.getPlaybackSpeed();
         int animationDuration = (int) (stepLength / playbackSpeed * 1000);
 
         // Animate movement to new position for smooth transition
         // Create a timeline that consists of two keyframes: one at the start (current position) and one at the end (new position)
-        Timeline timeline = new Timeline(
+        timeline = new Timeline(
                 new KeyFrame(Duration.ZERO,
                         new KeyValue(xProperty(), getX()),
                         new KeyValue(yProperty(), getY())
@@ -69,6 +77,11 @@ public class VehicleView extends Rectangle {
                 )
         );
         timeline.play();
+
+        // Set color based on vehicle's color or default to red
+        Color color = vehicle.getColor();
+        this.setFill(Objects.requireNonNullElse(color, Color.RED));
+        this.setHeight(vehicle.getVehicleType().getLength());
     }
 
     /**

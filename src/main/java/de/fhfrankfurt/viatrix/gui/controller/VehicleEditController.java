@@ -62,7 +62,6 @@ public class VehicleEditController {
      */
     @FXML
     public void initialize() {
-
         logger.info("Initializing VehicleEditController...");
 
         manager = SimulationManager.getInstance();
@@ -76,7 +75,6 @@ public class VehicleEditController {
         tableColumnSpeed.setCellValueFactory(cell -> cell.getValue().speedProperty());
 
         vehicleTableView.setItems(vehicleData);
-
         vehicleTableView.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((_, _, newVehicle) -> {
@@ -163,7 +161,6 @@ public class VehicleEditController {
         type.setSigma(sliderImperfection.getValue());
 
         selectedVehicle.setColor(colorPicker.getValue());
-
         wrapper.updateVehicleType(type);
     }
 

@@ -11,6 +11,7 @@ module de.fhfrankfurt.viatrix {
 
     requires itextpdf;
     requires atlantafx.base;
+    requires java.sql;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;
     exports de.fhfrankfurt.viatrix;
