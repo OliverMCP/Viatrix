@@ -2,7 +2,6 @@ package de.fhfrankfurt.viatrix;
 
 import atlantafx.base.theme.Dracula;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
-import de.fhfrankfurt.viatrix.gui.controller.ViatrixMainController;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -38,19 +37,6 @@ import java.util.logging.Logger;
 public class ViatrixApplication extends Application {
     Logger logger = Logger.getLogger(ViatrixApplication.class.getName());
 
-    /* TODO:
-    - Delete unnecessary vehicles
-    - Render TLs
-    - TL Edit View
-    - Vehicle Edit View
-    - MenuBar
-    - About View
-    - AnalyticsView
-    - Export CSV/PDF Dialog
-    - Optional: 3D Views
-     */
-
-
     /**
      * Starts the Viatrix application.
      * @param stage the primary stage for this application
@@ -63,7 +49,6 @@ public class ViatrixApplication extends Application {
 
         // Load Theme
         Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
-
 
         SimulationManager manager = SimulationManager.getInstance();
 
@@ -83,9 +68,6 @@ public class ViatrixApplication extends Application {
         // Load main FXML layout
         FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("viatrix-main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720, true, SceneAntialiasing.DISABLED);
-
-        // Get controller and main border pane
-        ViatrixMainController controller = fxmlLoader.getController();
 
         // Set up the stage
         stage.getIcons().add(new Image(Objects.requireNonNull(ViatrixApplication.class.getResourceAsStream("assets/images/icon.png"))));

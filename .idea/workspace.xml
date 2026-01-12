@@ -8,12 +8,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor">
+      <change afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/AboutController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/about-view.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/CSVExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/edit-traffic-light-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/edit-traffic-light-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/PlaybackController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/PlaybackController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/ColorAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/TimeAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/AdapterUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,7 +39,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="ms3/refactor-documentation-oli" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -46,24 +54,24 @@
     &quot;state&quot;: &quot;OPEN&quot;
   }
 }</component>
-  <component name="GitHubPullRequestState"><![CDATA[{
-  "prStates": [
+  <component name="GitHubPullRequestState">{
+  &quot;prStates&quot;: [
     {
-      "id": {
-        "id": "PR_kwDOQLqGjc68HNEN",
-        "number": 18
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOQLqGjc68HNEN&quot;,
+        &quot;number&quot;: 18
       },
-      "lastSeen": 1767876650727
+      &quot;lastSeen&quot;: 1767876650727
     },
     {
-      "id": {
-        "id": "PR_kwDOQLqGjc68msKg",
-        "number": 22
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOQLqGjc68msKg&quot;,
+        &quot;number&quot;: 22
       },
-      "lastSeen": 1768182568510
+      &quot;lastSeen&quot;: 1768182568510
     }
   ]
-}]]></component>
+}</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/adndiaye/JavaProjektaTeam-WS25.git&quot;,
@@ -98,36 +106,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Viatrix.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ViatrixApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ms3/refactor-documentation-oli&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Unnamed.executor": "Run",
+    "Application.Viatrix.executor": "Run",
+    "Application.ViatrixApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_directory_selection": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix",
+    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "advanced.settings",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
@@ -290,10 +299,6 @@
     <MESSAGE value="Added Missing Documentation" />
     <MESSAGE value="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor" />
     <option name="LAST_COMMIT_MESSAGE" value="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

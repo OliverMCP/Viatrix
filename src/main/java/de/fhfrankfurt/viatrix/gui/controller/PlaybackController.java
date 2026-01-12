@@ -1,7 +1,7 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
-import de.fhfrankfurt.viatrix.utils.TimeAdapter;
+import de.fhfrankfurt.viatrix.utils.AdapterUtils;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -39,7 +39,7 @@ public class PlaybackController {
         manager = SimulationManager.getInstance();
         speedSlider.valueProperty().addListener((_, _, _) -> onSpeedSliderChanged());
         timeLabel.textProperty().bind(Bindings.createStringBinding(() ->
-                        TimeAdapter.secondsToString(manager.timeProperty().get()),
+                        AdapterUtils.secondsToString(manager.timeProperty().get()),
                 manager.timeProperty()));
         viewCombo.getItems().addAll("2D", "3D");
     }

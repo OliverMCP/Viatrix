@@ -188,7 +188,6 @@ public class TLView extends Group {  // Group, not ImageView!
         }
     }
 
-
     /**
      * Converts a phase character to a JavaFX Color.
      * @param state The character from phase string (G/g, Y/y, R/r).
@@ -203,18 +202,5 @@ public class TLView extends Group {  // Group, not ImageView!
             case 'R' -> Color.RED;     // Red for 'R' or 'r'
             default -> Color.GRAY;     // Gray for unknown characters
         };
-    }
-
-    /**
-     * Debug method to print traffic light information to console.
-     * Useful for testing and verification.
-     */
-    public void printDebugInfo() {
-        System.out.println("Traffic Light at: " +
-                trafficLightDTO.getJunction().getPosition());  // Print junction position
-        System.out.println("Current Phase: " + trafficLightDTO.getCurrentPhase());  // Print current phase
-        System.out.println("All Phases: " + trafficLightDTO.getAllPhases());  // Print all possible phases
-        System.out.println("Number of controlled lanes: " +
-                trafficLightDTO.getControlledLanesPositions().size());  // Print lane count
     }
 }

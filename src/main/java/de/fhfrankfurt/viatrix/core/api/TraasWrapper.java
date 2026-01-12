@@ -7,7 +7,7 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleClass;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
-import de.fhfrankfurt.viatrix.utils.ColorAdapter;
+import de.fhfrankfurt.viatrix.utils.AdapterUtils;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
@@ -162,7 +162,7 @@ public class TraasWrapper {
 
         //checking if the file exists if it doesn't an error is displayed
         if (!new File(routeFile).exists()) {
-            System.out.println("Error: Route file not found -> " + routeFile);
+            logger.severe("Error: Route file not found -> " + routeFile);
             return;
         }
 
@@ -327,7 +327,7 @@ public class TraasWrapper {
         return new VehicleDTO(id)
                 .setVehicleType(type)
                 .setArrived(false)
-                .setColor(ColorAdapter.convertFromSumoColor((SumoColor) connection.do_job_get(Vehicle.getColor(id))))
+                .setColor(AdapterUtils.convertFromSumoColor((SumoColor) connection.do_job_get(Vehicle.getColor(id))))
                 .setRouteId((String) connection.do_job_get(Vehicle.getRouteID(id)))
                 .setDepart((String) connection.do_job_get(Vehicle.getParameter(id, "depart")))
                 .setSpeed((double) connection.do_job_get(Vehicle.getSpeed(id)))
@@ -336,7 +336,6 @@ public class TraasWrapper {
                 .setLanePos((double) connection.do_job_get(Vehicle.getLanePosition(id)))
                 .setAngle((double) connection.do_job_get(Vehicle.getAngle(id)));
     }
-
 
     /**
      * This method gets all route IDs of the current simulation.
@@ -672,11 +671,8 @@ public class TraasWrapper {
                 // The traffic light affects vehicles at the END of the lane
                 SumoPosition2D laneEndPosition = lanePoints.coords.getLast();
                 lanePositions.add(laneEndPosition);
-                System.out.println(laneEndPosition);
             }
             TrafficLightDTO dto = new TrafficLightDTO(junction, program, lanePositions);
-            System.out.println(dto.getJunction().getId());
-            System.out.println(dto.getCurrentPhase());
             trafficLights.add(dto);
         }
 
@@ -750,7 +746,6 @@ public class TraasWrapper {
      */
     public void updateTrafficLight(TrafficLightDTO trafficLight) {
         handleInvalidConnection();
-        System.out.println(trafficLight.getProgram().phases);
         logger.info("Updating TrafficLight Changes in SUMO.");
         try {
             // 1. Set the complete definition

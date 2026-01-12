@@ -1,9 +1,12 @@
 package de.fhfrankfurt.viatrix.utils;
 
+import de.tudresden.sumo.objects.SumoColor;
+import javafx.scene.paint.Color;
+
 /**
  * Utility class for the Viatrix-application containing static util-methods.
  */
-public class TimeAdapter {
+public class AdapterUtils {
 
     /**
      * This method converts a time measured in seconds and formats it into a String with the format "HH:MM:SS"
@@ -26,5 +29,17 @@ public class TimeAdapter {
         String s = String.format("%04.1f", seconds);
 
         return h + ":" + m + ":" + s;
+    }
+
+    /**
+     * Converts a SumoColor into a JavaFX Color.
+     * @param sumoColor the SumoColor to be converted.
+     * @return the converted JavaFX-color.
+     */
+    public static Color convertFromSumoColor(SumoColor sumoColor) {
+        int r = Math.abs(sumoColor.r) * 255;
+        int g = Math.abs(sumoColor.g) * 255;
+        int b = Math.abs(sumoColor.b) * 255;
+        return Color.rgb(r,g,b);
     }
 }

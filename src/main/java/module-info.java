@@ -26,5 +26,6 @@ module de.fhfrankfurt.viatrix {
     exports de.fhfrankfurt.viatrix.gui.view.filter;
     exports de.fhfrankfurt.viatrix.utils;
     opens de.fhfrankfurt.viatrix.gui.controller to javafx.fxml;
+    exports de.fhfrankfurt.viatrix.utils.export;
 
 }

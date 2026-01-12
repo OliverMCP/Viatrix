@@ -11,12 +11,14 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * CSVExporter is responsible for exporting simulation data such as vehicles,
  * lanes, traffic lights, and analytics results to CSV files.
  */
 public class CSVExporter {
+    private static final Logger logger = Logger.getLogger("de.fhfrankfurt.viatrix.core.analytics.export.CSVExporter");
 
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
@@ -330,8 +332,8 @@ public class CSVExporter {
         String alternativePath = parent != null ?
                 parent + File.separator + newName : newName;
 
-        System.out.println(" File locked: " + filePath);
-        System.out.println(" Using alternative: " + alternativePath);
+        logger.info(" File locked: " + filePath);
+        logger.info(" Using alternative: " + alternativePath);
 
         return alternativePath;
     }

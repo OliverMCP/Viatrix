@@ -24,16 +24,24 @@ import java.util.List;
  * </pre>
  */
 public class SimulationState {
-    /** List of vehicles currently in the simulation. */
+    /**
+     * List of vehicles currently in the simulation.
+     */
     private ObservableList<VehicleDTO> vehicles = FXCollections.observableArrayList();
 
-    /** List of lanes currently in the simulation. */
+    /**
+     * List of lanes currently in the simulation.
+     */
     private ObservableList<LaneDTO> lanes = FXCollections.observableArrayList();
 
-    /** List of traffic lights currently in the simulation. */
+    /**
+     * List of traffic lights currently in the simulation.
+     */
     private ObservableList<TrafficLightDTO> trafficLights = FXCollections.observableArrayList();
 
-    /** List of junctions in the simulation. */
+    /**
+     * List of junctions in the simulation.
+     */
     private ObservableList<JunctionDTO> junctions = FXCollections.observableArrayList();
 
     /**
@@ -69,24 +77,15 @@ public class SimulationState {
     public void addVehicle(VehicleDTO vehicle) {
         this.vehicles.add(vehicle);
     }
-        /**
-         * Removes a vehicle from the ObservableList of {@link VehicleDTO}
-         *
-         * @param id the ID of the vehicle to be removed.
-         */
-        public void removeVehicle(String id) {
-            vehicles.removeIf(v -> v.getId().equals(id));
-        }
 
-
-        /**
-         * Retrieves the list of lanes in the simulation.
-         *
-         * @return A list of `LaneRecord` objects.
-         */
-        public ObservableList<LaneDTO> getLanes() {
-            return lanes;
-        }
+    /**
+     * Removes a vehicle from the ObservableList of {@link VehicleDTO}
+     *
+     * @param id the ID of the vehicle to be removed.
+     */
+    public void removeVehicle(String id) {
+        vehicles.removeIf(v -> v.getId().equals(id));
+    }
 
     /**
      * Retrieves the list of lanes in the simulation.

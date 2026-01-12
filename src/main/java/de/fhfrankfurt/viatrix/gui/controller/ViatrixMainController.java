@@ -1,6 +1,7 @@
 package de.fhfrankfurt.viatrix.gui.controller;
 
 import atlantafx.base.theme.*;
+import de.fhfrankfurt.viatrix.ViatrixApplication;
 import de.fhfrankfurt.viatrix.core.analytics.export.CSVExporter;
 import de.fhfrankfurt.viatrix.core.analytics.export.PDFExporter;
 import de.fhfrankfurt.viatrix.core.analytics.service.AnalyticsResult;
@@ -16,9 +17,11 @@ import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
@@ -109,9 +112,9 @@ public class ViatrixMainController {
 
             // Debug
             if (analyticsController != null) {
-                System.out.println("AnalyticsController erfolgreich geladen!");
+                logger.fine("AnalyticsController erfolgreich geladen!");
             } else {
-                System.err.println("AnalyticsController ist NULL!");
+                logger.severe("AnalyticsController ist NULL!");
             }
 
         } catch (IOException e) {
@@ -380,7 +383,16 @@ public class ViatrixMainController {
      * Opens the "About" view of the application.
      */
     public void openAboutView() {
-
+        FXMLLoader fxmlLoader = new FXMLLoader(ViatrixApplication.class.getResource("about-view.fxml"));
+        try {
+            Scene aboutScene = new Scene(fxmlLoader.load(), 450, 600, true);
+            Stage stage = new Stage();
+            stage.setTitle("About Viatrix");
+            stage.setScene(aboutScene);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

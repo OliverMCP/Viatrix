@@ -49,11 +49,6 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/lib/TraaS.jar</systemPath>
         </dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-csv</artifactId>
-            <version>1.10.0</version>
-        </dependency>
 
         <!-- https://mvnrepository.com/artifact/com.itextpdf/itextpdf -->
         <dependency>
