@@ -142,6 +142,7 @@ public class MapView2D extends Pane {
             laneGroup.setCache(true);
             laneGroup.setCacheHint(CacheHint.QUALITY);
             mapGroup.getChildren().add(laneGroup);
+            fitToContent();
         }
 
         // Add junctionViews only once
@@ -163,6 +164,7 @@ public class MapView2D extends Pane {
                 tlView.toFront();
                 mapGroup.getChildren().add(tlView);
             }
+            fitToContent();
         }
     }
 
