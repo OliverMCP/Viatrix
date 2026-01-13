@@ -7,14 +7,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Improve UX&#10;- Show Dialog after gui operations for conformation.">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/java_doc.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/technical_doc.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/user_doc.pdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/TrafficLightDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleEditController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/VehicleInjectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/AdapterUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/AdapterUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/simulation/SimulationManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/ViatrixMainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/ViatrixConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/ViatrixConstants.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,37 +102,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Unnamed.executor": "Run",
-    "Application.Viatrix.executor": "Run",
-    "Application.ViatrixApplication.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "clean-release",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_directory_selection": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix",
-    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix/docs",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "advanced.settings",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Viatrix.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ViatrixApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;clean-release&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix/docs&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\redbl\IdeaProjects\Viatrix-MS2\src\main\resources\de\fhfrankfurt\viatrix\docs" />
@@ -169,7 +170,8 @@
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
-      <workItem from="1768240430357" duration="16062000" />
+      <workItem from="1768240430357" duration="18123000" />
+      <workItem from="1768311396920" duration="6451000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -355,7 +357,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768251154972</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Improve UX&#10;- Show Dialog after gui operations for conformation.">
+      <option name="closed" value="true" />
+      <created>1768261281552</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1768261281552</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -392,7 +402,8 @@
     <MESSAGE value="Added missing logging" />
     <MESSAGE value="Add technical and Java documentation buttons" />
     <MESSAGE value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
-    <option name="LAST_COMMIT_MESSAGE" value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
+    <MESSAGE value="Improve UX&#10;- Show Dialog after gui operations for conformation." />
+    <option name="LAST_COMMIT_MESSAGE" value="Improve UX&#10;- Show Dialog after gui operations for conformation." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

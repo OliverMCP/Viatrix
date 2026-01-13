@@ -13,13 +13,13 @@ import java.net.URL;
 public enum ViatrixConstants {
 
     /** Local path to the Java HTML documentation. */
-    PATH_JAVA_DOC("/de/fhfrankfurt/viatrix/docs/javadoc.pdf"),
+    PATH_JAVA_DOC("/de/fhfrankfurt/viatrix/docs/java_doc.pdf"),
 
     /** Local path to the Technical Documentation */
     PATH_TECH_DOC("/de/fhfrankfurt/viatrix/docs/technical_doc.pdf"),
 
     /** Placeholder path for the user-specific documentation. */
-    PATH_USER_DOC(""),
+    PATH_USER_DOC("/de/fhfrankfurt/viatrix/docs/user_doc.pdf"),
 
     /** Remote URL to the Git Repository.  */
     URL_GIT_REPO("https://github.com/adndiaye/JavaProjektaTeam-WS25"),

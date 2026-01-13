@@ -149,7 +149,7 @@ public class MapView2D extends Pane {
             for (JunctionDTO junctionDTO : state.getJunctions()) {
                 JunctionView junctionView = new JunctionView(junctionDTO);
                 junctionViews.add(junctionView);
-                mapGroup.getChildren().add(junctionView);
+                laneGroup.getChildren().add(junctionView);
             }
             // Fit the view to content after adding laneViews and junctionViews
             fitToContent();

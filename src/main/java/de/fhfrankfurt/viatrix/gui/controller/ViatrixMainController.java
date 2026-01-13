@@ -397,7 +397,8 @@ public class ViatrixMainController {
      * Opens the user documentation.
      */
     public void openUserDocumentation() {
-        logger.info("Clicked \"Open User Documentation\", but not implemented yet.");
+        logger.info("Opening user documentation...");
+        openFile(ViatrixConstants.PATH_USER_DOC);
     }
 
     /**
