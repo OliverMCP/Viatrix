@@ -7,10 +7,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Added Documentation Files and Functionalities">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Added missing vClasses + VehicleEmissionParams">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/models/vehicle/VehicleClass.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/service/StatisticsCalculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/TraasWrapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/JunctionView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/JunctionView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/LaneView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/MapView2D.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/utils/SumoConnectionException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/api/exception/SumoConnectionException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/about-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/about-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +30,8 @@
       <list>
         <option value="FxmlFile" />
         <option value="Class" />
-        <option value="Exception" />
         <option value="Enum" />
+        <option value="Exception" />
       </list>
     </option>
   </component>
@@ -166,7 +174,9 @@
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
       <workItem from="1768240430357" duration="18123000" />
-      <workItem from="1768311396920" duration="10098000" />
+      <workItem from="1768311396920" duration="10985000" />
+      <workItem from="1768402512072" duration="12615000" />
+      <workItem from="1768427444699" duration="5360000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -368,7 +378,15 @@
       <option name="project" value="LOCAL" />
       <updated>1768329026903</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="Added missing vClasses + VehicleEmissionParams">
+      <option name="closed" value="true" />
+      <created>1768335415450</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1768335415450</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -407,7 +425,8 @@
     <MESSAGE value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
     <MESSAGE value="Improve UX&#10;- Show Dialog after gui operations for conformation." />
     <MESSAGE value="Added Documentation Files and Functionalities" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Documentation Files and Functionalities" />
+    <MESSAGE value="Added missing vClasses + VehicleEmissionParams" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added missing vClasses + VehicleEmissionParams" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

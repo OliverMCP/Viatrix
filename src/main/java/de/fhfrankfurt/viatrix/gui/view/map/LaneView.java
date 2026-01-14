@@ -27,10 +27,7 @@ public class LaneView extends Polyline {
         double STROKE_WIDTH = 3.5; // average street width in meters
         this.setStrokeWidth(STROKE_WIDTH); // set stroke width
         setStroke(Paint.valueOf("#41464F")); // perfect for both themes
-//        this.setCache(true);
-//        this.setCacheHint(CacheHint.QUALITY); // QUALITY ist hier besser als SPEED, da Lanes statisch sind
-        this.setSmooth(false);
-        this.setStrokeMiterLimit(1.0);
+        this.setSmooth(false); // disable smoothing for performance
         setStrokeLineJoin(StrokeLineJoin.ROUND); // rounded line joins for better appearance
         setStrokeLineCap(StrokeLineCap.ROUND); // rounded line caps for better appearance
     }

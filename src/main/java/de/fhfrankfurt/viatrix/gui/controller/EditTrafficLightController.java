@@ -37,7 +37,6 @@ public class EditTrafficLightController {
 
     private TraasWrapper wrapper;
     private SimulationState simulationState;
-    private final HashMap<String, TrafficLightDTO> trafficLightMap = new HashMap<>();
     private TrafficLightDTO selectedDTO;
 
     /**

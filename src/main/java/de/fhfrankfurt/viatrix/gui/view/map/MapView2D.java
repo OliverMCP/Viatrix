@@ -5,11 +5,6 @@ import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
-import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
-import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.scene.CacheHint;
 import javafx.scene.Group;
@@ -92,6 +87,8 @@ public class MapView2D extends Pane {
         // Bind clip size to pane size
         clip.widthProperty().bind(widthProperty());
         clip.heightProperty().bind(heightProperty());
+        widthProperty().addListener((obs, oldVal, newVal) -> updateCulling());
+        heightProperty().addListener((obs, oldVal, newVal) -> updateCulling());
     }
 
     /**
@@ -141,6 +138,7 @@ public class MapView2D extends Pane {
             }
             laneGroup.setCache(true);
             laneGroup.setCacheHint(CacheHint.QUALITY);
+
             mapGroup.getChildren().add(laneGroup);
             fitToContent();
         }
@@ -313,6 +311,15 @@ public class MapView2D extends Pane {
 
         for (LaneView lane : laneViews) {
             lane.setVisible(lane.getBoundsInParent().intersects(localViewport));
+        }
+        for (JunctionView junction : junctionViews) {
+            junction.setVisible(junction.getBoundsInParent().intersects(localViewport));
+        }
+        for (VehicleView vehicleView : vehicleViews) {
+            vehicleView.setVisible(vehicleView.getBoundsInParent().intersects(localViewport));
+        }
+        for (TLView tlView : tlViews) {
+            tlView.setVisible(tlView.getBoundsInParent().intersects(localViewport));
         }
     }
 

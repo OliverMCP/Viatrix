@@ -36,22 +36,29 @@ public class StatisticsCalculator {
         double avgCO2 = 0;
 
         for (VehicleDTO vehicle : vehicles) {
+
+            if (vehicle.isArrived()) {
+                continue; // Skip vehicles that have already arrived
+            }
+
             String vClassString = vehicle.getVehicleType().getVClass();
             VehicleClass vClass = VehicleClass.valueOf(vClassString.toUpperCase());
             VehicleEmissionParams params = vClass.getEmissionParams();
 
             double speed = vehicle.getSpeed();
-            double a = vehicle.getVehicleType().getAccel();
-            double deltaTime = 1;
-            double distance = speed * deltaTime;
+            double a = vehicle.getVehicleType().getAccel(); // Using vehicle's acceleration attribute
+            final double DELTA_TIME = 1; // charts are updated every second, so we use 1 second as delta time
+            double distance = speed * DELTA_TIME;
 
-
+            // Calculate fuel consumption using the provided formula
+            // fuel_rate = α + β*v + γ*v^2 + δ*|a|*v
             double fuelRate = params.fuelBase()
                     + params.fuelSpeed() * speed
                     + params.fuelSpeedSq() * speed * speed
                     + params.fuelAccel() * Math.abs(a) * speed;
 
-            double fuelDelta = fuelRate * deltaTime;
+            // Fuel consumed over the delta time
+            double fuelDelta = fuelRate * DELTA_TIME;
 
             totalSpeed += speed;
             totalFuelConsumption += fuelDelta;

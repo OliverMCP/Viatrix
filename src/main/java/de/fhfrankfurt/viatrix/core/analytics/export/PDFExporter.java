@@ -59,7 +59,7 @@ public class PDFExporter {
      * Uses: FileOutputStream, Document, PdfWriter
      *
      * @param filePath The path where the PDF document will be saved.
-     * @throws Exception If document creation fails.
+     * @ throws TraasException  If document creation fails.
      */
     public static void newDocument(String filePath) throws Exception {
         // Using FileOutputStream from imports

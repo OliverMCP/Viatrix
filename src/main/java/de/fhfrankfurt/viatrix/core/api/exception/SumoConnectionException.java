@@ -1,4 +1,4 @@
-package de.fhfrankfurt.viatrix.utils;
+package de.fhfrankfurt.viatrix.core.api.exception;
 
 /**
  *

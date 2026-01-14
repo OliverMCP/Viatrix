@@ -8,7 +8,7 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.utils.AdapterUtils;
-import de.fhfrankfurt.viatrix.utils.SumoConnectionException;
+import de.fhfrankfurt.viatrix.core.api.exception.SumoConnectionException;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
@@ -291,7 +291,7 @@ public class TraasWrapper {
                 .setDecel((double) connection.do_job_get(Vehicle.getDecel(id)))
                 .setSigma((double) connection.do_job_get(Vehicle.getImperfection(id)))
                 .setTau((double) connection.do_job_get(Vehicle.getTau(id)))
-                .setSpeedFactor((double) connection.do_job_get(Vehicle.getSpeedDeviation(id)));
+                .setSpeedFactor((double) connection.do_job_get(Vehicle.getSpeedFactor(id)));
 
         return new VehicleDTO(id)
                 .setVehicleType(type)
