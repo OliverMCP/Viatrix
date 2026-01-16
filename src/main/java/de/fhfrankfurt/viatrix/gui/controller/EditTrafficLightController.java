@@ -16,7 +16,6 @@ import javafx.scene.control.cell.TextFieldListCell;
 import javafx.util.converter.IntegerStringConverter;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Logger;
 

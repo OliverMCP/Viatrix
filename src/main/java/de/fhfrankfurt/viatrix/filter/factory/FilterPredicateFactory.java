@@ -18,7 +18,10 @@ public class FilterPredicateFactory {
             FilterType.VTYPE, new VTypeFilter(),
             FilterType.VCLASS, new VClassFilter(),
             FilterType.COLOR, new ColorFilter(),
-            FilterType.SPEED, new SpeedFilter()
+            FilterType.SPEED, new SpeedFilter(),
+            FilterType.LANE, new LaneFilter(),
+            FilterType.POS_X, new PositionXFilter(),
+            FilterType.POS_Y, new PositionYFilter()
     );
 
     /**
@@ -32,7 +35,7 @@ public class FilterPredicateFactory {
      */
     public static Predicate<VehicleDTO> createPredicate(List<FilterGroup> filterGroups) {
 
-        // Edge Case: If there is no filter to be applied (reset filters)
+        // Edge case: If there is no filter to be applied (reset filters)
         if (filterGroups == null || filterGroups.isEmpty()) return vehicle -> true;
 
         // Default: Start with false (for OR combination)

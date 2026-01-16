@@ -36,7 +36,25 @@ public enum FilterType {
      * Filter based on the visual color of the vehicle.
      * Supports equality and inequality comparisons.
      */
-    COLOR(Set.of(IS, IS_NOT));
+    COLOR(Set.of(IS, IS_NOT)),
+
+    /**
+     * Filter based on the current lane of the vehicle.
+     * Supports equality and inequality comparisons.
+     */
+    LANE(Set.of(IS, IS_NOT)),
+
+    /**
+     * Filter based on the x-position of the vehicle.
+     * Supports range-based comparisons (less than or equal, more than or equal).
+     */
+    POS_X(Set.of(LESS_EQUAL, MORE_EQUAL)),
+
+    /**
+     * Filter based on the y-position of the vehicle.
+     * Supports range-based comparisons (less than or equal, more than or equal).
+     */
+    POS_Y(Set.of(LESS_EQUAL, MORE_EQUAL));
 
     /** The set of logical operators permitted for this specific filter type. */
     private final Set<FilterOperator> operators;

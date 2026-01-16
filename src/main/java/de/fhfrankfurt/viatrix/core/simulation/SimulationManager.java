@@ -144,7 +144,7 @@ public class SimulationManager {
         initSimulationState();
 
         // Build Map View
-        mapView.buildView();
+        mapView.updateView();
 
         // Start the simulation thread
         simulationThread = new Thread(() -> {
@@ -209,7 +209,7 @@ public class SimulationManager {
 //            }
 
             // Update View
-            javafx.application.Platform.runLater(mapView::buildView);
+            javafx.application.Platform.runLater(mapView::updateView);
 
             // Update Time
             double time = wrapper.getTimeInSeconds();

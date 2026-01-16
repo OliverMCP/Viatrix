@@ -1,5 +1,6 @@
 package de.fhfrankfurt.viatrix.core.api;
 
+import de.fhfrankfurt.viatrix.core.api.exception.SumoConnectionException;
 import de.fhfrankfurt.viatrix.core.models.JunctionDTO;
 import de.fhfrankfurt.viatrix.core.models.LaneDTO;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
@@ -8,7 +9,6 @@ import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleType;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.utils.AdapterUtils;
-import de.fhfrankfurt.viatrix.core.api.exception.SumoConnectionException;
 import de.tudresden.sumo.cmd.*;
 import de.tudresden.sumo.config.Constants;
 import de.tudresden.sumo.objects.*;
@@ -43,7 +43,7 @@ public class TraasWrapper {
     private SumoTraciConnection connection;
     private File sumoConfigFile;
     private String port = "8813";
-    private double stepLength = 0.25; // Default step-length of 1/30 seconds
+    private double stepLength = 0.2; // Default step-length of 1/30 seconds
 
     // Cache routable edges for random route generation
     private Map<String, List<String>> routableEdgesByVClass = new HashMap<>();
@@ -335,7 +335,7 @@ public class TraasWrapper {
     }
 
     /**
-     * Initializes all available routes once aand caches them to save time and improve perfomance by making less
+     * Initializes all available routes once and caches them to save time and improve performance by making fewer
      * calls to SUMO via Traas.
      *
      * @throws Exception if there is no connection to SUMO.
@@ -617,39 +617,6 @@ public class TraasWrapper {
     }
 
     /**
-     * Retrieves all JunctionDTOs of the current simulation.
-     *
-     * @return a List of the JunctionDTOs.
-     * @throws Exception if there is no connection to SUMO.
-     */
-    public List<JunctionDTO> getJunctionList() throws Exception {
-        // Get all junctionIDs
-        SumoStringList junctionIds = (SumoStringList) connection.do_job_get(Junction.getIDList());
-        List<JunctionDTO> junctionDTOS = new ArrayList<>();
-
-        // Create a new Object
-        for (String id : junctionIds) {
-            // Get position and shape
-            junctionDTOS.add(getJunction(id));
-        }
-
-        return junctionDTOS;
-    }
-
-    /**
-     * Retrieves a JunctionDTO by its ID.
-     *
-     * @param id the ID of the Junction.
-     * @return the corresponding JunctionDTO.
-     * @throws Exception if there is no connection to SUMO.
-     */
-    private JunctionDTO getJunction(String id) throws Exception {
-        SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
-        SumoGeometry shape = (SumoGeometry) connection.do_job_get(Junction.getShape(id));
-        return new JunctionDTO(id, position, shape);
-    }
-
-    /**
      * This method updates the properties of a traffic light in SUMO.
      *
      * @param trafficLight the new traffic light to be updated in SUMO.
@@ -711,6 +678,39 @@ public class TraasWrapper {
     }
 
     /**
+     * Retrieves all JunctionDTOs of the current simulation.
+     *
+     * @return a List of the JunctionDTOs.
+     * @throws Exception if there is no connection to SUMO.
+     */
+    public List<JunctionDTO> getJunctionList() throws Exception {
+        // Get all junctionIDs
+        SumoStringList junctionIds = (SumoStringList) connection.do_job_get(Junction.getIDList());
+        List<JunctionDTO> junctionDTOS = new ArrayList<>();
+
+        // Create a new Object
+        for (String id : junctionIds) {
+            // Get position and shape
+            junctionDTOS.add(getJunction(id));
+        }
+
+        return junctionDTOS;
+    }
+
+    /**
+     * Retrieves a JunctionDTO by its ID.
+     *
+     * @param id the ID of the Junction.
+     * @return the corresponding JunctionDTO.
+     * @throws Exception if there is no connection to SUMO.
+     */
+    private JunctionDTO getJunction(String id) throws Exception {
+        SumoPosition2D position = (SumoPosition2D) connection.do_job_get(Junction.getPosition(id));
+        SumoGeometry shape = (SumoGeometry) connection.do_job_get(Junction.getShape(id));
+        return new JunctionDTO(id, position, shape);
+    }
+
+    /**
      * This method gets all lanes of the current simulation.
      *
      * @return a List of the vehicle as {@link LaneDTO}
@@ -720,6 +720,7 @@ public class TraasWrapper {
         handleInvalidConnection();
         logger.info("Getting Lane List");
         List<String> laneIds = (SumoStringList) connection.do_job_get(Lane.getIDList());
+        laneIds.removeIf(id -> id.startsWith(":")); // Remove internal lanes
         List<LaneDTO> lanes = new ArrayList<>();
         for (String id : laneIds) {
             SumoGeometry laneShape = (SumoGeometry) connection.do_job_get(Lane.getShape(id));

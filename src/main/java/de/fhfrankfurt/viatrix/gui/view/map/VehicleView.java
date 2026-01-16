@@ -6,6 +6,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.scene.control.Tooltip;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -23,6 +24,7 @@ public class VehicleView extends Rectangle {
     private static final double WIDTH = 2; // Avg vehicle width
     private final SimulationManager manager;
     private Timeline timeline;
+    private boolean isHighlighted = false;
 
     /**
      * Constructs a VehicleView for the given VehicleDTO.
@@ -31,21 +33,43 @@ public class VehicleView extends Rectangle {
      */
     public VehicleView(VehicleDTO vehicle) {
         super(vehicle.getX(), vehicle.getY(), WIDTH, vehicle.getVehicleType().getLength());
-        setWidth(WIDTH);
-        setHeight(vehicle.getVehicleType().getLength());
-        setX(vehicle.getX() - getWidth() / 2);
-        setY(vehicle.getY() - getHeight() / 2);
-        setRotate(vehicle.getAngle());
+        this.setWidth(WIDTH);
+        this.setHeight(vehicle.getVehicleType().getLength());
+        this.setX(vehicle.getX() - getWidth() / 2);
+        this.setY(vehicle.getY() - getHeight() / 2);
+        this.setRotate(-vehicle.getAngle());
         this.manager = SimulationManager.getInstance();
         this.vehicle = vehicle;
         this.stepLength = manager.getTraasWrapper().getStepLength();
 
         // Set color based on vehicle's color or default to red
+        final double STROKE_WIDTH = 0.6;
+        this.setStrokeWidth(STROKE_WIDTH);
         Color color = vehicle.getColor();
-        setFill(Objects.requireNonNullElse(color, Color.RED));
-        setStroke(Color.BLACK);
-        setStrokeWidth(0.6);
+        this.setFill(Objects.requireNonNullElse(color, Color.RED));
+        this.setStroke(Color.BLACK);
+        update();
 
+        // Add tooltip showing vehicle Infos
+        String tooltipText = "Vehicle ID: " + vehicle.getId() +
+                "\nx: " + String.format("%.2f", vehicle.getX()) + " m" +
+                "\ny: " + String.format("%.2f", vehicle.getY()) + " m";
+        Tooltip tooltip = new Tooltip(tooltipText);
+        tooltip.setShowDuration(Duration.INDEFINITE);
+        Tooltip.install(this, tooltip);
+
+        // Hover effect
+        this.setOnMouseEntered(event -> {
+            isHighlighted = true;
+            this.setStrokeWidth(STROKE_WIDTH * 1.5);
+            setHighlightedColor(color);
+        });
+
+        this.setOnMouseExited(event -> {
+            isHighlighted = false;
+            this.setStrokeWidth(STROKE_WIDTH);
+            this.setFill(Objects.requireNonNullElse(color, Color.RED));
+        });
 
     }
 
@@ -58,12 +82,22 @@ public class VehicleView extends Rectangle {
             timeline.stop();
         }
 
-        // Update position and rotation
-        setRotate(-vehicle.getAngle());
+        // Update appearance
+        this.setRotate(-vehicle.getAngle());
+        this.setHeight(vehicle.getVehicleType().getLength());
+
+        Color color = vehicle.getColor();
+
+        if (!isHighlighted) {
+            // Set color based on vehicle's color or default to red
+            this.setFill(Objects.requireNonNullElse(color, Color.RED));
+        } else {
+            setHighlightedColor(color);
+        }
+
 
         double playbackSpeed = manager.getPlaybackSpeed();
         int animationDuration = (int) (stepLength / playbackSpeed * 1000);
-
         // Animate movement to new position for smooth transition
         // Create a timeline that consists of two keyframes: one at the start (current position) and one at the end (new position)
         timeline = new Timeline(
@@ -77,11 +111,15 @@ public class VehicleView extends Rectangle {
                 )
         );
         timeline.play();
+    }
 
-        // Set color based on vehicle's color or default to red
-        Color color = vehicle.getColor();
-        this.setFill(Objects.requireNonNullElse(color, Color.RED));
-        this.setHeight(vehicle.getVehicleType().getLength());
+    private void setHighlightedColor(Color color) {
+        // Highlighted: choose between red and orange depending on original color
+        if (!color.equals(Color.RED)) {
+            this.setFill(Color.RED);
+        } else {
+            this.setFill(Color.ORANGE);
+        }
     }
 
     /**

@@ -13,7 +13,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
-import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -112,7 +111,7 @@ public class MapView2D extends Pane {
      * Builds or updates the map view based on the current simulation state.
      * It adds laneViews and vehicleViews to the view and updates their positions.
      */
-    public void buildView() {
+    public void updateView() {
         logger.fine("Building MapView2D...");
 
         // --- Infrastructure (Lanes, Junctions, Traffic Lights) ---
@@ -191,18 +190,19 @@ public class MapView2D extends Pane {
         for (VehicleDTO dto : activeVehicles) {
             if (!vehicleFilterPredicate.test(dto)) continue;
 
-            VehicleView view = existingViewsMap.get(dto.getId());
+
+            VehicleView vehicleView = existingViewsMap.get(dto.getId());
 
             if (dto.isArrived()) {
-                if (view != null) {
-                    mapGroup.getChildren().remove(view);
-                    vehicleViews.remove(view);
+                if (vehicleView != null) {
+                    mapGroup.getChildren().remove(vehicleView);
+                    vehicleViews.remove(vehicleView);
                 }
                 continue;
             }
 
-            if (view != null) {
-                view.update();
+            if (vehicleView != null) {
+                vehicleView.update();
             } else {
                 VehicleView newVehicle = new VehicleView(dto);
                 vehicleViews.add(newVehicle);
@@ -217,7 +217,6 @@ public class MapView2D extends Pane {
     private void updateTrafficLightViews() {
         for (TLView tlView : tlViews) {
             tlView.update();
-            tlView.toFront();
         }
     }
 
@@ -331,6 +330,6 @@ public class MapView2D extends Pane {
      */
     public void setVehicleFilterPredicate(Predicate<VehicleDTO> vehicleFilter) {
         this.vehicleFilterPredicate = vehicleFilter;
-        buildView();
+        updateView();
     }
 }

@@ -162,7 +162,13 @@ public class VehicleEditController {
         type.setSigma(sliderImperfection.getValue());
 
         selectedVehicle.setColor(colorPicker.getValue());
+        try {
+            manager.getSimulationState().getVehicle(selectedVehicle.getId()).setColor(colorPicker.getValue());
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error updating vehicle color in simulation state: " + selectedVehicle.getId(), e);
+        }
         wrapper.updateVehicleType(type);
+
 
         DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Success", "Vehicle Updated", "Successfully updated vehicle: " + selectedVehicle.getId());
     }
