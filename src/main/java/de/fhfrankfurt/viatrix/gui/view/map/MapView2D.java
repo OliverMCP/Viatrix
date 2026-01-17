@@ -43,6 +43,8 @@ public class MapView2D extends Pane {
     private final List<TLView> tlViews = new ArrayList<>();
     /** Parent group containing all map elements for transformation. */
     private final Group mapGroup = new Group();
+    /** Static bounds of the map for culling purposes. */
+    private Bounds staticMapBounds;
 
     /** Predicate used to filter which vehicles are rendered on the map. */
     private Predicate<VehicleDTO> vehicleFilterPredicate = _ -> true;
@@ -130,15 +132,33 @@ public class MapView2D extends Pane {
     private void initializeInfrastructure() {
         // Add laneViews only once
         if (laneViews.isEmpty()) {
+            double minX = Double.MAX_VALUE;
+            double minY = Double.MAX_VALUE;
+            double maxX = -Double.MAX_VALUE;
+            double maxY = -Double.MAX_VALUE;
+
             for (LaneDTO lane : state.getLanes()) {
                 LaneView laneView = new LaneView(lane);
                 laneViews.add(laneView);
                 laneGroup.getChildren().add(laneView);
+
+                // Get static coordinates of the lane
+                Bounds b = laneView.getLayoutBounds();
+                minX = Math.min(minX, b.getMinX());
+                minY = Math.min(minY, b.getMinY());
+                maxX = Math.max(maxX, b.getMaxX());
+                maxY = Math.max(maxY, b.getMaxY());
             }
+
+            // Store the bounds permanently so they never change, regardless of culling
+            if (minX != Double.MAX_VALUE) {
+                staticMapBounds = new javafx.geometry.BoundingBox(minX, minY, maxX - minX, maxY - minY);
+            }
+
             laneGroup.setCache(true);
             laneGroup.setCacheHint(CacheHint.QUALITY);
-
             mapGroup.getChildren().add(laneGroup);
+
             fitToContent();
         }
 
@@ -149,7 +169,6 @@ public class MapView2D extends Pane {
                 junctionViews.add(junctionView);
                 laneGroup.getChildren().add(junctionView);
             }
-            // Fit the view to content after adding laneViews and junctionViews
             fitToContent();
         }
 
@@ -227,30 +246,28 @@ public class MapView2D extends Pane {
     public void fitToContent() {
         logger.info("Fitting MapView2D to Pane...");
 
-        if (mapGroup.getChildren().isEmpty()) return;
+        if (staticMapBounds == null) return;
 
-        Bounds bounds = mapGroup.getLayoutBounds();
-        double contentWidth = bounds.getWidth();
-        double contentHeight = bounds.getHeight();
-
-        if (contentWidth == 0 || contentHeight == 0) return;
+        double contentWidth = staticMapBounds.getWidth();
+        double contentHeight = staticMapBounds.getHeight();
 
         double viewWidth = getWidth();
         double viewHeight = getHeight();
 
         if (viewWidth <= 0 || viewHeight <= 0) return;
 
-        double scaleX = viewWidth / contentWidth;
-        double scaleY = viewHeight / contentHeight;
-        double scaleFactor = Math.min(scaleX, scaleY) * 0.9;
+        // Calculate scale factor
+        double scaleFactor = Math.min(viewWidth / contentWidth, viewHeight / contentHeight) * 0.9;
 
         scale.setX(scaleFactor);
         scale.setY(-scaleFactor);
 
-        double offsetX = (viewWidth - contentWidth * scaleFactor) / 2;
-        double offsetY = (viewHeight - contentHeight * scaleFactor) / 2;
-        translate.setX(offsetX);
-        translate.setY(viewHeight - offsetY);
+        // Center the view based on the static bounds
+        double mapMidX = staticMapBounds.getMinX() + contentWidth / 2.0;
+        double mapMidY = staticMapBounds.getMinY() + contentHeight / 2.0;
+
+        translate.setX((viewWidth / 2.0) - (mapMidX * scaleFactor));
+        translate.setY((viewHeight / 2.0) + (mapMidY * scaleFactor));
 
         updateCulling();
     }
