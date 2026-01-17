@@ -9,6 +9,8 @@ A Java application to display and control the SUMO simulator, test traffic and v
 Double-click on *run.cmd* (or *run.sh* if you're running on Linux/Mac) \
 **Note:** You will have to type ``chmod  +x run.sh`` into the terminal first to make *run.sh* executable
 
+A detailed user guide can be found in the [User Documentation](docs/user_doc.pdf).
+
 ## Features MS1, MS2 & MS3:
 - Real-time interaction with SUMO traffic simulator
 - JavaFX-based graphical user interface (GUI) with modern AtlantaFX themes
@@ -53,6 +55,9 @@ To ensure scalability and maintainability, the following design patterns and arc
 * **Singleton Pattern**: The `SimulationManager` is implemented as a Singleton to ensure that only one simulation context exists across all controllers (Main, Playback, Analytics), preventing data inconsistency.
 * **Observer Pattern (JavaFX Properties)**: Real-time updates for charts and the time-label use JavaFX Property-Binding and Listeners. This ensures the UI remains responsive and automatically reflects changes in the `SimulationState` without manual refreshing.
 * **DTO (Data Transfer Object) Pattern**: For communication between the TraaS wrapper and the GUI, DTOs are used to transfer snapshots of vehicle and traffic light data. This prevents threading issues and reduces the overhead of the remote-control interface.
+
+More Information about the architectural decisions can be found in the [Architecture Documentation](docs/technical_doc.pdf).
+
 
 ## Future Outlook:
 - Implement 3D map visualization
