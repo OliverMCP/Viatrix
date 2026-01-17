@@ -181,7 +181,7 @@ public class AnalyticsController {
 
     /**
      * Captures current chart states and converts them into a list of BufferedImages.
-     * * @return A list of {@link BufferedImage} objects representing the charts.
+     * @return A list of {@link BufferedImage} objects representing the charts.
      */
     public List<BufferedImage> getImages() {
         return List.of(
@@ -193,7 +193,7 @@ public class AnalyticsController {
 
     /**
      * Converts a JavaFX LineChart into a Swing-compatible BufferedImage.
-     * * @param chart The LineChart to capture.
+     * @param chart The LineChart to capture.
      * @return A {@link BufferedImage} of the chart, or {@code null} if the chart has no size.
      */
     private BufferedImage chartToImage(LineChart<Number, Number> chart) {
@@ -216,9 +216,9 @@ public class AnalyticsController {
 
     /**
      * Exports the current chart data to a PDF file.
-     * * <p>This method performs a snapshot of the charts on the JavaFX thread and
+     * <p>This method performs a snapshot of the charts on the JavaFX thread and
      * uses the {@link PDFExporter} to generate the document.</p>
-     * * @param fileName The path or name of the PDF file to be created.
+     * @param fileName The path or name of the PDF file to be created.
      */
     public void exportChartsAsPDF(String fileName) {
         Platform.runLater(() -> {

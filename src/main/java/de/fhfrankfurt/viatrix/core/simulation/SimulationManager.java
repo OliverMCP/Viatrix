@@ -1,12 +1,14 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.beans.property.*;
 import javafx.scene.control.Alert;
 
 import java.io.File;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -142,7 +144,7 @@ public class SimulationManager {
         initSimulationState();
 
         // Build Map View
-        mapView.buildView();
+        mapView.updateView();
 
         // Start the simulation thread
         simulationThread = new Thread(() -> {
@@ -185,6 +187,9 @@ public class SimulationManager {
         simulationThread.start();
     }
 
+    /**
+     * Do a time step in SUMO. Update the vehicle data and sstats
+     */
     public void doTimeStep() {
         // Make sure a simulation is running
         if (!wrapper.isSimulationRunning()) return;
@@ -194,9 +199,17 @@ public class SimulationManager {
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
             wrapper.pollTLSProgram(simulationState.getTrafficLights());
+            List<VehicleDTO> arrivedVehicles = simulationState.getVehicles().stream().filter(VehicleDTO::isArrived).toList();
+
+//            // Remove arrived vehicles
+//            for(VehicleDTO arrivedVehicle : arrivedVehicles) {
+//                String id = arrivedVehicle.getId();
+//                simulationState.removeVehicle(id);
+//                wrapper.removeVehicle(id);
+//            }
 
             // Update View
-            javafx.application.Platform.runLater(mapView::buildView);
+            javafx.application.Platform.runLater(mapView::updateView);
 
             // Update Time
             double time = wrapper.getTimeInSeconds();
@@ -225,6 +238,7 @@ public class SimulationManager {
      * Reloads the current loaded simulation.
      */
     public void reloadCurrentSimulation() {
+        logger.info("Reloading simulation...");
         resetSimulation.set(true);
         paused = true;
         mapView.resetMapView();

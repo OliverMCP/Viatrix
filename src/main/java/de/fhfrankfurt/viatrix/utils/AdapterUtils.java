@@ -26,7 +26,7 @@ public class AdapterUtils {
         // Parse to String and format
         String h = String.format("%02d", hours);
         String m = String.format("%02d", minutes);
-        String s = String.format("%04.1f", seconds);
+        String s = String.format("%05.2f", seconds);
 
         return h + ":" + m + ":" + s;
     }

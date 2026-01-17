@@ -72,7 +72,7 @@
             <padding>
                 <Insets bottom="12.0" left="12.0" right="12.0" />
             </padding>
-            <ComboBox fx:id="comboVType" editable="true" prefHeight="25.0" prefWidth="190.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="comboVType" prefHeight="25.0" prefWidth="190.0" GridPane.columnIndex="1" />
             <Label text="Type ID:" />
             <Label text="vClass:" GridPane.rowIndex="1" />
             <Label text="Length:" GridPane.rowIndex="2" />

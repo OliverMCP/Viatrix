@@ -16,7 +16,6 @@
                         </Menu>
                     </Menu>
                     <Menu fx:id="MenuSimulation" mnemonicParsing="false" text="Simulation">
-                        <MenuItem fx:id="menuItemSettings" mnemonicParsing="false" onAction="#showSettings" text="Settings" />
                         <MenuItem fx:id="menuItemStart" mnemonicParsing="false" onAction="#playPauseSimulation" text="Play / Pause" />
                         <MenuItem fx:id="menuItemDoATimeStep" mnemonicParsing="false" onAction="#doTimeStep" text="Do a time step" />
                         <MenuItem fx:id="menuItemReload" mnemonicParsing="false" onAction="#reloadSimulation" text="Reload" />
@@ -42,6 +41,7 @@
                     <Menu fx:id="menuHelp" mnemonicParsing="false" text="Help">
                         <MenuItem fx:id="menuItemUserDocumentation" mnemonicParsing="false" onAction="#openUserDocumentation" text="User Documentation" />
                         <MenuItem fx:id="menuItemTechnicalDocumentation" mnemonicParsing="false" onAction="#openTechnicalDocumentation" text="Technical Documentation" />
+                        <MenuItem fx:id="menuItemJavaDocumentation" mnemonicParsing="false" onAction="#openJavaDocumentation" text="Java Documentation" />
                         <MenuItem fx:id="menuItemAboutViatrix" mnemonicParsing="false" onAction="#openAboutView" text="About Viatrix" />
                     </Menu>
                 </MenuBar>

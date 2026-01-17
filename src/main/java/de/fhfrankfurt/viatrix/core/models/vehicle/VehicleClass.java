@@ -54,10 +54,10 @@ public enum VehicleClass {
     /** Standard passenger vehicles */
     PASSENGER(new VehicleEmissionParams(0.2, 0.01, 0.0005, 0.02, 3.09)),
 
-    /** Taxi vehicles */
+    /** Vehicles used as taxis */
     TAXI(new VehicleEmissionParams(0.22, 0.011, 0.00055, 0.022, 3.09)),
 
-    /** Delivery vehicles */
+    /** Vehicles used for delivery purposes */
     DELIVERY(new VehicleEmissionParams(0.3, 0.015, 0.0008, 0.03, 3.17)),
 
     /** Heavy-duty trucks */
@@ -69,17 +69,56 @@ public enum VehicleClass {
     /** Long-distance coaches */
     COACH(new VehicleEmissionParams(0.48, 0.029, 0.0013, 0.055, 3.17)),
 
-    /** Motorcycles */
+    /** Two-wheeled motorized vehicles */
     MOTORCYCLE(new VehicleEmissionParams(0.1, 0.008, 0.0003, 0.015, 3.09)),
 
     /** Emergency vehicles like ambulances or fire trucks */
     EMERGENCY(new VehicleEmissionParams(0.35, 0.02, 0.001, 0.04, 3.09)),
 
-    /** Authority vehicles like police cars */
+    /** Vehicles used by authorities, e.g., police cars */
     AUTHORITY(new VehicleEmissionParams(0.3, 0.018, 0.0009, 0.035, 3.09)),
 
-    /** Other/unspecified vehicle types */
-    OTHER(new VehicleEmissionParams(0.25, 0.015, 0.0007, 0.03, 3.1));
+    /** Other or unspecified vehicle types */
+    OTHER(new VehicleEmissionParams(0.25, 0.015, 0.0007, 0.03, 3.1)),
+
+    /** Street trams */
+    TRAM(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Bicycles treated as vehicles in SUMO */
+    BICYCLE(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Trains or rail vehicles */
+    RAIL(new VehicleEmissionParams(0.05, 0.002, 0.0001, 0.01, 3.09)),
+
+    /** Hybrid tram-bus vehicles */
+    TRAM_BUS(new VehicleEmissionParams(0.45, 0.028, 0.0012, 0.05, 3.17)),
+
+    /** Trailers attached to trucks */
+    TRAILER(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Tram-train vehicles (mixed tram/rail usage). */
+    TRAM_TRAIN(new VehicleEmissionParams(0.4, 0.02, 0.001, 0.04, 3.17)),
+
+    /** Bus-tram hybrid class. */
+    BUS_TRAM(new VehicleEmissionParams(0.45, 0.028, 0.0012, 0.05, 3.17)),
+
+    /** Special or unusual vehicle types. */
+    SPECIAL(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Electric vehicles (zero local fuel/emission params). */
+    ELECTRIC_VEHICLE(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Emergency buses (buses with emergency role). */
+    EMERGENCY_BUS(new VehicleEmissionParams(0.35, 0.02, 0.001, 0.04, 3.09)),
+
+    /** Electrically assisted bicycles. */
+    BICYCLE_ELECTRIC(new VehicleEmissionParams(0, 0, 0, 0, 0)),
+
+    /** Light trucks / small rigid trucks. */
+    TRUCK_LIGHT(new VehicleEmissionParams(0.35, 0.02, 0.001, 0.035, 3.17)),
+
+    /** Ships or boats */
+    SHIP(new VehicleEmissionParams(0, 0, 0, 0, 0));
 
     private final VehicleEmissionParams emissionParams;
 

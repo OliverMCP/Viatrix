@@ -42,12 +42,12 @@ public class TrafficLightDTO {
      */
     private final List<SumoPosition2D> positions;
 
-
     /**
      * Constructs a new TrafficLight with the specified junction and program.
      *
      * @param junction The junction where the traffic light is located.
      * @param program  The traffic light program controlling the light's behavior.
+     * @param positions The positions of the controlled lanes.
      */
     public TrafficLightDTO(JunctionDTO junction, SumoTLSProgram program, List<SumoPosition2D> positions) {
         this.junction = junction;
@@ -88,8 +88,15 @@ public class TrafficLightDTO {
      * @return a String representing the phase of the traffic light.
      */
     public String getCurrentPhase() {
-        int phaseIndex = program.currentPhaseIndex;
-        return program.phases.get(phaseIndex).phasedef;
+        if (program == null || program.phases.isEmpty()) {
+            return "0"; // safe default
+        }
+
+        if (program.currentPhaseIndex >= program.phases.size()) {
+            return "0";
+        }
+        int currentPhaseIndex = program.currentPhaseIndex;
+        return program.phases.get(currentPhaseIndex).phasedef;
     }
 
     /**

@@ -40,7 +40,6 @@ public class PDFExporter {
 
     private static final BaseColor PRIMARY_HEADER_COLOR = new BaseColor(41, 128, 185);  // Professional blue
     private static final BaseColor SECONDARY_HEADER_COLOR = new BaseColor(52, 152, 219); // Lighter blue
-    private static final BaseColor METRIC_BG_COLOR = new BaseColor(250, 250, 250);       // Light gray
     private static final BaseColor ALTERNATE_ROW_COLOR = new BaseColor(245, 245, 245);
     private static final BaseColor SECTION_BG_COLOR = new BaseColor(236, 240, 241);      // Light section color
 
@@ -245,7 +244,7 @@ public class PDFExporter {
     // =========================== LANES TABLE ===================================
     /**
      * Adds a table of lanes to the PDF document.
-     * Handles both List<Object> and List<SumoPosition2D> types.
+     * Handles both List&lt;Object&gt; and a List&lt;SumoPosition2D&gt; types.
      *
      * @param lanes The list of LaneDTOs to add.
      * @throws Exception If adding lanes fails.

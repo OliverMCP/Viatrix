@@ -7,10 +7,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Finalize the Application:&#10;- Optimize Imports.&#10;- Commented out the performance monitoring in SimulationManager.&#10;- Set a bright theme as default to prevent low contrast bug on PDF after exporting.">
+    <list default="true" id="3b7928b5-a5e9-4cb3-939e-a6dbe5a5200a" name="Changes" comment="Finalize Filters:&#10;- Added remaining filters (Lane and Position)&#10;- Added hover effects for lanes/vehicles with color highlighting and tooltips&#10;- Improved Clean Code and optimized imports">
+      <change afterPath="$PROJECT_DIR$/docs/java_doc.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/technical_doc.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/user_doc.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/ViatrixApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/controller/EditTrafficLightController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/core/analytics/export/PDFExporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/de/fhfrankfurt/viatrix/gui/view/map/TLView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/java_doc.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/java_doc.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/technical_doc.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/technical_doc.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/user_doc.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/de/fhfrankfurt/viatrix/docs/user_doc.pdf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,6 +29,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="FxmlFile" />
+        <option value="Enum" />
+        <option value="Exception" />
         <option value="Class" />
       </list>
     </option>
@@ -85,7 +95,7 @@
     </option>
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -95,39 +105,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Unnamed.executor": "Run",
-    "Application.Viatrix.executor": "Run",
-    "Application.ViatrixApplication.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_directory_selection": "C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix",
-    "last_opened_file_path": "C:/Users/redbl/IdeaProjects/ViatrixBuildTest1/src/main/resources/de/fhfrankfurt/viatrix/assets/images",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "advanced.settings",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Viatrix.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ViatrixApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;clean-release&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/redbl/IdeaProjects/Viatrix-MS2/src/main/resources/de/fhfrankfurt/viatrix/docs&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\redbl\IdeaProjects\Viatrix-MS2\src\main\resources\de\fhfrankfurt\viatrix\docs" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\resources\de\fhfrankfurt\viatrix\assets\images" />
       <recent name="C:\Users\redbl\IdeaProjects\ViatrixBuildTest1\src\main\java\de\fhfrankfurt\viatrix\gui\view" />
     </key>
@@ -162,6 +173,11 @@
       <workItem from="1765463986458" duration="8211000" />
       <workItem from="1765576145179" duration="1857000" />
       <workItem from="1765750025946" duration="6547000" />
+      <workItem from="1768240430357" duration="18123000" />
+      <workItem from="1768311396920" duration="10985000" />
+      <workItem from="1768402512072" duration="12615000" />
+      <workItem from="1768427444699" duration="5360000" />
+      <workItem from="1768511340098" duration="24650000" />
     </task>
     <task id="LOCAL-00001" summary="-">
       <option name="closed" value="true" />
@@ -275,7 +291,111 @@
       <option name="project" value="LOCAL" />
       <updated>1768186349594</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Finalize the Application:&#10;- last small fixes">
+      <option name="closed" value="true" />
+      <created>1768186647347</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1768186647347</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Final Changes:&#10;- Small Fixes&#10;- JavaDoc&#10;- Doxygen files">
+      <option name="closed" value="true" />
+      <created>1768212437549</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1768212437549</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Final Changes:&#10;- Small Fixes&#10;- JavaDoc&#10;- Doxygen files">
+      <option name="closed" value="true" />
+      <created>1768212875704</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1768212875704</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Implement SumoConnectionException (RuntimeException)">
+      <option name="closed" value="true" />
+      <created>1768227132012</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1768227132012</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Fixed JavaDoc Formatting with Escape Sequences">
+      <option name="closed" value="true" />
+      <created>1768228841378</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1768228841379</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Fix initRouteCache bug in TraasWrapper after loading a new map">
+      <option name="closed" value="true" />
+      <created>1768232927852</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1768232927852</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Added missing logging">
+      <option name="closed" value="true" />
+      <created>1768234600915</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1768234600915</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Add technical and Java documentation buttons">
+      <option name="closed" value="true" />
+      <created>1768236663778</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1768236663778</updated>
+    </task>
+    <task id="LOCAL-00023" summary="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper">
+      <option name="closed" value="true" />
+      <created>1768251154972</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1768251154972</updated>
+    </task>
+    <task id="LOCAL-00024" summary="Improve UX&#10;- Show Dialog after gui operations for conformation.">
+      <option name="closed" value="true" />
+      <created>1768261281552</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1768261281552</updated>
+    </task>
+    <task id="LOCAL-00025" summary="Added Documentation Files and Functionalities">
+      <option name="closed" value="true" />
+      <created>1768329026903</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1768329026903</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Added missing vClasses + VehicleEmissionParams">
+      <option name="closed" value="true" />
+      <created>1768335415450</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1768335415450</updated>
+    </task>
+    <task id="LOCAL-00027" summary="Finalize Filters:&#10;- Added remaining filters (Lane and Position)&#10;- Added hover effects for lanes/vehicles with color highlighting and tooltips&#10;- Improved Clean Code and optimized imports">
+      <option name="closed" value="true" />
+      <created>1768530341814</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1768530341814</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -305,7 +425,18 @@
     <MESSAGE value="Refactor:&#10;- Translated german comments to English&#10;- Added missing documentation&#10;- Optimized imports&#10;- Small refactor" />
     <MESSAGE value="Refactor, Restructure and Finalize the Application" />
     <MESSAGE value="Finalize the Application:&#10;- Optimize Imports.&#10;- Commented out the performance monitoring in SimulationManager.&#10;- Set a bright theme as default to prevent low contrast bug on PDF after exporting." />
-    <option name="LAST_COMMIT_MESSAGE" value="Finalize the Application:&#10;- Optimize Imports.&#10;- Commented out the performance monitoring in SimulationManager.&#10;- Set a bright theme as default to prevent low contrast bug on PDF after exporting." />
+    <MESSAGE value="Finalize the Application:&#10;- last small fixes" />
+    <MESSAGE value="Implement SumoConnectionException (RuntimeException)" />
+    <MESSAGE value="Fixed JavaDoc Formatting with Escape Sequences" />
+    <MESSAGE value="Fix initRouteCache bug in TraasWrapper after loading a new map" />
+    <MESSAGE value="Added missing logging" />
+    <MESSAGE value="Add technical and Java documentation buttons" />
+    <MESSAGE value="Improve JavaFX Performance:&#10;- Feature: cache the lanes to avoid costly hq rerenders.&#10;- Feature: Culling to avoid rendering lanes out of sight.&#10;- Small Performance Improvements by reducing redundant calls.&#10;- Remove scroll animation.&#10;- Fix vehicle color and length bug.&#10;- Add missing logging.&#10;- Add more robust file-paths and url by storing them in ViatrixConstants-Enum.&#10;- Refactor MapView.&#10;- Implement open technical and Javadoc documentation MenuItem.&#10;- Remove unused methods in TraasWrapper" />
+    <MESSAGE value="Improve UX&#10;- Show Dialog after gui operations for conformation." />
+    <MESSAGE value="Added Documentation Files and Functionalities" />
+    <MESSAGE value="Added missing vClasses + VehicleEmissionParams" />
+    <MESSAGE value="Finalize Filters:&#10;- Added remaining filters (Lane and Position)&#10;- Added hover effects for lanes/vehicles with color highlighting and tooltips&#10;- Improved Clean Code and optimized imports" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finalize Filters:&#10;- Added remaining filters (Lane and Position)&#10;- Added hover effects for lanes/vehicles with color highlighting and tooltips&#10;- Improved Clean Code and optimized imports" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

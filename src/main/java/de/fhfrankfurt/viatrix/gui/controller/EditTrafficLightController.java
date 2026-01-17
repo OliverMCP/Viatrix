@@ -4,17 +4,18 @@ import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
 import de.fhfrankfurt.viatrix.core.models.TrafficLightDTO;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationManager;
 import de.fhfrankfurt.viatrix.core.simulation.SimulationState;
+import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import de.tudresden.sumo.objects.SumoTLSPhase;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.cell.TextFieldListCell;
 import javafx.util.converter.IntegerStringConverter;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -35,10 +36,7 @@ public class EditTrafficLightController {
 
     private TraasWrapper wrapper;
     private SimulationState simulationState;
-    private final HashMap<String, TrafficLightDTO> trafficLightMap = new HashMap<>();
     private TrafficLightDTO selectedDTO;
-
-    public EditTrafficLightController() { }
 
     /**
      * Initializes the UI, loads important instances and sets up EventHandlers.
@@ -72,7 +70,9 @@ public class EditTrafficLightController {
         });
 
         // When a user selects a TLS
-        tlsChoiceBox.setOnAction(_ -> fillUI());
+        tlsChoiceBox.setOnAction(_ -> {
+            fillUI();
+        });
     }
 
     /**
@@ -132,6 +132,7 @@ public class EditTrafficLightController {
 
         selectedDTO.getProgram().phases = allPhases;
         wrapper.updateTrafficLight(selectedDTO);
+        DialogUtils.showAlert(Alert.AlertType.INFORMATION, "Success", "Traffic light updated", "Successfully updated traffic light at junction ID: " + selectedDTO.getJunction().getId());
         logger.info("Updated TLS: " + selectedDTO.getJunction().getId());
     }
 

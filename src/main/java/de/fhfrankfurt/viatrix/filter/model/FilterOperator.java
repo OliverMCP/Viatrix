@@ -2,24 +2,23 @@ package de.fhfrankfurt.viatrix.filter.model;
 
 /**
  * Enum representing logical comparison operators used in filtering logic.
+ * <p>
+ * This enum provides standard mathematical comparison operators used to evaluate
+ * expressions within the Viatrix simulation filtering framework.
+ * </p>
  */
 public enum FilterOperator {
-    IS ("=="),
-    IS_NOT ("!="),
-    LESS_EQUAL ("<="),
-    MORE_EQUAL (">=");
 
-    private final String value;
+    /** * The equality operator. Checks if a value is exactly equal to the target. */
+    IS,
 
-    FilterOperator(String value) {
-        this.value = value;
-    }
+    /** * The inequality operator. Checks if a value is not equal to the target. */
+    IS_NOT,
 
-    /**
-     * Gets the string representation of the operator (e.g., "==").
-     * @return The operator string.
-     */
-    public String getValue() {
-        return value;
-    }
+    /** The less-than-or-equal-to operator. */
+    LESS_EQUAL,
+
+    /** * The greater-than-or-equal-to operator. */
+    MORE_EQUAL
+
 }

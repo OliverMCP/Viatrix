@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-01-08 05:52:14.345833 by randomTrips.py v1_24_0+0000-b72eb3fabc8
+<configuration>
+    <net-file value="Frankfurt.net.xml"/>
+    <output-trip-file value="Frankfurt.rou.xml"/>
+    <remove-loops value="True"/>
+    <end value="10.0"/>
+    <period value="5.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-01-08 05:52:14 by Eclipse SUMO duarouter Version 1.24.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="Frankfurt.net.xml"/>
+        <route-files value="Frankfurt.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <remove-loops value="true"/>
+    </processing>
+
+    <time>
+        <begin value="0"/>
+        <end value="10.0"/>
+    </time>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0" depart="0.00">
+        <route edges="26655910#0 26655910#1 1382276240#0 1382276240#1 1382284178 1382284179 24586368 43210383#0 43210383#1 43210383#2 43210383#3 5069573#0 5069573#1 5069573#2 5069573#3 1279853327#1"/>
+    </vehicle>
+    <vehicle id="1" depart="5.00">
+        <route edges="-1126997472#0 -1221791820 -249389872 249389873 1126997473#0 1126997473#1 -249389874#1 -249389874#0 -1126997420 1126997419 1126997422 1126997421 686648954 686648952#0 686648952#1 686648952#2 -4834446#4 -4834446#3 -4834446#2 -4834446#1 -4834446#0 49834718 505100535 505100536#0 505100536#1 46421579 67187577#0 67187577#1 314922398#0 314922398#1 43201263#0 43201263#1 30710719 20433358#0 20433358#1 505100532 1093554791#0 1093554791#1 845507110#0 845507110#1 845507110#2 845507110#3 845507110#4 1420731271 941417670#0 -5072920 -770565577"/>
+    </vehicle>
+</routes>

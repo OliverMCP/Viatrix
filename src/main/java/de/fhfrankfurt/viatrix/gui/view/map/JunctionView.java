@@ -30,6 +30,7 @@ public class JunctionView extends Polygon {
         setStrokeWidth(STROKE_WIDTH); // set stroke width
         setFill(Paint.valueOf("#41464F")); // perfect for both themes
         setStroke(Paint.valueOf("#41464F"));
+        this.setSmooth(false); // disable smoothing for performance
         setStrokeLineJoin(StrokeLineJoin.ROUND); // rounded line joins for better appearance
         setStrokeLineCap(StrokeLineCap.ROUND); // rounded line caps for better appearance
     }
