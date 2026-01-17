@@ -25,7 +25,7 @@ public class JunctionDTO {
     /**
      * The unique identifier for the junction.
      */
-    private final String id;
+    private String id;
 
     /**
      * The position of the junction.
@@ -84,5 +84,9 @@ public class JunctionDTO {
             result[i * 2 + 1] = pos.y;
         }
         return result;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 }

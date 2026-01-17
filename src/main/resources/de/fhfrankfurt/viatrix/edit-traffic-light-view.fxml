@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <AnchorPane fx:id="editTLSVAnchorPane" prefWidth="450.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.fhfrankfurt.viatrix.gui.controller.EditTrafficLightController">
     <children>
       <VBox layoutX="14.0" layoutY="14.0" spacing="12.0">
          <children>
               <ChoiceBox fx:id="tlsChoiceBox" prefWidth="150.0" />
-              <GridPane fx:id="editTLSVGridPane" hgap="6.0" prefHeight="269.0">
+              <GridPane fx:id="editTLSVGridPane" hgap="6.0" prefHeight="269.0" vgap="6.0">
                   <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" maxWidth="191.0" minWidth="10.0" prefWidth="95.0" />
                       <ColumnConstraints hgrow="SOMETIMES" maxWidth="321.00000762939453" minWidth="10.0" prefWidth="299.0" />
                   </columnConstraints>
                   <rowConstraints>
-                      <RowConstraints maxHeight="259.40001525878904" minHeight="10.0" prefHeight="121.6" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="259.40001525878904" minHeight="10.0" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="259.40001525878904" minHeight="10.0" vgrow="SOMETIMES" />
                   </rowConstraints>
                   <children>
-                      <ListView fx:id="phaseDurationListView" editable="true" />
-                      <ListView fx:id="allPhaseListView" editable="true" GridPane.columnIndex="1" />
+                      <ListView fx:id="phaseDurationListView" editable="true" GridPane.rowIndex="1" />
+                      <ListView fx:id="allPhaseListView" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Duration:" />
+                  <Label text="Phase:" GridPane.columnIndex="1" />
                   </children>
               </GridPane>
             <HBox nodeOrientation="RIGHT_TO_LEFT" spacing="12.0">

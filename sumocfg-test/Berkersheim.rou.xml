@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-01-08 05:52:11.031287 by randomTrips.py v1_24_0+0000-b72eb3fabc8
+<configuration>
+    <net-file value="Berkersheim.net.xml"/>
+    <output-trip-file value="Berkersheim.rou.xml"/>
+    <remove-loops value="True"/>
+    <end value="10.0"/>
+    <period value="5.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="0" depart="0.00" from="155200742#2" to="-135755657"/>
+    <trip id="1" depart="5.00" from="-4722882#0" to="-4722881#5"/>
+</routes>

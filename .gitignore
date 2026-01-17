@@ -29,3 +29,12 @@ replay_pid*
 .idea/workspace.xml
 .idea/*
 /target/
+
+# Ignore all sumo maps
+sumocfg-test/
+*.sumo.xml
+
+# ignore documentation
+doc/
+JavaDoc/
+

@@ -23,6 +23,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.logging.Level;
@@ -127,9 +128,18 @@ public class ViatrixMainController {
      * Opens and loads a SUMO configuration file into the simulation manager.
      */
     public void openSumoConfig() {
+        logger.info("Loading simulation configuration...");
+        // Get the simulation config file
+        File configFile = DialogUtils.openSumoConfigFile();
+        if (!configFile.exists()) {
+            logger.severe("Error! Couldn't open the SUMO configuration file.");
+            DialogUtils.showAlert(Alert.AlertType.ERROR, "Error", "Error opening file.", "Couldn't open the SUMO configuration file. Make sure the file exists");
+            return;
+        }
+
+        // Start SUMO with the selected config
+        manager.loadSimulation(configFile);
         manager.reloadCurrentSimulation();
-        manager.loadSimulation();
-        logger.info("SUMO configuration file loaded successfully.");
     }
 
     /**

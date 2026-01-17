@@ -56,7 +56,7 @@ To ensure scalability and maintainability, the following design patterns and arc
 
 ## Future Outlook:
 - Implement 3D map visualization
-- Adaptive traffic light optimization algorithms (AI-based)
+- Adaptive traffic light optimization algorithms
 
 ## Team
 - **Oliver Martin Cavalcanti Priewe**

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-01-08 05:52:10.192124 by randomTrips.py v1_24_0+0000-b72eb3fabc8
+<configuration>
+    <net-file value="FrankfurterBerg.net.xml"/>
+    <output-trip-file value="FrankfurterBerg.rou.xml"/>
+    <remove-loops value="True"/>
+    <end value="10.0"/>
+    <period value="5.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="0" depart="0.00" from="43508345#9" to="-1105057585#3"/>
+    <trip id="1" depart="5.00" from="-4545335#5" to="-4486667#3"/>
+</routes>

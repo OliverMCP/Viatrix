@@ -7,10 +7,9 @@ module de.fhfrankfurt.viatrix {
     requires TraaS;
     requires java.desktop;
     requires java.logging;
-    requires javafx.swing; // <-- Hier für SwingFXUtils
+    requires javafx.swing;
 
     requires itextpdf;
-    requires org.apache.commons.csv;
     requires atlantafx.base;
 
     opens de.fhfrankfurt.viatrix to javafx.fxml;

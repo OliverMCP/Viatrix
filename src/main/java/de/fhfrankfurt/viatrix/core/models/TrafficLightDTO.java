@@ -88,8 +88,15 @@ public class TrafficLightDTO {
      * @return a String representing the phase of the traffic light.
      */
     public String getCurrentPhase() {
-        int phaseIndex = program.currentPhaseIndex;
-        return program.phases.get(phaseIndex).phasedef;
+        if (program == null || program.phases.isEmpty()) {
+            return "0"; // safe default
+        }
+
+        if (program.currentPhaseIndex >= program.phases.size()) {
+            return "0";
+        }
+        int currentPhaseIndex = program.currentPhaseIndex;
+        return program.phases.get(currentPhaseIndex).phasedef;
     }
 
     /**

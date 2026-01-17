@@ -1,12 +1,14 @@
 package de.fhfrankfurt.viatrix.core.simulation;
 
 import de.fhfrankfurt.viatrix.core.api.TraasWrapper;
+import de.fhfrankfurt.viatrix.core.models.vehicle.VehicleDTO;
 import de.fhfrankfurt.viatrix.gui.view.map.MapView2D;
 import de.fhfrankfurt.viatrix.utils.DialogUtils;
 import javafx.beans.property.*;
 import javafx.scene.control.Alert;
 
 import java.io.File;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -194,6 +196,14 @@ public class SimulationManager {
             wrapper.doTimeStep();
             wrapper.pollDynamicVehicleData(simulationState.getVehicles());
             wrapper.pollTLSProgram(simulationState.getTrafficLights());
+            List<VehicleDTO> arrivedVehicles = simulationState.getVehicles().stream().filter(VehicleDTO::isArrived).toList();
+
+//            // Remove arrived vehicles
+//            for(VehicleDTO arrivedVehicle : arrivedVehicles) {
+//                String id = arrivedVehicle.getId();
+//                simulationState.removeVehicle(id);
+//                wrapper.removeVehicle(id);
+//            }
 
             // Update View
             javafx.application.Platform.runLater(mapView::buildView);
