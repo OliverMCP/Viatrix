@@ -47,18 +47,18 @@ public class EditTrafficLightController {
         phaseDurationListView.setCellFactory(TextFieldListCell.forListView(new IntegerStringConverter()));
         allPhaseListView.setCellFactory(TextFieldListCell.forListView());
 
-        // Set up EventHandlers
-        phaseDurationListView.setOnEditCommit(event -> {
-            int index = event.getIndex();
-            Integer newValue = event.getNewValue();
-            phaseDurationListView.getItems().set(index, newValue);
-        });
-
-        allPhaseListView.setOnEditCommit(event -> {
-            int index = event.getIndex();
-            String newValue = event.getNewValue();
-            allPhaseListView.getItems().set(index, newValue);
-        });
+//        // Set up EventHandlers
+//        phaseDurationListView.setOnEditCommit(event -> {
+//            int index = event.getIndex();
+//            Integer newValue = event.getNewValue();
+//            phaseDurationListView.getItems().set(index, newValue);
+//        });
+//
+//        allPhaseListView.setOnEditCommit(event -> {
+//            int index = event.getIndex();
+//            String newValue = event.getNewValue();
+//            allPhaseListView.getItems().set(index, newValue);
+//        });
 
         wrapper = SimulationManager.getInstance().getTraasWrapper();
         simulationState = SimulationManager.getInstance().getSimulationState();
@@ -71,7 +71,7 @@ public class EditTrafficLightController {
 
         // When a user selects a TLS
         tlsChoiceBox.setOnAction(_ -> {
-            fillUI();
+            Platform.runLater(this::fillUI);
         });
     }
 
@@ -79,12 +79,12 @@ public class EditTrafficLightController {
      * Refreshes the TLS ChoiceBox with current traffic lights from SimulationState.
      */
     private void refreshTLSChoiceBox() {
-        List<TrafficLightDTO> tlsList = new ArrayList<>(simulationState.getTrafficLights());
+        List<TrafficLightDTO> tlsList = simulationState.getTrafficLights();
         tlsChoiceBox.getItems().setAll(tlsList);
 
         // Set first item selected if available
         if (!tlsList.isEmpty()) {
-            tlsChoiceBox.setValue(tlsList.get(0));
+            tlsChoiceBox.setValue(tlsList.getFirst());
         } else {
             selectedDTO = null;
             phaseDurationListView.getItems().clear();
