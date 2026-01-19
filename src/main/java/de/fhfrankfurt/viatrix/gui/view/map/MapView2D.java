@@ -116,13 +116,13 @@ public class MapView2D extends Pane {
     public void updateView() {
         logger.fine("Building MapView2D...");
 
-        // --- Infrastructure (Lanes, Junctions, Traffic Lights) ---
+        // Infrastructure (Lanes, Junctions, Traffic Lights)
         initializeInfrastructure();
 
-        // --- Dynamic Entities (Vehicles) ---
+        // Dynamic Entities (Vehicles)
         updateVehicleViews();
 
-        // --- Traffic Light State Update ---
+        // Traffic Light State Update
         updateTrafficLightViews();
     }
 
