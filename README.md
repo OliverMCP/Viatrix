@@ -50,7 +50,6 @@ A detailed user guide can be found in the [User Documentation](docs/user_doc.pdf
 ## Architectural Decisions (MS3)
 To ensure scalability and maintainability, the following design patterns and architectural choices were made during Milestone III:
 
-* **Composite Pattern for UI (Filter System)**: The dynamic filtering UI is built using a composite structure (`FilterView` -> `FilterGroupView` -> `FilterRowView`). This allows the user to create infinitely nested logical combinations of filters without hardcoding specific UI states.
 * **Strategy Pattern for Filtering**: The `FilterPredicateFactory` uses a strategy-like approach to convert UI-based `FilterRequests` into functional Java Predicates. This decouples the graphical user interface from the simulation's logic.
 * **Singleton Pattern**: The `SimulationManager` is implemented as a Singleton to ensure that only one simulation context exists across all controllers (Main, Playback, Analytics), preventing data inconsistency.
 * **Observer Pattern (JavaFX Properties)**: Real-time updates for charts and the time-label use JavaFX Property-Binding and Listeners. This ensures the UI remains responsive and automatically reflects changes in the `SimulationState` without manual refreshing.
@@ -65,7 +64,7 @@ More Information about the architectural decisions can be found in the [Architec
 
 ## Team
 - **Oliver Martin Cavalcanti Priewe**
-- **Farah Bougine**
-- **Sarah Kuhweide**
-- **Adama Ndiaye**
-- **Awa Ndiaye**
+- **Farah B.**
+- **Sarah K.**
+- **Adama N.**
+- **Awa N.**
